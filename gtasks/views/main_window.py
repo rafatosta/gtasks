@@ -482,11 +482,28 @@ class MainWindow(Adw.ApplicationWindow):
             if self._controller.selected_list == selected:
                 self._task_panel.restore_tasks()
 
+        def succeeded(_task: Task) -> None:
+            self._refresh_tasks()
+            if completed:
+                toast = Adw.Toast.new(_("Task completed"))
+                toast.set_button_label(_("Undo"))
+                toast.connect(
+                    "button-clicked",
+                    lambda _toast: self._request(
+                        lambda success, error: self._controller.set_completed_async(
+                            selected, task_id, False, success, error
+                        ),
+                        lambda _task: self._refresh_tasks(),
+                        _("Updating task…"),
+                    ),
+                )
+                self._toast_overlay.add_toast(toast)
+
         self._request(
             lambda success, error: self._controller.set_completed_async(
                 selected, task_id, completed, success, error
             ),
-            lambda _task: self._refresh_tasks(),
+            succeeded,
             _("Updating task…"),
             on_error=failed,
         )

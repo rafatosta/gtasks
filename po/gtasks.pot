@@ -17,6 +17,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: gtasks/views/main_window.py
+msgid "Task completed"
+msgstr ""
+
+#: gtasks/views/main_window.py
+msgid "Undo"
+msgstr ""
+
 #: gtasks/auth/goa.py:44
 msgid "GNOME Online Accounts could not be accessed."
 msgstr ""
