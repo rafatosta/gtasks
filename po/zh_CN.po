@@ -1,0 +1,691 @@
+# Simplified Chinese translations for GTasks.
+# Machine translated draft; review welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GTasks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
+"POT-Creation-Date: 2026-10-19 16:15-0300\n"
+"PO-Revision-Date: 2026-11-30 00:00-0300\n"
+"Last-Translator: GTasks contributors\n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: gtasks/views/main_window.py
+msgid "Task completed"
+msgstr "任务完成"
+
+#: gtasks/views/main_window.py
+msgid "Undo"
+msgstr "撤消"
+
+#: gtasks/auth/goa.py:44
+msgid "GNOME Online Accounts could not be accessed."
+msgstr "无法访问 GNOME 在线帐户。"
+
+#: gtasks/auth/goa.py:75
+msgid ""
+"Authorization could not be obtained. Check the Google account in Online "
+"Accounts."
+msgstr "无法获得授权。检查在线帐户中的 Google 帐户。"
+
+#: gtasks/auth/goa.py:78
+msgid "GNOME did not return an access token."
+msgstr "GNOME 没有返回访问令牌。"
+
+#: gtasks/controllers/task_controller.py:98
+#: gtasks/controllers/task_controller.py:108
+msgid "Select a list first"
+msgstr "首先选择一个列表"
+
+#: gtasks/repositories/google.py:48
+msgid ""
+"Google authorization has expired. Authorize the account again in Online "
+"Accounts."
+msgstr "Google 授权已过期。在在线账户中再次授权该账户。"
+
+#: gtasks/repositories/google.py:51
+msgid ""
+"Google Tasks access was denied. Check the account permissions and whether "
+"the Tasks API is enabled."
+msgstr "Google 任务访问被拒绝。检查账户权限以及Tasks API是否启用。"
+
+#: gtasks/repositories/google.py:54
+msgid "The list or task no longer exists in Google Tasks."
+msgstr "Google 任务中不再存在该列表或任务。"
+
+#: gtasks/repositories/google.py:56
+msgid "The Google Tasks request limit has been reached. Try again later."
+msgstr "已达到 Google 任务请求限制。稍后再试。"
+
+#: gtasks/repositories/google.py:58
+#, python-brace-format
+msgid "Google Tasks error (HTTP {code})."
+msgstr "Google 任务错误（HTTP {code}）。"
+
+#: gtasks/repositories/google.py:61
+msgid "Could not connect to Google Tasks."
+msgstr "无法连接到 Google 任务。"
+
+#: gtasks/repositories/google.py:63
+msgid "Invalid response from Google Tasks."
+msgstr "Google Tasks 的响应无效。"
+
+#: gtasks/repositories/registry.py:53
+#, python-brace-format
+msgid "Data source unavailable: {source}"
+msgstr "数据源不可用：{source}"
+
+#: gtasks/services/task_service.py:48 gtasks/services/task_service.py:59
+msgid "List name cannot be empty"
+msgstr "列表名称不能为空"
+
+#: gtasks/services/task_service.py:74 gtasks/views/list_sidebar.py:90
+msgid "The last list in an account cannot be deleted."
+msgstr "帐户中的最后一个列表无法删除。"
+
+#: gtasks/services/task_service.py:153
+msgid "The title must contain between 1 and 1024 characters."
+msgstr "标题必须包含 1 到 1024 个字符。"
+
+#: gtasks/services/task_service.py:160
+msgid "Details can contain up to 8192 characters."
+msgstr "详细信息最多可包含 8192 个字符。"
+
+#: gtasks/services/task_service.py:165
+msgid "Choose a valid date."
+msgstr "选择一个有效的日期。"
+
+#: gtasks/services/task_service.py:192
+msgid "Choose another list from the same account or this device."
+msgstr "从同一帐户或此设备中选择另一个列表。"
+
+#: gtasks/views/about_dialog.py:18
+msgid "A task manager for GNOME with local lists and Google Tasks."
+msgstr "具有本地列表和 Google 任务的 GNOME 任务管理器。"
+
+#: gtasks/views/list_sidebar.py:49
+msgid "Create List"
+msgstr "创建列表"
+
+#: gtasks/views/list_sidebar.py:81 gtasks/views/task_panel.py:143
+#, python-brace-format
+msgid "Options for {name}"
+msgstr "{name} 的选项"
+
+#: gtasks/views/list_sidebar.py:84 gtasks/views/main_window.py:290
+msgid "Edit List"
+msgstr "编辑列表"
+
+#: gtasks/views/list_sidebar.py:85 gtasks/views/list_sidebar.py:88
+msgid "Delete List"
+msgstr "删除列表"
+
+#: gtasks/views/list_sidebar.py:145 gtasks/views/main_window.py:501
+msgid "On This Device"
+msgstr "在此设备上"
+
+#: gtasks/views/list_sidebar.py:190
+msgid "Add a Google account in Settings → Online Accounts."
+msgstr "在“设置”→“在线帐户”中添加 Google 帐户。"
+
+#: gtasks/views/main_window.py:56 gtasks/views/preferences_dialog.py:17
+#: gtasks/views/shortcuts_dialog.py:17
+msgid "Preferences"
+msgstr "偏好设置"
+
+#: gtasks/views/main_window.py:57 gtasks/views/shortcuts_dialog.py:12
+#: gtasks/views/shortcuts_dialog.py:18
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+#: gtasks/views/main_window.py:58
+msgid "About GTasks"
+msgstr "关于 GTasks"
+
+#: gtasks/views/main_window.py:59
+msgid "Quit"
+msgstr "退出"
+
+#: gtasks/views/main_window.py:61
+msgid "Main Menu (F10)"
+msgstr "主菜单 (F10)"
+
+#: gtasks/views/main_window.py:66 gtasks/views/shortcuts_dialog.py:19
+msgid "Refresh Lists and Tasks"
+msgstr "刷新列表和任务"
+
+#: gtasks/views/main_window.py:85
+msgid "Lists"
+msgstr "列表"
+
+#: gtasks/views/main_window.py:96 gtasks/views/main_window.py:497
+msgid "Tasks"
+msgstr "任务"
+
+#: gtasks/views/main_window.py:195
+msgid "The list or task is no longer available."
+msgstr "该列表或任务不再可用。"
+
+#: gtasks/views/main_window.py:199
+msgid "The operation could not be completed."
+msgstr "操作无法完成。"
+
+#: gtasks/views/main_window.py:229
+msgid "Looking for Google accounts…"
+msgstr "正在寻找 Google 帐户..."
+
+#: gtasks/views/main_window.py:249
+msgid "The account could not be synchronized."
+msgstr "帐户无法同步。"
+
+#: gtasks/views/main_window.py:254
+msgid "Offline with no cached tasks."
+msgstr "离线，没有缓存的任务。"
+
+#: gtasks/views/main_window.py:259 gtasks/views/main_window.py:260
+msgid "New List"
+msgstr "新建列表"
+
+#: gtasks/views/main_window.py:259
+msgid "Choose a name for the list."
+msgstr "为列表选择一个名称。"
+
+#: gtasks/views/main_window.py:264 gtasks/views/main_window.py:295
+#: gtasks/views/main_window.py:323 gtasks/views/main_window.py:412
+#: gtasks/views/main_window.py:432 gtasks/views/main_window.py:461
+#: gtasks/views/task_editor.py:22
+msgid "Cancel"
+msgstr "取消"
+
+#: gtasks/views/main_window.py:265
+msgid "Create"
+msgstr "创建"
+
+#: gtasks/views/main_window.py:286
+msgid "Creating list…"
+msgstr "正在创建列表..."
+
+#: gtasks/views/main_window.py:290
+msgid "Change the name of the list."
+msgstr "更改列表的名称。"
+
+#: gtasks/views/main_window.py:296 gtasks/views/task_editor.py:25
+msgid "Save"
+msgstr "保存"
+
+#: gtasks/views/main_window.py:312
+msgid "Saving list…"
+msgstr "正在保存列表..."
+
+#: gtasks/views/main_window.py:320
+msgid "Delete List?"
+msgstr "删除列表？"
+
+#: gtasks/views/main_window.py:321
+#, python-brace-format
+msgid ""
+"The list “{name}” and all its tasks will be deleted. This cannot be undone."
+msgstr "列表“{name}”及其所有任务将被删除。此操作无法撤消。"
+
+#: gtasks/views/main_window.py:324 gtasks/views/main_window.py:413
+msgid "Delete"
+msgstr "删除"
+
+#: gtasks/views/main_window.py:344
+msgid "Deleting list…"
+msgstr "正在删除列表..."
+
+#: gtasks/views/main_window.py:390
+msgid "Saving task…"
+msgstr "正在保存任务..."
+
+#: gtasks/views/main_window.py:408
+#, python-brace-format
+msgid "The task “{title}” and its subtasks will be deleted."
+msgstr "任务“{title}”及其子任务将被删除。"
+
+#: gtasks/views/main_window.py:410
+msgid "This also deletes the task in the original Google document or space."
+msgstr "这也会删除原始 Google 文档或空间中的任务。"
+
+#: gtasks/views/main_window.py:411
+msgid "Delete Task?"
+msgstr "删除任务？"
+
+#: gtasks/views/main_window.py:422
+msgid "Deleting task…"
+msgstr "正在删除任务..."
+
+#: gtasks/views/main_window.py:427 gtasks/views/task_panel.py:147
+msgid "Add Subtask"
+msgstr "添加子任务"
+
+#: gtasks/views/main_window.py:427
+#, python-brace-format
+msgid "In “{title}”."
+msgstr "在“{title}”中。"
+
+#: gtasks/views/main_window.py:428
+msgid "Subtask Title"
+msgstr "子任务标题"
+
+#: gtasks/views/main_window.py:433
+msgid "Add"
+msgstr "添加"
+
+#: gtasks/views/main_window.py:446
+msgid "Creating subtask…"
+msgstr "创建子任务..."
+
+#: gtasks/views/main_window.py:454
+msgid ""
+"Create another list in this account or on this device to move the task."
+msgstr "在此帐户或此设备上创建另一个列表以移动任务。"
+
+#: gtasks/views/main_window.py:456
+msgid "Move Task"
+msgstr "移动任务"
+
+#: gtasks/views/main_window.py:456
+msgid "Choose a list from the same account or device."
+msgstr "从同一帐户或设备中选择一个列表。"
+
+#: gtasks/views/main_window.py:458
+msgid "List"
+msgstr "列表"
+
+#: gtasks/views/main_window.py:462
+msgid "Move"
+msgstr "移动"
+
+#: gtasks/views/main_window.py:471
+msgid "Moving task…"
+msgstr "移动任务..."
+
+#: gtasks/views/main_window.py:490
+msgid "Updating task…"
+msgstr "正在更新任务..."
+
+#: gtasks/views/main_window.py:507
+msgid "Select a List to View Tasks"
+msgstr "选择列表以查看任务"
+
+#: gtasks/views/main_window.py:508 gtasks/views/task_panel.py:69
+msgid "Create a List to Get Started"
+msgstr "创建一个列表以开始使用"
+
+#: gtasks/views/main_window.py:520
+msgid "No Pending Tasks"
+msgstr "没有待处理的任务"
+
+#: gtasks/views/main_window.py:523
+msgid "Synchronizing tasks…"
+msgstr "正在同步任务..."
+
+#: gtasks/views/main_window.py:526
+msgid "No local copy is available. Refresh to synchronize."
+msgstr "没有可用的本地副本。刷新以同步。"
+
+#: gtasks/views/preferences_dialog.py:22
+msgid "Synchronization"
+msgstr "同步"
+
+#: gtasks/views/preferences_dialog.py:26
+msgid "Synchronize on Startup"
+msgstr "启动时同步"
+
+#: gtasks/views/preferences_dialog.py:27
+msgid "Refresh Google accounts when GTasks starts"
+msgstr "GTasks 启动时刷新 Google 帐户"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Disabled"
+msgstr "残疾人"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 5 minutes"
+msgstr "每5分钟一班"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 15 minutes"
+msgstr "每15分钟一班"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 30 minutes"
+msgstr "每30分钟一班"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 60 minutes"
+msgstr "每 60 分钟一班"
+
+#: gtasks/views/preferences_dialog.py:39
+msgid "Automatic Refresh"
+msgstr "自动刷新"
+
+#: gtasks/views/preferences_dialog.py:40
+msgid "Check for changes while GTasks is open"
+msgstr "在 GTasks 打开时检查更改"
+
+#: gtasks/views/preferences_dialog.py:56
+msgid "Appearance"
+msgstr "外貌"
+
+#: gtasks/views/preferences_dialog.py:60
+msgid "Show Completed Tasks"
+msgstr "显示已完成的任务"
+
+#: gtasks/views/preferences_dialog.py:61
+msgid "Show completed tasks alongside pending tasks"
+msgstr "显示已完成的任务以及待处理的任务"
+
+#: gtasks/views/preferences_dialog.py:69
+msgid "Restore Last List"
+msgstr "恢复上次列表"
+
+#: gtasks/views/preferences_dialog.py:70
+msgid "Reopen the last selected list on startup"
+msgstr "启动时重新打开上次选择的列表"
+
+#: gtasks/views/preferences_dialog.py:77
+msgid "Writing"
+msgstr "输入"
+
+#: gtasks/views/preferences_dialog.py:79
+msgid "Check Spelling"
+msgstr "检查拼写"
+
+#: gtasks/views/preferences_dialog.py:80
+msgid "Underline words and offer suggestions in text fields"
+msgstr "在文本字段中为单词添加下划线并提供建议"
+
+#: gtasks/views/preferences_dialog.py:87
+msgid "Storage"
+msgstr "存储"
+
+#: gtasks/views/preferences_dialog.py:89
+msgid ""
+"Local lists are saved on this device. Google accounts keep a copy for "
+"offline viewing; remote changes require a connection."
+msgstr "本地列表保存在此设备上。 Google 帐户会保留一份副本以供离线查看；远程更改需要连接。"
+
+#: gtasks/views/shortcuts_dialog.py:13
+msgid "General"
+msgstr "常规"
+
+#: gtasks/views/shortcuts_dialog.py:15
+msgid "Quit Application"
+msgstr "退出应用"
+
+#: gtasks/views/shortcuts_dialog.py:16
+msgid "Close Window or Dialog"
+msgstr "关闭窗口或对话框"
+
+#: gtasks/views/shortcuts_dialog.py:23
+msgid "Navigation"
+msgstr "导航"
+
+#: gtasks/views/shortcuts_dialog.py:24
+msgid "Open Main Menu"
+msgstr "打开主菜单"
+
+#: gtasks/views/shortcuts_dialog.py:25
+msgid "Go Back"
+msgstr "返回"
+
+#: gtasks/views/shortcuts_dialog.py:26
+msgid "Close Dialog or Menu"
+msgstr "关闭对话框或菜单"
+
+#: gtasks/views/task_editor.py:19
+msgid "Edit Task"
+msgstr "编辑任务"
+
+#: gtasks/views/task_editor.py:34
+msgid "Title"
+msgstr "标题"
+
+#: gtasks/views/task_editor.py:40
+msgid "Details"
+msgstr "详细信息"
+
+#: gtasks/views/task_editor.py:40
+msgid "Right-click to see suggestions and choose a language."
+msgstr "右键单击即可查看建议并选择语言。"
+
+#: gtasks/views/task_editor.py:45
+msgid "The details of this task are managed by Google."
+msgstr "此任务的详细信息由 Google 管理。"
+
+#: gtasks/views/task_editor.py:50
+msgid "Task Details"
+msgstr "任务详情"
+
+#: gtasks/views/task_editor.py:54
+msgid "Date"
+msgstr "日期"
+
+#: gtasks/views/task_editor.py:54
+msgid "The day scheduled for this task."
+msgstr "安排执行此任务的日期。"
+
+#: gtasks/views/task_editor.py:55
+msgid "Set a Date"
+msgstr "设定日期"
+
+#: gtasks/views/task_editor.py:75
+msgid "Today"
+msgstr "今天"
+
+#: gtasks/views/task_editor.py:75
+msgid "Tomorrow"
+msgstr "明天"
+
+#: gtasks/views/task_editor.py:113
+msgid "The task could not be saved. Try again."
+msgstr "无法保存任务。再试一次。"
+
+#: gtasks/views/task_panel.py:42
+msgid "Add a task"
+msgstr "添加任务"
+
+#: gtasks/views/task_panel.py:50
+msgid "Add Task"
+msgstr "添加任务"
+
+#: gtasks/views/task_panel.py:100
+msgid "This List Has No Tasks"
+msgstr "该列表没有任务"
+
+#: gtasks/views/task_panel.py:124
+#, python-brace-format
+msgid "Subtask of {title}"
+msgstr "{title} 的子任务"
+
+#: gtasks/views/task_panel.py:124
+msgid "Subtask"
+msgstr "子任务"
+
+#: gtasks/views/task_panel.py:126
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "日期：{date}"
+
+#: gtasks/views/task_panel.py:133
+msgid "Mark as Incomplete"
+msgstr "标记为不完整"
+
+#: gtasks/views/task_panel.py:133
+msgid "Complete Task"
+msgstr "完成任务"
+
+#: gtasks/views/task_panel.py:146
+msgid "Edit Details and Date"
+msgstr "编辑详细信息和日期"
+
+#: gtasks/views/task_panel.py:148
+msgid "Move to Another List"
+msgstr "移至另一个列表"
+
+#: gtasks/views/task_panel.py:149
+msgid "Delete Task"
+msgstr "删除任务"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:3
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:4
+msgid "GTasks"
+msgstr "GTasks"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:4
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:5
+msgid "Tasks for GNOME"
+msgstr "GNOME 的任务"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:9
+msgid ""
+"Manage local and Google Tasks lists in one native GNOME application. "
+"Previously synchronized tasks can be viewed offline."
+msgstr "在一个本机 GNOME 应用程序中管理本地和 Google 任务列表。可以离线查看之前同步的任务。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:19
+msgid "Organize local tasks and Google Tasks lists"
+msgstr "整理本地任务和 Google 任务列表"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:24
+msgid "Edit task notes and dates"
+msgstr "编辑任务注释和日期"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:29
+msgid "Manage tasks in a narrow window"
+msgstr "在狭窄的窗口中管理任务"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:6
+msgid "Synchronize Google accounts on startup"
+msgstr "启动时同步 Google 帐户"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:10
+msgid "Minutes between background synchronizations (0 disables it)"
+msgstr "后台同步之间的分钟数（0 禁用它）"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:14
+msgid "Display completed tasks"
+msgstr "显示已完成的任务"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:18
+msgid "Restore the previously selected list"
+msgstr "恢复之前选择的列表"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:22
+msgid "Check spelling in editable text fields"
+msgstr "检查可编辑文本字段中的拼写"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:26
+msgid "Dictionary used for spelling suggestions"
+msgstr "用于拼写建议的词典"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:30
+msgid "Source of the last selected list"
+msgstr "最后选择的列表的来源"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:34
+msgid "Identifier of the last selected list"
+msgstr "最后选择的列表的标识符"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Organize your tasks, locally and with Google"
+msgstr "在本地和通过 Google 组织您的任务"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Plan your day, organize projects, and keep track of what you have finished. "
+"GTasks brings local lists and Google Tasks together in an adaptive "
+"application for GNOME. Start with lists on your computer without needing a "
+"Google account."
+msgstr ""
+"计划你的一天，组织项目，并跟踪你已经完成的事情。 GTasks 将本地列表和 Google Tasks 结合在 GNOME "
+"的自适应应用程序中。从计算机上的列表开始，无需 Google 帐户。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Create and organize lists for work, studies, shopping, and personal "
+"projects."
+msgstr "创建和组织工作、学习、购物和个人项目的列表。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Add notes and dates to tasks, and break them into smaller steps with "
+"subtasks."
+msgstr "向任务添加注释和日期，并通过子任务将其分解为更小的步骤。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Complete or reopen tasks, show or hide completed items, and move tasks "
+"between lists in the same account or between local lists."
+msgstr "完成或重新打开任务、显示或隐藏已完成的项目以及在同一帐户的列表之间或本地列表之间移动任务。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Access multiple Google accounts configured in GNOME Online Accounts, with "
+"manual or automatic refresh."
+msgstr "通过手动或自动刷新访问 GNOME 在线帐户中配置的多个 Google 帐户。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Check spelling in task titles, notes, and list names using dictionaries "
+"available on your system."
+msgstr "使用系统上提供的词典检查任务标题、注释和列表名称的拼写。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use a layout that adapts to narrow windows, with keyboard shortcuts for "
+"common actions."
+msgstr "使用适合狭窄窗口的布局，并使用键盘快捷键执行常见操作。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Local lists work fully offline and stay on your computer. Previously "
+"synchronized Google lists and tasks can be viewed offline; creating or "
+"changing Google items requires an internet connection. Local lists are not "
+"automatically uploaded to Google."
+msgstr ""
+"本地列表完全离线工作并保留在您的计算机上。之前同步的Google列表和任务可以离线查看；创建或更改 Google "
+"项目需要互联网连接。本地列表不会自动上传到 Google。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Google Tasks integration is optional and requires GNOME Online Accounts "
+"(GOA) to be installed and running on your host system, with a Google account"
+" authorized for Google Tasks. GOA is not included in this Flatpak. Without "
+"GOA, you can still create and manage local lists and tasks offline."
+msgstr ""
+"Google Tasks 集成是可选的，需要在您的主机系统上安装并运行 GNOME 在线帐户 (GOA)，并拥有授权使用 Google Tasks 的 "
+"Google 帐户。 GOA 不包含在此 Flatpak 中。如果没有 GOA，您仍然可以离线创建和管理本地列表和任务。"
+
+#: data/io.github.rafatosta.gtasks.desktop.in
+msgid "Tasks;Todo;To-do;Lists;Productivity;Google Tasks;"
+msgstr "任务;待办;待办事项;列表;效率;Google Tasks;"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "First release of GTasks."
+msgstr "GTasks 的首次发布。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Organize local lists and tasks offline, with notes, dates, and subtasks."
+msgstr "离线组织本地列表和任务，包含注释、日期和子任务。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Connect Google Tasks accounts through GNOME Online Accounts, with manual or "
+"automatic refresh."
+msgstr "通过 GNOME 在线帐户连接 Google 任务帐户，并进行手动或自动刷新。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use an adaptive interface with spell checking, keyboard shortcuts, and "
+"Brazilian Portuguese translations."
+msgstr "使用带有拼写检查、键盘快捷键和巴西葡萄牙语翻译的自适应界面。"

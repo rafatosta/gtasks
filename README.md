@@ -117,7 +117,8 @@ Open **Main Menu → Preferences** or press **Ctrl+,** to choose:
 - Whether spell checking is enabled.
 
 Your preferences are saved for next time. The interface follows your system
-language, with English and Brazilian Portuguese available. Dates follow your
+language, with English, Brazilian Portuguese, Spanish, Simplified Chinese, Hindi, Arabic,
+and French available. Dates follow your
 regional format. List names and task text stay as you wrote them; you can choose
 the dictionary language separately.
 

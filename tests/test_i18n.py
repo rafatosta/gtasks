@@ -20,10 +20,12 @@ class InternationalizationTest(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.folder.cleanup)
         cls.locale_dir = Path(cls.folder.name)
-        destination = cls.locale_dir / "pt_BR/LC_MESSAGES/gtasks.mo"
-        destination.parent.mkdir(parents=True)
-        subprocess.run(["msgfmt", "--check", "--check-format", "-o", str(destination),
-                        str(ROOT / "po/pt_BR.po")], check=True)
+        cls.languages = (ROOT / "po/LINGUAS").read_text().splitlines()
+        for language in cls.languages:
+            destination = cls.locale_dir / language / "LC_MESSAGES/gtasks.mo"
+            destination.parent.mkdir(parents=True)
+            subprocess.run(["msgfmt", "--check", "--check-format", "-o", str(destination),
+                            str(ROOT / "po" / f"{language}.po")], check=True)
         cls.catalog = gettext.translation("gtasks", str(cls.locale_dir), languages=["pt_BR"])
 
     def tearDown(self):
@@ -35,8 +37,15 @@ class InternationalizationTest(unittest.TestCase):
         i18n.configure(self.locale_dir, ["pt_BR"])
         self.assertEqual(i18n._("Save"), "Salvar")
         self.assertEqual(i18n._("Preferences"), "Preferências")
-        i18n.configure(self.locale_dir, ["fr"])
+        i18n.configure(self.locale_dir, ["xx"])
         self.assertEqual(i18n._("Save"), "Save")
+
+    def test_new_languages_translate_and_preserve_format_fields(self):
+        for language in ("es", "zh_CN", "hi", "ar", "fr"):
+            with self.subTest(language=language):
+                i18n.configure(self.locale_dir, [language])
+                self.assertNotEqual(i18n._("Save"), "Save")
+                self.assertIn("Example", i18n._("Options for {name}").format(name="Example"))
 
     def test_user_content_is_not_translated_or_reinterpreted(self):
         i18n.configure(self.locale_dir, ["pt_BR"])
@@ -56,7 +65,9 @@ class InternationalizationTest(unittest.TestCase):
                     self.assertIn(message, self.catalog._catalog, f"Missing translation in {path}: {message}")
                     covered += 1
         self.assertGreater(covered, 100)
-        subprocess.run(["msgcmp", str(ROOT / "po/pt_BR.po"), str(ROOT / "po/gtasks.pot")], check=True)
+        for language in self.languages:
+            subprocess.run(["msgcmp", str(ROOT / "po" / f"{language}.po"),
+                            str(ROOT / "po/gtasks.pot")], check=True)
 
     def test_locale_environment_selects_interface_and_date_format(self):
         code = "from gtasks.i18n import _; from datetime import date; print(_('Save')); print(date(2026, 10, 19).strftime('%x'))"
@@ -80,8 +91,15 @@ class InternationalizationTest(unittest.TestCase):
                 subprocess.run(["msgfmt", "--" + kind,
                     "--template=" + str(ROOT / ("data/io.github.rafatosta.gtasks." + suffix + ".in")),
                     "-d", str(ROOT / "po"), "-o", str(output)], check=True)
-                self.assertIn("Organize suas tarefas, localmente e com o Google", output.read_text())
-                self.assertIn("Organize your tasks, locally and with Google", output.read_text())
+                content = output.read_text()
+                if kind == "desktop":
+                    self.assertIn("Organize suas tarefas, localmente e com o Google", content)
+                    self.assertIn("Organize your tasks, locally and with Google", content)
+                    self.assertIn("Organiza tus tareas, localmente y con Google", content)
+                else:
+                    self.assertIn('xml:lang="pt-BR"', content)
+                    self.assertIn('xml:lang="es"', content)
+                    self.assertIn('xml:lang="zh-Hans-CN"', content)
 
 
 class StandaloneBundleTest(unittest.TestCase):

@@ -1,0 +1,730 @@
+# Hindi translations for GTasks.
+# Machine translated draft; review welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GTasks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
+"POT-Creation-Date: 2026-10-19 16:15-0300\n"
+"PO-Revision-Date: 2026-11-30 00:00-0300\n"
+"Last-Translator: GTasks contributors\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: gtasks/views/main_window.py
+msgid "Task completed"
+msgstr "कार्य पूरा हो गया"
+
+#: gtasks/views/main_window.py
+msgid "Undo"
+msgstr "पूर्ववत"
+
+#: gtasks/auth/goa.py:44
+msgid "GNOME Online Accounts could not be accessed."
+msgstr "गनोम ऑनलाइन खातों तक नहीं पहुंचा जा सका।"
+
+#: gtasks/auth/goa.py:75
+msgid ""
+"Authorization could not be obtained. Check the Google account in Online "
+"Accounts."
+msgstr ""
+"प्राधिकरण प्राप्त नहीं किया जा सका. ऑनलाइन खातों में Google खाता जांचें."
+
+#: gtasks/auth/goa.py:78
+msgid "GNOME did not return an access token."
+msgstr "गनोम ने एक्सेस टोकन नहीं लौटाया।"
+
+#: gtasks/controllers/task_controller.py:98
+#: gtasks/controllers/task_controller.py:108
+msgid "Select a list first"
+msgstr "पहले एक सूची चुनें"
+
+#: gtasks/repositories/google.py:48
+msgid ""
+"Google authorization has expired. Authorize the account again in Online "
+"Accounts."
+msgstr ""
+"Google प्राधिकरण समाप्त हो गया है. ऑनलाइन खातों में खाते को फिर से अधिकृत "
+"करें।"
+
+#: gtasks/repositories/google.py:51
+msgid ""
+"Google Tasks access was denied. Check the account permissions and whether "
+"the Tasks API is enabled."
+msgstr ""
+"Google कार्य पहुंच अस्वीकृत कर दी गई थी. खाता अनुमतियाँ जाँचें और देखें कि "
+"कार्य API सक्षम है या नहीं।"
+
+#: gtasks/repositories/google.py:54
+msgid "The list or task no longer exists in Google Tasks."
+msgstr "सूची या कार्य अब Google कार्य में मौजूद नहीं है।"
+
+#: gtasks/repositories/google.py:56
+msgid "The Google Tasks request limit has been reached. Try again later."
+msgstr "Google कार्य अनुरोध सीमा पूरी हो गई है. बाद में पुन: प्रयास।"
+
+#: gtasks/repositories/google.py:58
+#, python-brace-format
+msgid "Google Tasks error (HTTP {code})."
+msgstr "Google कार्य त्रुटि (HTTP {code})।"
+
+#: gtasks/repositories/google.py:61
+msgid "Could not connect to Google Tasks."
+msgstr "Google कार्य से कनेक्ट नहीं हो सका."
+
+#: gtasks/repositories/google.py:63
+msgid "Invalid response from Google Tasks."
+msgstr "Google कार्य से अमान्य प्रतिक्रिया."
+
+#: gtasks/repositories/registry.py:53
+#, python-brace-format
+msgid "Data source unavailable: {source}"
+msgstr "डेटा स्रोत अनुपलब्ध: {source}"
+
+#: gtasks/services/task_service.py:48 gtasks/services/task_service.py:59
+msgid "List name cannot be empty"
+msgstr "सूची का नाम खाली नहीं हो सकता"
+
+#: gtasks/services/task_service.py:74 gtasks/views/list_sidebar.py:90
+msgid "The last list in an account cannot be deleted."
+msgstr "किसी खाते की अंतिम सूची को हटाया नहीं जा सकता."
+
+#: gtasks/services/task_service.py:153
+msgid "The title must contain between 1 and 1024 characters."
+msgstr "शीर्षक में 1 से 1024 अक्षर होने चाहिए।"
+
+#: gtasks/services/task_service.py:160
+msgid "Details can contain up to 8192 characters."
+msgstr "विवरण में अधिकतम 8192 अक्षर हो सकते हैं।"
+
+#: gtasks/services/task_service.py:165
+msgid "Choose a valid date."
+msgstr "एक वैध तिथि चुनें."
+
+#: gtasks/services/task_service.py:192
+msgid "Choose another list from the same account or this device."
+msgstr "उसी खाते या इस डिवाइस से दूसरी सूची चुनें."
+
+#: gtasks/views/about_dialog.py:18
+msgid "A task manager for GNOME with local lists and Google Tasks."
+msgstr ""
+"स्थानीय सूचियों और Google कार्यों के साथ GNOME के ​​लिए एक कार्य प्रबंधक।"
+
+#: gtasks/views/list_sidebar.py:49
+msgid "Create List"
+msgstr "सूची बनाएं"
+
+#: gtasks/views/list_sidebar.py:81 gtasks/views/task_panel.py:143
+#, python-brace-format
+msgid "Options for {name}"
+msgstr "{name} के लिए विकल्प"
+
+#: gtasks/views/list_sidebar.py:84 gtasks/views/main_window.py:290
+msgid "Edit List"
+msgstr "सूची संपादित करें"
+
+#: gtasks/views/list_sidebar.py:85 gtasks/views/list_sidebar.py:88
+msgid "Delete List"
+msgstr "सूची हटाएँ"
+
+#: gtasks/views/list_sidebar.py:145 gtasks/views/main_window.py:501
+msgid "On This Device"
+msgstr "इस डिवाइस पर"
+
+#: gtasks/views/list_sidebar.py:190
+msgid "Add a Google account in Settings → Online Accounts."
+msgstr "सेटिंग्स → ऑनलाइन खाते में एक Google खाता जोड़ें।"
+
+#: gtasks/views/main_window.py:56 gtasks/views/preferences_dialog.py:17
+#: gtasks/views/shortcuts_dialog.py:17
+msgid "Preferences"
+msgstr "प्राथमिकताएँ"
+
+#: gtasks/views/main_window.py:57 gtasks/views/shortcuts_dialog.py:12
+#: gtasks/views/shortcuts_dialog.py:18
+msgid "Keyboard Shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#: gtasks/views/main_window.py:58
+msgid "About GTasks"
+msgstr "GTasks के बारे में"
+
+#: gtasks/views/main_window.py:59
+msgid "Quit"
+msgstr "छोड़ना"
+
+#: gtasks/views/main_window.py:61
+msgid "Main Menu (F10)"
+msgstr "मुख्य मेनू (F10)"
+
+#: gtasks/views/main_window.py:66 gtasks/views/shortcuts_dialog.py:19
+msgid "Refresh Lists and Tasks"
+msgstr "सूचियाँ और कार्य ताज़ा करें"
+
+#: gtasks/views/main_window.py:85
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#: gtasks/views/main_window.py:96 gtasks/views/main_window.py:497
+msgid "Tasks"
+msgstr "कार्य"
+
+#: gtasks/views/main_window.py:195
+msgid "The list or task is no longer available."
+msgstr "सूची या कार्य अब उपलब्ध नहीं है."
+
+#: gtasks/views/main_window.py:199
+msgid "The operation could not be completed."
+msgstr "ऑपरेशन पूरा नहीं किया जा सकता है।"
+
+#: gtasks/views/main_window.py:229
+msgid "Looking for Google accounts…"
+msgstr "Google खाते खोज रहे हैं..."
+
+#: gtasks/views/main_window.py:249
+msgid "The account could not be synchronized."
+msgstr "खाता सिंक्रनाइज़ नहीं किया जा सका."
+
+#: gtasks/views/main_window.py:254
+msgid "Offline with no cached tasks."
+msgstr "बिना किसी कैश्ड कार्यों के ऑफ़लाइन।"
+
+#: gtasks/views/main_window.py:259 gtasks/views/main_window.py:260
+msgid "New List"
+msgstr "नई सूची"
+
+#: gtasks/views/main_window.py:259
+msgid "Choose a name for the list."
+msgstr "सूची के लिए एक नाम चुनें."
+
+#: gtasks/views/main_window.py:264 gtasks/views/main_window.py:295
+#: gtasks/views/main_window.py:323 gtasks/views/main_window.py:412
+#: gtasks/views/main_window.py:432 gtasks/views/main_window.py:461
+#: gtasks/views/task_editor.py:22
+msgid "Cancel"
+msgstr "रद्द करना"
+
+#: gtasks/views/main_window.py:265
+msgid "Create"
+msgstr "बनाएं"
+
+#: gtasks/views/main_window.py:286
+msgid "Creating list…"
+msgstr "सूची बनाई जा रही है..."
+
+#: gtasks/views/main_window.py:290
+msgid "Change the name of the list."
+msgstr "सूची का नाम बदलें."
+
+#: gtasks/views/main_window.py:296 gtasks/views/task_editor.py:25
+msgid "Save"
+msgstr "सहेजें"
+
+#: gtasks/views/main_window.py:312
+msgid "Saving list…"
+msgstr "सूची सहेजी जा रही है..."
+
+#: gtasks/views/main_window.py:320
+msgid "Delete List?"
+msgstr "सूची हटाएं?"
+
+#: gtasks/views/main_window.py:321
+#, python-brace-format
+msgid ""
+"The list “{name}” and all its tasks will be deleted. This cannot be undone."
+msgstr ""
+"सूची “{name}” और उसके सभी कार्य हटा दिए जाएंगे। इसे पूर्ववत नहीं किया जा "
+"सकता।"
+
+#: gtasks/views/main_window.py:324 gtasks/views/main_window.py:413
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: gtasks/views/main_window.py:344
+msgid "Deleting list…"
+msgstr "सूची हटाई जा रही है..."
+
+#: gtasks/views/main_window.py:390
+msgid "Saving task…"
+msgstr "कार्य सहेजा जा रहा है..."
+
+#: gtasks/views/main_window.py:408
+#, python-brace-format
+msgid "The task “{title}” and its subtasks will be deleted."
+msgstr "कार्य \"{title}\" और उसके उपकार्य हटा दिए जाएंगे।"
+
+#: gtasks/views/main_window.py:410
+msgid "This also deletes the task in the original Google document or space."
+msgstr "इससे मूल Google दस्तावेज़ या स्थान में कार्य भी हट जाता है।"
+
+#: gtasks/views/main_window.py:411
+msgid "Delete Task?"
+msgstr "कार्य हटाएँ?"
+
+#: gtasks/views/main_window.py:422
+msgid "Deleting task…"
+msgstr "कार्य हटाया जा रहा है..."
+
+#: gtasks/views/main_window.py:427 gtasks/views/task_panel.py:147
+msgid "Add Subtask"
+msgstr "उपकार्य जोड़ें"
+
+#: gtasks/views/main_window.py:427
+#, python-brace-format
+msgid "In “{title}”."
+msgstr "\"{title}\" में।"
+
+#: gtasks/views/main_window.py:428
+msgid "Subtask Title"
+msgstr "उपकार्य शीर्षक"
+
+#: gtasks/views/main_window.py:433
+msgid "Add"
+msgstr "जोड़ना"
+
+#: gtasks/views/main_window.py:446
+msgid "Creating subtask…"
+msgstr "उपकार्य बनाया जा रहा है..."
+
+#: gtasks/views/main_window.py:454
+msgid ""
+"Create another list in this account or on this device to move the task."
+msgstr ""
+"कार्य को स्थानांतरित करने के लिए इस खाते में या इस डिवाइस पर एक और सूची "
+"बनाएं।"
+
+#: gtasks/views/main_window.py:456
+msgid "Move Task"
+msgstr "कार्य ले जाएँ"
+
+#: gtasks/views/main_window.py:456
+msgid "Choose a list from the same account or device."
+msgstr "उसी खाते या डिवाइस से एक सूची चुनें."
+
+#: gtasks/views/main_window.py:458
+msgid "List"
+msgstr "सूची"
+
+#: gtasks/views/main_window.py:462
+msgid "Move"
+msgstr "स्थानांतरित करें"
+
+#: gtasks/views/main_window.py:471
+msgid "Moving task…"
+msgstr "कार्य स्थानांतरित किया जा रहा है…"
+
+#: gtasks/views/main_window.py:490
+msgid "Updating task…"
+msgstr "कार्य अपडेट हो रहा है..."
+
+#: gtasks/views/main_window.py:507
+msgid "Select a List to View Tasks"
+msgstr "कार्य देखने के लिए एक सूची चुनें"
+
+#: gtasks/views/main_window.py:508 gtasks/views/task_panel.py:69
+msgid "Create a List to Get Started"
+msgstr "आरंभ करने के लिए एक सूची बनाएं"
+
+#: gtasks/views/main_window.py:520
+msgid "No Pending Tasks"
+msgstr "कोई लंबित कार्य नहीं"
+
+#: gtasks/views/main_window.py:523
+msgid "Synchronizing tasks…"
+msgstr "कार्यों को सिंक्रनाइज़ किया जा रहा है…"
+
+#: gtasks/views/main_window.py:526
+msgid "No local copy is available. Refresh to synchronize."
+msgstr "कोई स्थानीय प्रति उपलब्ध नहीं है. सिंक्रनाइज़ करने के लिए ताज़ा करें."
+
+#: gtasks/views/preferences_dialog.py:22
+msgid "Synchronization"
+msgstr "तुल्यकालन"
+
+#: gtasks/views/preferences_dialog.py:26
+msgid "Synchronize on Startup"
+msgstr "स्टार्टअप पर सिंक्रोनाइज़ करें"
+
+#: gtasks/views/preferences_dialog.py:27
+msgid "Refresh Google accounts when GTasks starts"
+msgstr "GTasks प्रारंभ होने पर Google खाते रीफ़्रेश करें"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Disabled"
+msgstr "अक्षम"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 5 minutes"
+msgstr "हर 5 मिनट में"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 15 minutes"
+msgstr "हर 15 मिनट में"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 30 minutes"
+msgstr "हर 30 मिनट में"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 60 minutes"
+msgstr "हर 60 मिनट में"
+
+#: gtasks/views/preferences_dialog.py:39
+msgid "Automatic Refresh"
+msgstr "स्वचालित ताज़ा करें"
+
+#: gtasks/views/preferences_dialog.py:40
+msgid "Check for changes while GTasks is open"
+msgstr "जब GTasks खुला हो तो परिवर्तनों की जाँच करें"
+
+#: gtasks/views/preferences_dialog.py:56
+msgid "Appearance"
+msgstr "उपस्थिति"
+
+#: gtasks/views/preferences_dialog.py:60
+msgid "Show Completed Tasks"
+msgstr "पूर्ण किए गए कार्य दिखाएँ"
+
+#: gtasks/views/preferences_dialog.py:61
+msgid "Show completed tasks alongside pending tasks"
+msgstr "लंबित कार्यों के साथ-साथ पूर्ण किए गए कार्य भी दिखाएँ"
+
+#: gtasks/views/preferences_dialog.py:69
+msgid "Restore Last List"
+msgstr "अंतिम सूची पुनर्स्थापित करें"
+
+#: gtasks/views/preferences_dialog.py:70
+msgid "Reopen the last selected list on startup"
+msgstr "स्टार्टअप पर अंतिम चयनित सूची को फिर से खोलें"
+
+#: gtasks/views/preferences_dialog.py:77
+msgid "Writing"
+msgstr "लिखना"
+
+#: gtasks/views/preferences_dialog.py:79
+msgid "Check Spelling"
+msgstr "स्पेलिंग जांचो"
+
+#: gtasks/views/preferences_dialog.py:80
+msgid "Underline words and offer suggestions in text fields"
+msgstr "शब्दों को रेखांकित करें और पाठ क्षेत्रों में सुझाव दें"
+
+#: gtasks/views/preferences_dialog.py:87
+msgid "Storage"
+msgstr "भंडारण"
+
+#: gtasks/views/preferences_dialog.py:89
+msgid ""
+"Local lists are saved on this device. Google accounts keep a copy for "
+"offline viewing; remote changes require a connection."
+msgstr ""
+"स्थानीय सूचियाँ इस डिवाइस पर सहेजी जाती हैं. Google खाते ऑफ़लाइन देखने के "
+"लिए एक प्रति रखते हैं; दूरस्थ परिवर्तनों के लिए कनेक्शन की आवश्यकता होती है."
+
+#: gtasks/views/shortcuts_dialog.py:13
+msgid "General"
+msgstr "सामान्य"
+
+#: gtasks/views/shortcuts_dialog.py:15
+msgid "Quit Application"
+msgstr "आवेदन छोड़ें"
+
+#: gtasks/views/shortcuts_dialog.py:16
+msgid "Close Window or Dialog"
+msgstr "विंडो या डायलॉग बंद करें"
+
+#: gtasks/views/shortcuts_dialog.py:23
+msgid "Navigation"
+msgstr "मार्गदर्शन"
+
+#: gtasks/views/shortcuts_dialog.py:24
+msgid "Open Main Menu"
+msgstr "मुख्य मेनू खोलें"
+
+#: gtasks/views/shortcuts_dialog.py:25
+msgid "Go Back"
+msgstr "वापस जाओ"
+
+#: gtasks/views/shortcuts_dialog.py:26
+msgid "Close Dialog or Menu"
+msgstr "डायलॉग या मेनू बंद करें"
+
+#: gtasks/views/task_editor.py:19
+msgid "Edit Task"
+msgstr "कार्य संपादित करें"
+
+#: gtasks/views/task_editor.py:34
+msgid "Title"
+msgstr "शीर्षक"
+
+#: gtasks/views/task_editor.py:40
+msgid "Details"
+msgstr "विवरण"
+
+#: gtasks/views/task_editor.py:40
+msgid "Right-click to see suggestions and choose a language."
+msgstr "सुझाव देखने और भाषा चुनने के लिए राइट-क्लिक करें।"
+
+#: gtasks/views/task_editor.py:45
+msgid "The details of this task are managed by Google."
+msgstr "इस कार्य का विवरण Google द्वारा प्रबंधित किया जाता है."
+
+#: gtasks/views/task_editor.py:50
+msgid "Task Details"
+msgstr "कार्य विवरण"
+
+#: gtasks/views/task_editor.py:54
+msgid "Date"
+msgstr "तारीख"
+
+#: gtasks/views/task_editor.py:54
+msgid "The day scheduled for this task."
+msgstr "इस कार्य हेतु निर्धारित दिन."
+
+#: gtasks/views/task_editor.py:55
+msgid "Set a Date"
+msgstr "एक तिथि निर्धारित करें"
+
+#: gtasks/views/task_editor.py:75
+msgid "Today"
+msgstr "आज"
+
+#: gtasks/views/task_editor.py:75
+msgid "Tomorrow"
+msgstr "कल"
+
+#: gtasks/views/task_editor.py:113
+msgid "The task could not be saved. Try again."
+msgstr "कार्य सहेजा नहीं जा सका. पुनः प्रयास करें।"
+
+#: gtasks/views/task_panel.py:42
+msgid "Add a task"
+msgstr "कोई कार्य जोड़ें"
+
+#: gtasks/views/task_panel.py:50
+msgid "Add Task"
+msgstr "कार्य जोड़ें"
+
+#: gtasks/views/task_panel.py:100
+msgid "This List Has No Tasks"
+msgstr "इस सूची में कोई कार्य नहीं है"
+
+#: gtasks/views/task_panel.py:124
+#, python-brace-format
+msgid "Subtask of {title}"
+msgstr "{title} का उपकार्य"
+
+#: gtasks/views/task_panel.py:124
+msgid "Subtask"
+msgstr "उपकार्य"
+
+#: gtasks/views/task_panel.py:126
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "दिनांक: {date}"
+
+#: gtasks/views/task_panel.py:133
+msgid "Mark as Incomplete"
+msgstr "अपूर्ण के रूप में चिह्नित करें"
+
+#: gtasks/views/task_panel.py:133
+msgid "Complete Task"
+msgstr "पूरा कार्य"
+
+#: gtasks/views/task_panel.py:146
+msgid "Edit Details and Date"
+msgstr "विवरण और दिनांक संपादित करें"
+
+#: gtasks/views/task_panel.py:148
+msgid "Move to Another List"
+msgstr "दूसरी सूची पर जाएँ"
+
+#: gtasks/views/task_panel.py:149
+msgid "Delete Task"
+msgstr "कार्य हटाएँ"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:3
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:4
+msgid "GTasks"
+msgstr "GTasks"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:4
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:5
+msgid "Tasks for GNOME"
+msgstr "गनोम के लिए कार्य"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:9
+msgid ""
+"Manage local and Google Tasks lists in one native GNOME application. "
+"Previously synchronized tasks can be viewed offline."
+msgstr ""
+"एक मूल GNOME एप्लिकेशन में स्थानीय और Google कार्य सूचियाँ प्रबंधित करें। "
+"पहले से सिंक्रनाइज़ किए गए कार्यों को ऑफ़लाइन देखा जा सकता है।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:19
+msgid "Organize local tasks and Google Tasks lists"
+msgstr "स्थानीय कार्यों और Google कार्य सूचियों को व्यवस्थित करें"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:24
+msgid "Edit task notes and dates"
+msgstr "कार्य नोट्स और दिनांक संपादित करें"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:29
+msgid "Manage tasks in a narrow window"
+msgstr "एक संकीर्ण विंडो में कार्य प्रबंधित करें"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:6
+msgid "Synchronize Google accounts on startup"
+msgstr "स्टार्टअप पर Google खाते सिंक्रनाइज़ करें"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:10
+msgid "Minutes between background synchronizations (0 disables it)"
+msgstr "पृष्ठभूमि सिंक्रनाइज़ेशन के बीच मिनट (0 इसे अक्षम करता है)"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:14
+msgid "Display completed tasks"
+msgstr "पूर्ण किए गए कार्य प्रदर्शित करें"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:18
+msgid "Restore the previously selected list"
+msgstr "पहले से चयनित सूची को पुनर्स्थापित करें"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:22
+msgid "Check spelling in editable text fields"
+msgstr "संपादन योग्य पाठ फ़ील्ड में वर्तनी की जाँच करें"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:26
+msgid "Dictionary used for spelling suggestions"
+msgstr "वर्तनी सुझावों के लिए शब्दकोश का उपयोग किया जाता है"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:30
+msgid "Source of the last selected list"
+msgstr "अंतिम चयनित सूची का स्रोत"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:34
+msgid "Identifier of the last selected list"
+msgstr "अंतिम चयनित सूची का पहचानकर्ता"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Organize your tasks, locally and with Google"
+msgstr "अपने कार्यों को स्थानीय स्तर पर और Google के साथ व्यवस्थित करें"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Plan your day, organize projects, and keep track of what you have finished. "
+"GTasks brings local lists and Google Tasks together in an adaptive "
+"application for GNOME. Start with lists on your computer without needing a "
+"Google account."
+msgstr ""
+"अपने दिन की योजना बनाएं, परियोजनाओं को व्यवस्थित करें और जो आपने पूरा किया "
+"उसका हिसाब रखें। GTasks GNOME के ​​लिए एक अनुकूली एप्लिकेशन में स्थानीय "
+"सूचियों और Google कार्यों को एक साथ लाता है। Google खाते की आवश्यकता के बिना"
+" अपने कंप्यूटर पर सूचियों से प्रारंभ करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Create and organize lists for work, studies, shopping, and personal "
+"projects."
+msgstr ""
+"काम, अध्ययन, खरीदारी और व्यक्तिगत परियोजनाओं के लिए सूचियाँ बनाएं और "
+"व्यवस्थित करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Add notes and dates to tasks, and break them into smaller steps with "
+"subtasks."
+msgstr ""
+"कार्यों में नोट्स और दिनांक जोड़ें, और उन्हें उप-कार्यों के साथ छोटे चरणों "
+"में विभाजित करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Complete or reopen tasks, show or hide completed items, and move tasks "
+"between lists in the same account or between local lists."
+msgstr ""
+"कार्यों को पूरा करें या फिर से खोलें, पूर्ण किए गए आइटम दिखाएं या छिपाएं, और"
+" कार्यों को एक ही खाते में सूचियों के बीच या स्थानीय सूचियों के बीच "
+"स्थानांतरित करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Access multiple Google accounts configured in GNOME Online Accounts, with "
+"manual or automatic refresh."
+msgstr ""
+"मैन्युअल या स्वचालित रीफ्रेश के साथ, गनोम ऑनलाइन खातों में कॉन्फ़िगर किए गए "
+"एकाधिक Google खातों तक पहुंचें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Check spelling in task titles, notes, and list names using dictionaries "
+"available on your system."
+msgstr ""
+"अपने सिस्टम पर उपलब्ध शब्दकोशों का उपयोग करके कार्य शीर्षकों, नोट्स और सूची "
+"नामों में वर्तनी की जाँच करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use a layout that adapts to narrow windows, with keyboard shortcuts for "
+"common actions."
+msgstr ""
+"ऐसे लेआउट का उपयोग करें जो सामान्य क्रियाओं के लिए कीबोर्ड शॉर्टकट के साथ "
+"संकीर्ण विंडो के अनुकूल हो।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Local lists work fully offline and stay on your computer. Previously "
+"synchronized Google lists and tasks can be viewed offline; creating or "
+"changing Google items requires an internet connection. Local lists are not "
+"automatically uploaded to Google."
+msgstr ""
+"स्थानीय सूचियाँ पूरी तरह ऑफ़लाइन काम करती हैं और आपके कंप्यूटर पर रहती हैं। "
+"पहले से सिंक्रनाइज़ की गई Google सूचियाँ और कार्य ऑफ़लाइन देखे जा सकते हैं; "
+"Google आइटम बनाने या बदलने के लिए इंटरनेट कनेक्शन की आवश्यकता होती है। "
+"स्थानीय सूचियाँ स्वचालित रूप से Google पर अपलोड नहीं की जाती हैं।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Google Tasks integration is optional and requires GNOME Online Accounts "
+"(GOA) to be installed and running on your host system, with a Google account"
+" authorized for Google Tasks. GOA is not included in this Flatpak. Without "
+"GOA, you can still create and manage local lists and tasks offline."
+msgstr ""
+"Google कार्य एकीकरण वैकल्पिक है और Google कार्य के लिए अधिकृत Google खाते के"
+" साथ आपके होस्ट सिस्टम पर GNOME ऑनलाइन खाते (GOA) को स्थापित और चलाने की "
+"आवश्यकता है। इस फ़्लैटपैक में GOA शामिल नहीं है। GOA के बिना, आप अभी भी "
+"स्थानीय सूचियाँ और कार्य ऑफ़लाइन बना और प्रबंधित कर सकते हैं।"
+
+#: data/io.github.rafatosta.gtasks.desktop.in
+msgid "Tasks;Todo;To-do;Lists;Productivity;Google Tasks;"
+msgstr "कार्य;कार्य;करने योग्य कार्य;सूचियाँ;उत्पादकता;Google कार्य;"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "First release of GTasks."
+msgstr "जीटास्क की पहली रिलीज."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Organize local lists and tasks offline, with notes, dates, and subtasks."
+msgstr ""
+"स्थानीय सूचियों और कार्यों को नोट्स, तिथियों और उप-कार्यों के साथ ऑफ़लाइन "
+"व्यवस्थित करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Connect Google Tasks accounts through GNOME Online Accounts, with manual or "
+"automatic refresh."
+msgstr ""
+"Google कार्य खातों को गनोम ऑनलाइन खातों के माध्यम से मैन्युअल या स्वचालित "
+"रीफ्रेश के साथ कनेक्ट करें।"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use an adaptive interface with spell checking, keyboard shortcuts, and "
+"Brazilian Portuguese translations."
+msgstr ""
+"वर्तनी जाँच, कीबोर्ड शॉर्टकट और ब्राज़ीलियाई पुर्तगाली अनुवाद के साथ एक "
+"अनुकूली इंटरफ़ेस का उपयोग करें।"

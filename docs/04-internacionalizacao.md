@@ -1,14 +1,14 @@
 # Internacionalização e traduções
 
-**Status:** implementado com Gettext, catálogo `pt_BR`, integração Meson e metadados localizados.
+**Status:** implementado com Gettext, catálogos `pt_BR`, `es`, `zh_CN`, `hi`, `ar` e `fr`, integração Meson e metadados localizados.
 
 ## 1. Política de idiomas
 
 - **Idioma-fonte:** inglês (`en`), inclusive mensagens de erro, `.desktop`, metainfo e textos do aplicativo.
-- **Primeira tradução:** português brasileiro (`pt_BR`).
+- **Traduções disponíveis:** português brasileiro (`pt_BR`), espanhol (`es`), chinês simplificado (`zh_CN`), hindi (`hi`), árabe (`ar`) e francês (`fr`).
 - **Sistema:** GNU Gettext integrado ao Meson.
 - **Seleção:** respeitar o locale do usuário pelo mecanismo padrão GNOME/GLib; não introduzir seletor próprio na primeira versão.
-- **Evolução:** outros idiomas serão adicionados em arquivos `.po`, sem copiar componentes ou telas.
+- **Evolução:** novos idiomas são adicionados em arquivos `.po`, sem copiar componentes ou telas.
 
 Inglês é a origem dos `msgid`; não devem existir textos em inglês escritos em duplicidade para cada idioma.
 
@@ -19,6 +19,11 @@ po/
 ├── LINGUAS
 ├── POTFILES.in
 ├── pt_BR.po
+├── es.po
+├── zh_CN.po
+├── hi.po
+├── ar.po
+├── fr.po
 └── meson.build
 
 data/
@@ -72,9 +77,9 @@ O identificador do aplicativo, chaves internas, URLs, nomes D-Bus e parâmetros 
 
 1. Desenvolver a funcionalidade com texto-fonte em inglês e marcas de tradução.
 2. Atualizar o catálogo Gettext quando houver novos textos.
-3. Revisar o `pt_BR.po` no mesmo ciclo da mudança.
+3. Revisar os catálogos `.po` no mesmo ciclo da mudança.
 4. Compilar e validar os catálogos, verificando placeholders, plurais e contextos.
-5. Testar manualmente a interface em `en` e `pt_BR` nas telas alteradas.
+5. Testar manualmente a interface nos idiomas afetados, incluindo o layout da direita para a esquerda em `ar`.
 6. Em mudanças extensas, verificar truncamento, labels acessíveis e disposição de botões.
 
 Se uma tradução estiver incompleta, a aplicação deve recorrer naturalmente ao texto-fonte, sem deixar chaves ou identificadores técnicos visíveis.
@@ -83,7 +88,7 @@ Se uma tradução estiver incompleta, a aplicação deve recorrer naturalmente a
 
 O uso de Weblate ou plataforma de tradução poderá ser incorporado quando o volume de traduções justificar. Nenhum serviço externo de tradução será obrigatório na v1.
 
-A política do Flathub exige localização inglesa completa e rejeita traduções automáticas de baixa qualidade. O projeto mantém **revisão humana** da terminologia e do sentido, independentemente de ferramentas de apoio usadas na edição.
+A política do Flathub exige localização inglesa completa e rejeita traduções automáticas de baixa qualidade. Os novos catálogos `es`, `zh_CN`, `hi`, `ar` e `fr` foram gerados com apoio de tradução automática e receberam uma revisão técnica inicial de placeholders e termos da interface. **Ainda precisam de revisão por falantes dos idiomas** antes de serem considerados traduções finais para publicação.
 
 Referência: [Flathub — Localisation policy](https://docs.flathub.org/docs/for-app-authors/requirements#localisation-policy).
 
@@ -94,13 +99,15 @@ Referência: [Flathub — Localisation policy](https://docs.flathub.org/docs/for
 catálogos instalado. Em execução a partir das fontes, `GTASKS_LOCALEDIR` permite
 apontar para catálogos compilados sem alterar o idioma salvo no desktop.
 
-O template `po/gtasks.pot` e a tradução `po/pt_BR.po` são versionados. Para
+O template `po/gtasks.pot` e os catálogos listados em `po/LINGUAS` são versionados. Para
 atualizar as mensagens em um ambiente com as dependências de construção:
 
 ```sh
 meson compile -C _build gtasks-pot
 meson compile -C _build gtasks-update-po
-msgfmt --check --check-format -o /tmp/gtasks.mo po/pt_BR.po
+for lang in $(cat po/LINGUAS); do
+  msgfmt --check --check-format -o /tmp/gtasks-${lang}.mo po/${lang}.po
+done
 ```
 
 Para testar a tradução sem instalar o aplicativo:

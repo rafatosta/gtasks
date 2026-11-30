@@ -1,0 +1,722 @@
+# Arabic translations for GTasks.
+# Machine translated draft; review welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GTasks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
+"POT-Creation-Date: 2026-10-19 16:15-0300\n"
+"PO-Revision-Date: 2026-11-30 00:00-0300\n"
+"Last-Translator: GTasks contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#: gtasks/views/main_window.py
+msgid "Task completed"
+msgstr "اكتملت المهمة"
+
+#: gtasks/views/main_window.py
+msgid "Undo"
+msgstr "تراجع"
+
+#: gtasks/auth/goa.py:44
+msgid "GNOME Online Accounts could not be accessed."
+msgstr "لا يمكن الوصول إلى حسابات جنوم عبر الإنترنت."
+
+#: gtasks/auth/goa.py:75
+msgid ""
+"Authorization could not be obtained. Check the Google account in Online "
+"Accounts."
+msgstr ""
+"لا يمكن الحصول على الترخيص. تحقق من حساب Google في الحسابات عبر الإنترنت."
+
+#: gtasks/auth/goa.py:78
+msgid "GNOME did not return an access token."
+msgstr "لم يُرجع جنوم رمز الوصول."
+
+#: gtasks/controllers/task_controller.py:98
+#: gtasks/controllers/task_controller.py:108
+msgid "Select a list first"
+msgstr "حدد القائمة أولاً"
+
+#: gtasks/repositories/google.py:48
+msgid ""
+"Google authorization has expired. Authorize the account again in Online "
+"Accounts."
+msgstr ""
+"انتهت صلاحية ترخيص Google. قم بتخويل الحساب مرة أخرى في الحسابات عبر "
+"الإنترنت."
+
+#: gtasks/repositories/google.py:51
+msgid ""
+"Google Tasks access was denied. Check the account permissions and whether "
+"the Tasks API is enabled."
+msgstr ""
+"تم رفض الوصول إلى مهام Google. تحقق من أذونات الحساب وما إذا كانت واجهة "
+"برمجة تطبيقات المهام ممكّنة أم لا."
+
+#: gtasks/repositories/google.py:54
+msgid "The list or task no longer exists in Google Tasks."
+msgstr "لم تعد القائمة أو المهمة موجودة في مهام Google."
+
+#: gtasks/repositories/google.py:56
+msgid "The Google Tasks request limit has been reached. Try again later."
+msgstr "تم الوصول إلى الحد الأقصى لطلبات مهام Google. حاول مرة أخرى لاحقًا."
+
+#: gtasks/repositories/google.py:58
+#, python-brace-format
+msgid "Google Tasks error (HTTP {code})."
+msgstr "خطأ في مهام Google (HTTP {code})."
+
+#: gtasks/repositories/google.py:61
+msgid "Could not connect to Google Tasks."
+msgstr "تعذر الاتصال بمهام Google."
+
+#: gtasks/repositories/google.py:63
+msgid "Invalid response from Google Tasks."
+msgstr "استجابة غير صالحة من مهام Google."
+
+#: gtasks/repositories/registry.py:53
+#, python-brace-format
+msgid "Data source unavailable: {source}"
+msgstr "مصدر البيانات غير متاح: {source}"
+
+#: gtasks/services/task_service.py:48 gtasks/services/task_service.py:59
+msgid "List name cannot be empty"
+msgstr "لا يمكن أن يكون اسم القائمة فارغًا"
+
+#: gtasks/services/task_service.py:74 gtasks/views/list_sidebar.py:90
+msgid "The last list in an account cannot be deleted."
+msgstr "لا يمكن حذف القائمة الأخيرة في الحساب."
+
+#: gtasks/services/task_service.py:153
+msgid "The title must contain between 1 and 1024 characters."
+msgstr "يجب أن يحتوي العنوان على ما بين 1 و1024 حرفًا."
+
+#: gtasks/services/task_service.py:160
+msgid "Details can contain up to 8192 characters."
+msgstr "يمكن أن تحتوي التفاصيل على ما يصل إلى 8192 حرفًا."
+
+#: gtasks/services/task_service.py:165
+msgid "Choose a valid date."
+msgstr "اختر تاريخًا صالحًا."
+
+#: gtasks/services/task_service.py:192
+msgid "Choose another list from the same account or this device."
+msgstr "اختر قائمة أخرى من نفس الحساب أو هذا الجهاز."
+
+#: gtasks/views/about_dialog.py:18
+msgid "A task manager for GNOME with local lists and Google Tasks."
+msgstr "مدير مهام جنوم مع القوائم المحلية ومهام جوجل."
+
+#: gtasks/views/list_sidebar.py:49
+msgid "Create List"
+msgstr "إنشاء قائمة"
+
+#: gtasks/views/list_sidebar.py:81 gtasks/views/task_panel.py:143
+#, python-brace-format
+msgid "Options for {name}"
+msgstr "خيارات لـ {name}"
+
+#: gtasks/views/list_sidebar.py:84 gtasks/views/main_window.py:290
+msgid "Edit List"
+msgstr "تحرير القائمة"
+
+#: gtasks/views/list_sidebar.py:85 gtasks/views/list_sidebar.py:88
+msgid "Delete List"
+msgstr "حذف القائمة"
+
+#: gtasks/views/list_sidebar.py:145 gtasks/views/main_window.py:501
+msgid "On This Device"
+msgstr "على هذا الجهاز"
+
+#: gtasks/views/list_sidebar.py:190
+msgid "Add a Google account in Settings → Online Accounts."
+msgstr "أضف حساب Google في الإعدادات → الحسابات عبر الإنترنت."
+
+#: gtasks/views/main_window.py:56 gtasks/views/preferences_dialog.py:17
+#: gtasks/views/shortcuts_dialog.py:17
+msgid "Preferences"
+msgstr "التفضيلات"
+
+#: gtasks/views/main_window.py:57 gtasks/views/shortcuts_dialog.py:12
+#: gtasks/views/shortcuts_dialog.py:18
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: gtasks/views/main_window.py:58
+msgid "About GTasks"
+msgstr "حول GTasks"
+
+#: gtasks/views/main_window.py:59
+msgid "Quit"
+msgstr "خروج"
+
+#: gtasks/views/main_window.py:61
+msgid "Main Menu (F10)"
+msgstr "القائمة الرئيسية (F10)"
+
+#: gtasks/views/main_window.py:66 gtasks/views/shortcuts_dialog.py:19
+msgid "Refresh Lists and Tasks"
+msgstr "تحديث القوائم والمهام"
+
+#: gtasks/views/main_window.py:85
+msgid "Lists"
+msgstr "القوائم"
+
+#: gtasks/views/main_window.py:96 gtasks/views/main_window.py:497
+msgid "Tasks"
+msgstr "المهام"
+
+#: gtasks/views/main_window.py:195
+msgid "The list or task is no longer available."
+msgstr "القائمة أو المهمة لم تعد متوفرة."
+
+#: gtasks/views/main_window.py:199
+msgid "The operation could not be completed."
+msgstr "لا يمكن إكمال العملية."
+
+#: gtasks/views/main_window.py:229
+msgid "Looking for Google accounts…"
+msgstr "جارٍ البحث عن حسابات Google..."
+
+#: gtasks/views/main_window.py:249
+msgid "The account could not be synchronized."
+msgstr "لا يمكن مزامنة الحساب."
+
+#: gtasks/views/main_window.py:254
+msgid "Offline with no cached tasks."
+msgstr "غير متصل بدون مهام مخزنة مؤقتًا."
+
+#: gtasks/views/main_window.py:259 gtasks/views/main_window.py:260
+msgid "New List"
+msgstr "قائمة جديدة"
+
+#: gtasks/views/main_window.py:259
+msgid "Choose a name for the list."
+msgstr "اختر اسمًا للقائمة."
+
+#: gtasks/views/main_window.py:264 gtasks/views/main_window.py:295
+#: gtasks/views/main_window.py:323 gtasks/views/main_window.py:412
+#: gtasks/views/main_window.py:432 gtasks/views/main_window.py:461
+#: gtasks/views/task_editor.py:22
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: gtasks/views/main_window.py:265
+msgid "Create"
+msgstr "إنشاء"
+
+#: gtasks/views/main_window.py:286
+msgid "Creating list…"
+msgstr "جارٍ إنشاء القائمة..."
+
+#: gtasks/views/main_window.py:290
+msgid "Change the name of the list."
+msgstr "تغيير اسم القائمة."
+
+#: gtasks/views/main_window.py:296 gtasks/views/task_editor.py:25
+msgid "Save"
+msgstr "حفظ"
+
+#: gtasks/views/main_window.py:312
+msgid "Saving list…"
+msgstr "جارٍ حفظ القائمة…"
+
+#: gtasks/views/main_window.py:320
+msgid "Delete List?"
+msgstr "هل تريد حذف القائمة؟"
+
+#: gtasks/views/main_window.py:321
+#, python-brace-format
+msgid ""
+"The list “{name}” and all its tasks will be deleted. This cannot be undone."
+msgstr "سيتم حذف القائمة \"{name}\" وجميع مهامها. لا يمكن التراجع عن هذا."
+
+#: gtasks/views/main_window.py:324 gtasks/views/main_window.py:413
+msgid "Delete"
+msgstr "حذف"
+
+#: gtasks/views/main_window.py:344
+msgid "Deleting list…"
+msgstr "جارٍ حذف القائمة…"
+
+#: gtasks/views/main_window.py:390
+msgid "Saving task…"
+msgstr "جارٍ حفظ المهمة..."
+
+#: gtasks/views/main_window.py:408
+#, python-brace-format
+msgid "The task “{title}” and its subtasks will be deleted."
+msgstr "سيتم حذف المهمة \"{title}\" ومهامها الفرعية."
+
+#: gtasks/views/main_window.py:410
+msgid "This also deletes the task in the original Google document or space."
+msgstr ""
+"يؤدي هذا أيضًا إلى حذف المهمة الموجودة في مستند Google الأصلي أو مساحته."
+
+#: gtasks/views/main_window.py:411
+msgid "Delete Task?"
+msgstr "هل تريد حذف المهمة؟"
+
+#: gtasks/views/main_window.py:422
+msgid "Deleting task…"
+msgstr "جارٍ حذف المهمة…"
+
+#: gtasks/views/main_window.py:427 gtasks/views/task_panel.py:147
+msgid "Add Subtask"
+msgstr "إضافة مهمة فرعية"
+
+#: gtasks/views/main_window.py:427
+#, python-brace-format
+msgid "In “{title}”."
+msgstr "في \"{title}\"."
+
+#: gtasks/views/main_window.py:428
+msgid "Subtask Title"
+msgstr "عنوان المهمة الفرعية"
+
+#: gtasks/views/main_window.py:433
+msgid "Add"
+msgstr "إضافة"
+
+#: gtasks/views/main_window.py:446
+msgid "Creating subtask…"
+msgstr "جارٍ إنشاء مهمة فرعية..."
+
+#: gtasks/views/main_window.py:454
+msgid ""
+"Create another list in this account or on this device to move the task."
+msgstr "قم بإنشاء قائمة أخرى في هذا الحساب أو على هذا الجهاز لنقل المهمة."
+
+#: gtasks/views/main_window.py:456
+msgid "Move Task"
+msgstr "نقل المهمة"
+
+#: gtasks/views/main_window.py:456
+msgid "Choose a list from the same account or device."
+msgstr "اختر قائمة من نفس الحساب أو الجهاز."
+
+#: gtasks/views/main_window.py:458
+msgid "List"
+msgstr "قائمة"
+
+#: gtasks/views/main_window.py:462
+msgid "Move"
+msgstr "نقل"
+
+#: gtasks/views/main_window.py:471
+msgid "Moving task…"
+msgstr "جارٍ نقل المهمة…"
+
+#: gtasks/views/main_window.py:490
+msgid "Updating task…"
+msgstr "جارٍ تحديث المهمة..."
+
+#: gtasks/views/main_window.py:507
+msgid "Select a List to View Tasks"
+msgstr "حدد قائمة لعرض المهام"
+
+#: gtasks/views/main_window.py:508 gtasks/views/task_panel.py:69
+msgid "Create a List to Get Started"
+msgstr "قم بإنشاء قائمة للبدء"
+
+#: gtasks/views/main_window.py:520
+msgid "No Pending Tasks"
+msgstr "لا توجد مهام معلقة"
+
+#: gtasks/views/main_window.py:523
+msgid "Synchronizing tasks…"
+msgstr "جارٍ مزامنة المهام..."
+
+#: gtasks/views/main_window.py:526
+msgid "No local copy is available. Refresh to synchronize."
+msgstr "لا توجد نسخة محلية متاحة. قم بالتحديث للمزامنة."
+
+#: gtasks/views/preferences_dialog.py:22
+msgid "Synchronization"
+msgstr "التزامن"
+
+#: gtasks/views/preferences_dialog.py:26
+msgid "Synchronize on Startup"
+msgstr "المزامنة عند بدء التشغيل"
+
+#: gtasks/views/preferences_dialog.py:27
+msgid "Refresh Google accounts when GTasks starts"
+msgstr "قم بتحديث حسابات Google عند بدء تشغيل GTasks"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Disabled"
+msgstr "عاجز"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 5 minutes"
+msgstr "كل 5 دقائق"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 15 minutes"
+msgstr "كل 15 دقيقة"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 30 minutes"
+msgstr "كل 30 دقيقة"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 60 minutes"
+msgstr "كل 60 دقيقة"
+
+#: gtasks/views/preferences_dialog.py:39
+msgid "Automatic Refresh"
+msgstr "التحديث التلقائي"
+
+#: gtasks/views/preferences_dialog.py:40
+msgid "Check for changes while GTasks is open"
+msgstr "تحقق من التغييرات أثناء فتح GTasks"
+
+#: gtasks/views/preferences_dialog.py:56
+msgid "Appearance"
+msgstr "مظهر"
+
+#: gtasks/views/preferences_dialog.py:60
+msgid "Show Completed Tasks"
+msgstr "إظهار المهام المكتملة"
+
+#: gtasks/views/preferences_dialog.py:61
+msgid "Show completed tasks alongside pending tasks"
+msgstr "إظهار المهام المكتملة إلى جانب المهام المعلقة"
+
+#: gtasks/views/preferences_dialog.py:69
+msgid "Restore Last List"
+msgstr "استعادة القائمة الأخيرة"
+
+#: gtasks/views/preferences_dialog.py:70
+msgid "Reopen the last selected list on startup"
+msgstr "أعد فتح القائمة الأخيرة المحددة عند بدء التشغيل"
+
+#: gtasks/views/preferences_dialog.py:77
+msgid "Writing"
+msgstr "كتابة"
+
+#: gtasks/views/preferences_dialog.py:79
+msgid "Check Spelling"
+msgstr "التدقيق الإملائي"
+
+#: gtasks/views/preferences_dialog.py:80
+msgid "Underline words and offer suggestions in text fields"
+msgstr "ضع خطًا تحت الكلمات وقدم اقتراحات في حقول النص"
+
+#: gtasks/views/preferences_dialog.py:87
+msgid "Storage"
+msgstr "تخزين"
+
+#: gtasks/views/preferences_dialog.py:89
+msgid ""
+"Local lists are saved on this device. Google accounts keep a copy for "
+"offline viewing; remote changes require a connection."
+msgstr ""
+"يتم حفظ القوائم المحلية على هذا الجهاز. تحتفظ حسابات Google بنسخة للعرض في "
+"وضع عدم الاتصال؛ التغييرات عن بعد تتطلب اتصالاً."
+
+#: gtasks/views/shortcuts_dialog.py:13
+msgid "General"
+msgstr "عام"
+
+#: gtasks/views/shortcuts_dialog.py:15
+msgid "Quit Application"
+msgstr "قم بإنهاء التطبيق"
+
+#: gtasks/views/shortcuts_dialog.py:16
+msgid "Close Window or Dialog"
+msgstr "إغلاق النافذة أو الحوار"
+
+#: gtasks/views/shortcuts_dialog.py:23
+msgid "Navigation"
+msgstr "ملاحة"
+
+#: gtasks/views/shortcuts_dialog.py:24
+msgid "Open Main Menu"
+msgstr "افتح القائمة الرئيسية"
+
+#: gtasks/views/shortcuts_dialog.py:25
+msgid "Go Back"
+msgstr "عُد"
+
+#: gtasks/views/shortcuts_dialog.py:26
+msgid "Close Dialog or Menu"
+msgstr "إغلاق الحوار أو القائمة"
+
+#: gtasks/views/task_editor.py:19
+msgid "Edit Task"
+msgstr "تحرير المهمة"
+
+#: gtasks/views/task_editor.py:34
+msgid "Title"
+msgstr "عنوان"
+
+#: gtasks/views/task_editor.py:40
+msgid "Details"
+msgstr "تفاصيل"
+
+#: gtasks/views/task_editor.py:40
+msgid "Right-click to see suggestions and choose a language."
+msgstr "انقر بزر الماوس الأيمن لرؤية الاقتراحات واختر لغة."
+
+#: gtasks/views/task_editor.py:45
+msgid "The details of this task are managed by Google."
+msgstr "تتم إدارة تفاصيل هذه المهمة بواسطة Google."
+
+#: gtasks/views/task_editor.py:50
+msgid "Task Details"
+msgstr "تفاصيل المهمة"
+
+#: gtasks/views/task_editor.py:54
+msgid "Date"
+msgstr "تاريخ"
+
+#: gtasks/views/task_editor.py:54
+msgid "The day scheduled for this task."
+msgstr "اليوم المقرر لهذه المهمة."
+
+#: gtasks/views/task_editor.py:55
+msgid "Set a Date"
+msgstr "تحديد موعد"
+
+#: gtasks/views/task_editor.py:75
+msgid "Today"
+msgstr "اليوم"
+
+#: gtasks/views/task_editor.py:75
+msgid "Tomorrow"
+msgstr "غداً"
+
+#: gtasks/views/task_editor.py:113
+msgid "The task could not be saved. Try again."
+msgstr "لا يمكن حفظ المهمة. حاول ثانية."
+
+#: gtasks/views/task_panel.py:42
+msgid "Add a task"
+msgstr "أضف مهمة"
+
+#: gtasks/views/task_panel.py:50
+msgid "Add Task"
+msgstr "إضافة مهمة"
+
+#: gtasks/views/task_panel.py:100
+msgid "This List Has No Tasks"
+msgstr "هذه القائمة لا تحتوي على مهام"
+
+#: gtasks/views/task_panel.py:124
+#, python-brace-format
+msgid "Subtask of {title}"
+msgstr "مهمة فرعية لـ {title}"
+
+#: gtasks/views/task_panel.py:124
+msgid "Subtask"
+msgstr "مهمة فرعية"
+
+#: gtasks/views/task_panel.py:126
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "التاريخ: {date}"
+
+#: gtasks/views/task_panel.py:133
+msgid "Mark as Incomplete"
+msgstr "وضع علامة على أنها غير مكتملة"
+
+#: gtasks/views/task_panel.py:133
+msgid "Complete Task"
+msgstr "مهمة كاملة"
+
+#: gtasks/views/task_panel.py:146
+msgid "Edit Details and Date"
+msgstr "تحرير التفاصيل والتاريخ"
+
+#: gtasks/views/task_panel.py:148
+msgid "Move to Another List"
+msgstr "الانتقال إلى قائمة أخرى"
+
+#: gtasks/views/task_panel.py:149
+msgid "Delete Task"
+msgstr "حذف المهمة"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:3
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:4
+msgid "GTasks"
+msgstr "GTasks"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:4
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:5
+msgid "Tasks for GNOME"
+msgstr "مهام جنوم"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:9
+msgid ""
+"Manage local and Google Tasks lists in one native GNOME application. "
+"Previously synchronized tasks can be viewed offline."
+msgstr ""
+"إدارة قوائم المهام المحلية وقوائم مهام Google في تطبيق جنوم أصلي واحد. يمكن "
+"عرض المهام التي تمت مزامنتها مسبقًا دون اتصال بالإنترنت."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:19
+msgid "Organize local tasks and Google Tasks lists"
+msgstr "تنظيم المهام المحلية وقوائم مهام Google"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:24
+msgid "Edit task notes and dates"
+msgstr "تحرير ملاحظات المهمة والتواريخ"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:29
+msgid "Manage tasks in a narrow window"
+msgstr "إدارة المهام في نافذة ضيقة"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:6
+msgid "Synchronize Google accounts on startup"
+msgstr "مزامنة حسابات جوجل عند بدء التشغيل"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:10
+msgid "Minutes between background synchronizations (0 disables it)"
+msgstr "الدقائق بين مزامنة الخلفية (0 يعطلها)"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:14
+msgid "Display completed tasks"
+msgstr "عرض المهام المكتملة"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:18
+msgid "Restore the previously selected list"
+msgstr "استعادة القائمة المحددة مسبقًا"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:22
+msgid "Check spelling in editable text fields"
+msgstr "التدقيق الإملائي في حقول النص القابلة للتحرير"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:26
+msgid "Dictionary used for spelling suggestions"
+msgstr "القاموس المستخدم للاقتراحات الإملائية"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:30
+msgid "Source of the last selected list"
+msgstr "مصدر القائمة الأخيرة المحددة"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:34
+msgid "Identifier of the last selected list"
+msgstr "معرف القائمة الأخيرة المحددة"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Organize your tasks, locally and with Google"
+msgstr "قم بتنظيم مهامك محليًا ومع Google"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Plan your day, organize projects, and keep track of what you have finished. "
+"GTasks brings local lists and Google Tasks together in an adaptive "
+"application for GNOME. Start with lists on your computer without needing a "
+"Google account."
+msgstr ""
+"خطط ليومك، نظم مشاريعك، وتتبع ما أنجزته. تجمع GTasks القوائم المحلية ومهام "
+"Google معًا في تطبيق متكيف لـ GNOME. ابدأ بالقوائم الموجودة على جهاز "
+"الكمبيوتر الخاص بك دون الحاجة إلى حساب Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Create and organize lists for work, studies, shopping, and personal "
+"projects."
+msgstr "إنشاء وتنظيم قوائم العمل والدراسة والتسوق والمشاريع الشخصية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Add notes and dates to tasks, and break them into smaller steps with "
+"subtasks."
+msgstr ""
+"أضف الملاحظات والتواريخ إلى المهام، وقم بتقسيمها إلى خطوات أصغر باستخدام "
+"المهام الفرعية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Complete or reopen tasks, show or hide completed items, and move tasks "
+"between lists in the same account or between local lists."
+msgstr ""
+"أكمل المهام أو أعد فتحها، وإظهار العناصر المكتملة أو إخفائها، وانقل المهام "
+"بين القوائم في نفس الحساب أو بين القوائم المحلية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Access multiple Google accounts configured in GNOME Online Accounts, with "
+"manual or automatic refresh."
+msgstr ""
+"يمكنك الوصول إلى حسابات Google المتعددة التي تم تكوينها في حسابات جنوم عبر "
+"الإنترنت، من خلال التحديث اليدوي أو التلقائي."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Check spelling in task titles, notes, and list names using dictionaries "
+"available on your system."
+msgstr ""
+"قم بإجراء التدقيق الإملائي في عناوين المهام والملاحظات وأسماء القوائم "
+"باستخدام القواميس المتوفرة على نظامك."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use a layout that adapts to narrow windows, with keyboard shortcuts for "
+"common actions."
+msgstr ""
+"استخدم تخطيطًا يتكيف مع النوافذ الضيقة، مع اختصارات لوحة المفاتيح للإجراءات "
+"الشائعة."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Local lists work fully offline and stay on your computer. Previously "
+"synchronized Google lists and tasks can be viewed offline; creating or "
+"changing Google items requires an internet connection. Local lists are not "
+"automatically uploaded to Google."
+msgstr ""
+"تعمل القوائم المحلية بشكل كامل دون اتصال بالإنترنت وتبقى على جهاز الكمبيوتر "
+"الخاص بك. يمكن الاطلاع على قوائم ومهام Google التي تمت مزامنتها مسبقًا في "
+"وضع عدم الاتصال؛ يتطلب إنشاء عناصر Google أو تغييرها اتصالاً بالإنترنت. لا "
+"يتم تحميل القوائم المحلية تلقائيًا إلى Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Google Tasks integration is optional and requires GNOME Online Accounts "
+"(GOA) to be installed and running on your host system, with a Google account"
+" authorized for Google Tasks. GOA is not included in this Flatpak. Without "
+"GOA, you can still create and manage local lists and tasks offline."
+msgstr ""
+"يعد تكامل مهام Google أمرًا اختياريًا ويتطلب تثبيت حسابات GNOME عبر الإنترنت"
+" (GOA) وتشغيلها على نظامك المضيف، باستخدام حساب Google معتمد لمهام Google. "
+"لم يتم تضمين GOA في Flatpak هذا. بدون GOA، لا يزال بإمكانك إنشاء القوائم "
+"والمهام المحلية وإدارتها دون الاتصال بالإنترنت."
+
+#: data/io.github.rafatosta.gtasks.desktop.in
+msgid "Tasks;Todo;To-do;Lists;Productivity;Google Tasks;"
+msgstr "مهام;قائمة مهام;أعمال;قوائم;إنتاجية;Google Tasks;"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "First release of GTasks."
+msgstr "الإصدار الأول من GTasks."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Organize local lists and tasks offline, with notes, dates, and subtasks."
+msgstr ""
+"تنظيم القوائم والمهام المحلية دون الاتصال بالإنترنت، مع الملاحظات والتواريخ "
+"والمهام الفرعية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Connect Google Tasks accounts through GNOME Online Accounts, with manual or "
+"automatic refresh."
+msgstr ""
+"قم بتوصيل حسابات مهام Google من خلال حسابات جنوم عبر الإنترنت، من خلال "
+"التحديث اليدوي أو التلقائي."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use an adaptive interface with spell checking, keyboard shortcuts, and "
+"Brazilian Portuguese translations."
+msgstr ""
+"استخدم واجهة قابلة للتكيف مع التدقيق الإملائي واختصارات لوحة المفاتيح "
+"والترجمات البرتغالية البرازيلية."

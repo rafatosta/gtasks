@@ -1,0 +1,742 @@
+# French translations for GTasks.
+# Machine translated draft; review welcome.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GTasks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
+"POT-Creation-Date: 2026-10-19 16:15-0300\n"
+"PO-Revision-Date: 2026-11-30 00:00-0300\n"
+"Last-Translator: GTasks contributors\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: gtasks/views/main_window.py
+msgid "Task completed"
+msgstr "Tâche terminée"
+
+#: gtasks/views/main_window.py
+msgid "Undo"
+msgstr "Annuler"
+
+#: gtasks/auth/goa.py:44
+msgid "GNOME Online Accounts could not be accessed."
+msgstr "Les comptes en ligne GNOME ne sont pas accessibles."
+
+#: gtasks/auth/goa.py:75
+msgid ""
+"Authorization could not be obtained. Check the Google account in Online "
+"Accounts."
+msgstr ""
+"L'autorisation n'a pas pu être obtenue. Vérifiez le compte Google dans "
+"Comptes en ligne."
+
+#: gtasks/auth/goa.py:78
+msgid "GNOME did not return an access token."
+msgstr "GNOME n'a pas renvoyé de jeton d'accès."
+
+#: gtasks/controllers/task_controller.py:98
+#: gtasks/controllers/task_controller.py:108
+msgid "Select a list first"
+msgstr "Sélectionnez d'abord une liste"
+
+#: gtasks/repositories/google.py:48
+msgid ""
+"Google authorization has expired. Authorize the account again in Online "
+"Accounts."
+msgstr ""
+"L'autorisation Google a expiré. Autorisez à nouveau le compte dans Comptes "
+"en ligne."
+
+#: gtasks/repositories/google.py:51
+msgid ""
+"Google Tasks access was denied. Check the account permissions and whether "
+"the Tasks API is enabled."
+msgstr ""
+"L'accès à Google Tasks a été refusé. Vérifiez les autorisations du compte et"
+" si l'API des tâches est activée."
+
+#: gtasks/repositories/google.py:54
+msgid "The list or task no longer exists in Google Tasks."
+msgstr "La liste ou la tâche n'existe plus dans Google Tasks."
+
+#: gtasks/repositories/google.py:56
+msgid "The Google Tasks request limit has been reached. Try again later."
+msgstr ""
+"La limite de requêtes Google Tasks a été atteinte. Réessayez plus tard."
+
+#: gtasks/repositories/google.py:58
+#, python-brace-format
+msgid "Google Tasks error (HTTP {code})."
+msgstr "Erreur Google Tasks (HTTP {code})."
+
+#: gtasks/repositories/google.py:61
+msgid "Could not connect to Google Tasks."
+msgstr "Impossible de se connecter à Google Tasks."
+
+#: gtasks/repositories/google.py:63
+msgid "Invalid response from Google Tasks."
+msgstr "Réponse invalide de Google Tasks."
+
+#: gtasks/repositories/registry.py:53
+#, python-brace-format
+msgid "Data source unavailable: {source}"
+msgstr "Source de données indisponible : {source}"
+
+#: gtasks/services/task_service.py:48 gtasks/services/task_service.py:59
+msgid "List name cannot be empty"
+msgstr "Le nom de la liste ne peut pas être vide"
+
+#: gtasks/services/task_service.py:74 gtasks/views/list_sidebar.py:90
+msgid "The last list in an account cannot be deleted."
+msgstr "La dernière liste d'un compte ne peut pas être supprimée."
+
+#: gtasks/services/task_service.py:153
+msgid "The title must contain between 1 and 1024 characters."
+msgstr "Le titre doit contenir entre 1 et 1024 caractères."
+
+#: gtasks/services/task_service.py:160
+msgid "Details can contain up to 8192 characters."
+msgstr "Les détails peuvent contenir jusqu'à 8 192 caractères."
+
+#: gtasks/services/task_service.py:165
+msgid "Choose a valid date."
+msgstr "Choisissez une date valide."
+
+#: gtasks/services/task_service.py:192
+msgid "Choose another list from the same account or this device."
+msgstr "Choisissez une autre liste du même compte ou de cet appareil."
+
+#: gtasks/views/about_dialog.py:18
+msgid "A task manager for GNOME with local lists and Google Tasks."
+msgstr ""
+"Un gestionnaire de tâches pour GNOME avec des listes locales et Google "
+"Tasks."
+
+#: gtasks/views/list_sidebar.py:49
+msgid "Create List"
+msgstr "Créer une liste"
+
+#: gtasks/views/list_sidebar.py:81 gtasks/views/task_panel.py:143
+#, python-brace-format
+msgid "Options for {name}"
+msgstr "Options pour {name}"
+
+#: gtasks/views/list_sidebar.py:84 gtasks/views/main_window.py:290
+msgid "Edit List"
+msgstr "Modifier la liste"
+
+#: gtasks/views/list_sidebar.py:85 gtasks/views/list_sidebar.py:88
+msgid "Delete List"
+msgstr "Supprimer la liste"
+
+#: gtasks/views/list_sidebar.py:145 gtasks/views/main_window.py:501
+msgid "On This Device"
+msgstr "Sur cet appareil"
+
+#: gtasks/views/list_sidebar.py:190
+msgid "Add a Google account in Settings → Online Accounts."
+msgstr "Ajoutez un compte Google dans Paramètres → Comptes en ligne."
+
+#: gtasks/views/main_window.py:56 gtasks/views/preferences_dialog.py:17
+#: gtasks/views/shortcuts_dialog.py:17
+msgid "Preferences"
+msgstr "Préférences"
+
+#: gtasks/views/main_window.py:57 gtasks/views/shortcuts_dialog.py:12
+#: gtasks/views/shortcuts_dialog.py:18
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+#: gtasks/views/main_window.py:58
+msgid "About GTasks"
+msgstr "À propos de GTasks"
+
+#: gtasks/views/main_window.py:59
+msgid "Quit"
+msgstr "Quitter"
+
+#: gtasks/views/main_window.py:61
+msgid "Main Menu (F10)"
+msgstr "Menu principal (F10)"
+
+#: gtasks/views/main_window.py:66 gtasks/views/shortcuts_dialog.py:19
+msgid "Refresh Lists and Tasks"
+msgstr "Actualiser les listes et les tâches"
+
+#: gtasks/views/main_window.py:85
+msgid "Lists"
+msgstr "Listes"
+
+#: gtasks/views/main_window.py:96 gtasks/views/main_window.py:497
+msgid "Tasks"
+msgstr "Tâches"
+
+#: gtasks/views/main_window.py:195
+msgid "The list or task is no longer available."
+msgstr "La liste ou la tâche n'est plus disponible."
+
+#: gtasks/views/main_window.py:199
+msgid "The operation could not be completed."
+msgstr "L'opération n'a pas pu être complétée."
+
+#: gtasks/views/main_window.py:229
+msgid "Looking for Google accounts…"
+msgstr "Vous recherchez des comptes Google…"
+
+#: gtasks/views/main_window.py:249
+msgid "The account could not be synchronized."
+msgstr "Le compte n'a pas pu être synchronisé."
+
+#: gtasks/views/main_window.py:254
+msgid "Offline with no cached tasks."
+msgstr "Hors ligne sans tâches mises en cache."
+
+#: gtasks/views/main_window.py:259 gtasks/views/main_window.py:260
+msgid "New List"
+msgstr "Nouvelle liste"
+
+#: gtasks/views/main_window.py:259
+msgid "Choose a name for the list."
+msgstr "Choisissez un nom pour la liste."
+
+#: gtasks/views/main_window.py:264 gtasks/views/main_window.py:295
+#: gtasks/views/main_window.py:323 gtasks/views/main_window.py:412
+#: gtasks/views/main_window.py:432 gtasks/views/main_window.py:461
+#: gtasks/views/task_editor.py:22
+msgid "Cancel"
+msgstr "Annuler"
+
+#: gtasks/views/main_window.py:265
+msgid "Create"
+msgstr "Créer"
+
+#: gtasks/views/main_window.py:286
+msgid "Creating list…"
+msgstr "Création d'une liste…"
+
+#: gtasks/views/main_window.py:290
+msgid "Change the name of the list."
+msgstr "Changez le nom de la liste."
+
+#: gtasks/views/main_window.py:296 gtasks/views/task_editor.py:25
+msgid "Save"
+msgstr "Enregistrer"
+
+#: gtasks/views/main_window.py:312
+msgid "Saving list…"
+msgstr "Enregistrement de la liste…"
+
+#: gtasks/views/main_window.py:320
+msgid "Delete List?"
+msgstr "Supprimer la liste ?"
+
+#: gtasks/views/main_window.py:321
+#, python-brace-format
+msgid ""
+"The list “{name}” and all its tasks will be deleted. This cannot be undone."
+msgstr ""
+"La liste « {name} » et toutes ses tâches seront supprimées. Cela ne peut pas"
+" être annulé."
+
+#: gtasks/views/main_window.py:324 gtasks/views/main_window.py:413
+msgid "Delete"
+msgstr "Supprimer"
+
+#: gtasks/views/main_window.py:344
+msgid "Deleting list…"
+msgstr "Suppression de la liste…"
+
+#: gtasks/views/main_window.py:390
+msgid "Saving task…"
+msgstr "Enregistrement de la tâche…"
+
+#: gtasks/views/main_window.py:408
+#, python-brace-format
+msgid "The task “{title}” and its subtasks will be deleted."
+msgstr "La tâche « {title} » et ses sous-tâches seront supprimées."
+
+#: gtasks/views/main_window.py:410
+msgid "This also deletes the task in the original Google document or space."
+msgstr ""
+"Cela supprime également la tâche dans le document ou l'espace Google "
+"d'origine."
+
+#: gtasks/views/main_window.py:411
+msgid "Delete Task?"
+msgstr "Supprimer la tâche ?"
+
+#: gtasks/views/main_window.py:422
+msgid "Deleting task…"
+msgstr "Suppression de la tâche…"
+
+#: gtasks/views/main_window.py:427 gtasks/views/task_panel.py:147
+msgid "Add Subtask"
+msgstr "Ajouter une sous-tâche"
+
+#: gtasks/views/main_window.py:427
+#, python-brace-format
+msgid "In “{title}”."
+msgstr "Dans « {title} »."
+
+#: gtasks/views/main_window.py:428
+msgid "Subtask Title"
+msgstr "Titre de la sous-tâche"
+
+#: gtasks/views/main_window.py:433
+msgid "Add"
+msgstr "Ajouter"
+
+#: gtasks/views/main_window.py:446
+msgid "Creating subtask…"
+msgstr "Création d'une sous-tâche…"
+
+#: gtasks/views/main_window.py:454
+msgid ""
+"Create another list in this account or on this device to move the task."
+msgstr ""
+"Créez une autre liste dans ce compte ou sur cet appareil pour déplacer la "
+"tâche."
+
+#: gtasks/views/main_window.py:456
+msgid "Move Task"
+msgstr "Déplacer la tâche"
+
+#: gtasks/views/main_window.py:456
+msgid "Choose a list from the same account or device."
+msgstr "Choisissez une liste du même compte ou appareil."
+
+#: gtasks/views/main_window.py:458
+msgid "List"
+msgstr "Liste"
+
+#: gtasks/views/main_window.py:462
+msgid "Move"
+msgstr "Déplacer"
+
+#: gtasks/views/main_window.py:471
+msgid "Moving task…"
+msgstr "Déplacement de la tâche…"
+
+#: gtasks/views/main_window.py:490
+msgid "Updating task…"
+msgstr "Mise à jour de la tâche…"
+
+#: gtasks/views/main_window.py:507
+msgid "Select a List to View Tasks"
+msgstr "Sélectionnez une liste pour afficher les tâches"
+
+#: gtasks/views/main_window.py:508 gtasks/views/task_panel.py:69
+msgid "Create a List to Get Started"
+msgstr "Créez une liste pour commencer"
+
+#: gtasks/views/main_window.py:520
+msgid "No Pending Tasks"
+msgstr "Aucune tâche en attente"
+
+#: gtasks/views/main_window.py:523
+msgid "Synchronizing tasks…"
+msgstr "Synchronisation des tâches…"
+
+#: gtasks/views/main_window.py:526
+msgid "No local copy is available. Refresh to synchronize."
+msgstr "Aucune copie locale n'est disponible. Actualisez pour synchroniser."
+
+#: gtasks/views/preferences_dialog.py:22
+msgid "Synchronization"
+msgstr "Synchronisation"
+
+#: gtasks/views/preferences_dialog.py:26
+msgid "Synchronize on Startup"
+msgstr "Synchroniser au démarrage"
+
+#: gtasks/views/preferences_dialog.py:27
+msgid "Refresh Google accounts when GTasks starts"
+msgstr "Actualiser les comptes Google au démarrage de GTasks"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 5 minutes"
+msgstr "Toutes les 5 minutes"
+
+#: gtasks/views/preferences_dialog.py:35
+msgid "Every 15 minutes"
+msgstr "Toutes les 15 minutes"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 30 minutes"
+msgstr "Toutes les 30 minutes"
+
+#: gtasks/views/preferences_dialog.py:36
+msgid "Every 60 minutes"
+msgstr "Toutes les 60 minutes"
+
+#: gtasks/views/preferences_dialog.py:39
+msgid "Automatic Refresh"
+msgstr "Actualisation automatique"
+
+#: gtasks/views/preferences_dialog.py:40
+msgid "Check for changes while GTasks is open"
+msgstr "Vérifier les modifications pendant que GTasks est ouvert"
+
+#: gtasks/views/preferences_dialog.py:56
+msgid "Appearance"
+msgstr "Apparence"
+
+#: gtasks/views/preferences_dialog.py:60
+msgid "Show Completed Tasks"
+msgstr "Afficher les tâches terminées"
+
+#: gtasks/views/preferences_dialog.py:61
+msgid "Show completed tasks alongside pending tasks"
+msgstr "Afficher les tâches terminées à côté des tâches en attente"
+
+#: gtasks/views/preferences_dialog.py:69
+msgid "Restore Last List"
+msgstr "Restaurer la dernière liste"
+
+#: gtasks/views/preferences_dialog.py:70
+msgid "Reopen the last selected list on startup"
+msgstr "Rouvrir la dernière liste sélectionnée au démarrage"
+
+#: gtasks/views/preferences_dialog.py:77
+msgid "Writing"
+msgstr "Rédaction"
+
+#: gtasks/views/preferences_dialog.py:79
+msgid "Check Spelling"
+msgstr "Vérifier l'orthographe"
+
+#: gtasks/views/preferences_dialog.py:80
+msgid "Underline words and offer suggestions in text fields"
+msgstr ""
+"Soulignez les mots et proposez des suggestions dans les champs de texte"
+
+#: gtasks/views/preferences_dialog.py:87
+msgid "Storage"
+msgstr "Stockage"
+
+#: gtasks/views/preferences_dialog.py:89
+msgid ""
+"Local lists are saved on this device. Google accounts keep a copy for "
+"offline viewing; remote changes require a connection."
+msgstr ""
+"Les listes locales sont enregistrées sur cet appareil. Les comptes Google "
+"conservent une copie pour une visualisation hors ligne ; les modifications à"
+" distance nécessitent une connexion."
+
+#: gtasks/views/shortcuts_dialog.py:13
+msgid "General"
+msgstr "Général"
+
+#: gtasks/views/shortcuts_dialog.py:15
+msgid "Quit Application"
+msgstr "Quitter l'application"
+
+#: gtasks/views/shortcuts_dialog.py:16
+msgid "Close Window or Dialog"
+msgstr "Fermer la fenêtre ou la boîte de dialogue"
+
+#: gtasks/views/shortcuts_dialog.py:23
+msgid "Navigation"
+msgstr "Navigation"
+
+#: gtasks/views/shortcuts_dialog.py:24
+msgid "Open Main Menu"
+msgstr "Ouvrir le menu principal"
+
+#: gtasks/views/shortcuts_dialog.py:25
+msgid "Go Back"
+msgstr "Retourner"
+
+#: gtasks/views/shortcuts_dialog.py:26
+msgid "Close Dialog or Menu"
+msgstr "Fermer la boîte de dialogue ou le menu"
+
+#: gtasks/views/task_editor.py:19
+msgid "Edit Task"
+msgstr "Modifier la tâche"
+
+#: gtasks/views/task_editor.py:34
+msgid "Title"
+msgstr "Titre"
+
+#: gtasks/views/task_editor.py:40
+msgid "Details"
+msgstr "Détails"
+
+#: gtasks/views/task_editor.py:40
+msgid "Right-click to see suggestions and choose a language."
+msgstr ""
+"Cliquez avec le bouton droit pour voir les suggestions et choisir une "
+"langue."
+
+#: gtasks/views/task_editor.py:45
+msgid "The details of this task are managed by Google."
+msgstr "Les détails de cette tâche sont gérés par Google."
+
+#: gtasks/views/task_editor.py:50
+msgid "Task Details"
+msgstr "Détails de la tâche"
+
+#: gtasks/views/task_editor.py:54
+msgid "Date"
+msgstr "Date"
+
+#: gtasks/views/task_editor.py:54
+msgid "The day scheduled for this task."
+msgstr "Le jour prévu pour cette tâche."
+
+#: gtasks/views/task_editor.py:55
+msgid "Set a Date"
+msgstr "Fixer une date"
+
+#: gtasks/views/task_editor.py:75
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: gtasks/views/task_editor.py:75
+msgid "Tomorrow"
+msgstr "Demain"
+
+#: gtasks/views/task_editor.py:113
+msgid "The task could not be saved. Try again."
+msgstr "La tâche n'a pas pu être enregistrée. Essayer à nouveau."
+
+#: gtasks/views/task_panel.py:42
+msgid "Add a task"
+msgstr "Ajouter une tâche"
+
+#: gtasks/views/task_panel.py:50
+msgid "Add Task"
+msgstr "Ajouter une tâche"
+
+#: gtasks/views/task_panel.py:100
+msgid "This List Has No Tasks"
+msgstr "Cette liste n'a aucune tâche"
+
+#: gtasks/views/task_panel.py:124
+#, python-brace-format
+msgid "Subtask of {title}"
+msgstr "Sous-tâche de {title}"
+
+#: gtasks/views/task_panel.py:124
+msgid "Subtask"
+msgstr "Sous-tâche"
+
+#: gtasks/views/task_panel.py:126
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "Date : {date}"
+
+#: gtasks/views/task_panel.py:133
+msgid "Mark as Incomplete"
+msgstr "Marquer comme incomplet"
+
+#: gtasks/views/task_panel.py:133
+msgid "Complete Task"
+msgstr "Terminer la tâche"
+
+#: gtasks/views/task_panel.py:146
+msgid "Edit Details and Date"
+msgstr "Modifier les détails et la date"
+
+#: gtasks/views/task_panel.py:148
+msgid "Move to Another List"
+msgstr "Passer à une autre liste"
+
+#: gtasks/views/task_panel.py:149
+msgid "Delete Task"
+msgstr "Supprimer la tâche"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:3
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:4
+msgid "GTasks"
+msgstr "GTasks"
+
+#: data/io.github.rafatosta.gtasks.desktop.in:4
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:5
+msgid "Tasks for GNOME"
+msgstr "Tâches pour GNOME"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:9
+msgid ""
+"Manage local and Google Tasks lists in one native GNOME application. "
+"Previously synchronized tasks can be viewed offline."
+msgstr ""
+"Gérez les listes de tâches locales et Google dans une application GNOME "
+"native. Les tâches précédemment synchronisées peuvent être consultées hors "
+"ligne."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:19
+msgid "Organize local tasks and Google Tasks lists"
+msgstr "Organisez les tâches locales et les listes de tâches Google"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:24
+msgid "Edit task notes and dates"
+msgstr "Modifier les notes et les dates des tâches"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in:29
+msgid "Manage tasks in a narrow window"
+msgstr "Gérer les tâches dans une fenêtre étroite"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:6
+msgid "Synchronize Google accounts on startup"
+msgstr "Synchronisez les comptes Google au démarrage"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:10
+msgid "Minutes between background synchronizations (0 disables it)"
+msgstr "Minutes entre les synchronisations en arrière-plan (0 le désactive)"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:14
+msgid "Display completed tasks"
+msgstr "Afficher les tâches terminées"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:18
+msgid "Restore the previously selected list"
+msgstr "Restaurer la liste précédemment sélectionnée"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:22
+msgid "Check spelling in editable text fields"
+msgstr "Vérifier l'orthographe dans les champs de texte modifiables"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:26
+msgid "Dictionary used for spelling suggestions"
+msgstr "Dictionnaire utilisé pour les suggestions orthographiques"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:30
+msgid "Source of the last selected list"
+msgstr "Source de la dernière liste sélectionnée"
+
+#: data/io.github.rafatosta.gtasks.gschema.xml:34
+msgid "Identifier of the last selected list"
+msgstr "Identifiant de la dernière liste sélectionnée"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Organize your tasks, locally and with Google"
+msgstr "Organisez vos tâches, localement et avec Google"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Plan your day, organize projects, and keep track of what you have finished. "
+"GTasks brings local lists and Google Tasks together in an adaptive "
+"application for GNOME. Start with lists on your computer without needing a "
+"Google account."
+msgstr ""
+"Planifiez votre journée, organisez des projets et suivez ce que vous avez "
+"terminé. GTasks rassemble les listes locales et les tâches Google dans une "
+"application adaptative pour GNOME. Commencez avec des listes sur votre "
+"ordinateur sans avoir besoin d'un compte Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Create and organize lists for work, studies, shopping, and personal "
+"projects."
+msgstr ""
+"Créez et organisez des listes pour le travail, les études, les achats et les"
+" projets personnels."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Add notes and dates to tasks, and break them into smaller steps with "
+"subtasks."
+msgstr ""
+"Ajoutez des notes et des dates aux tâches et divisez-les en étapes plus "
+"petites avec des sous-tâches."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Complete or reopen tasks, show or hide completed items, and move tasks "
+"between lists in the same account or between local lists."
+msgstr ""
+"Terminez ou rouvrez des tâches, affichez ou masquez les éléments terminés et"
+" déplacez des tâches entre des listes du même compte ou entre des listes "
+"locales."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Access multiple Google accounts configured in GNOME Online Accounts, with "
+"manual or automatic refresh."
+msgstr ""
+"Accédez à plusieurs comptes Google configurés dans les comptes en ligne "
+"GNOME, avec actualisation manuelle ou automatique."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Check spelling in task titles, notes, and list names using dictionaries "
+"available on your system."
+msgstr ""
+"Vérifiez l'orthographe des titres de tâches, des notes et des noms de listes"
+" à l'aide des dictionnaires disponibles sur votre système."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use a layout that adapts to narrow windows, with keyboard shortcuts for "
+"common actions."
+msgstr ""
+"Utilisez une mise en page qui s'adapte aux fenêtres étroites, avec des "
+"raccourcis clavier pour les actions courantes."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Local lists work fully offline and stay on your computer. Previously "
+"synchronized Google lists and tasks can be viewed offline; creating or "
+"changing Google items requires an internet connection. Local lists are not "
+"automatically uploaded to Google."
+msgstr ""
+"Les listes locales fonctionnent entièrement hors ligne et restent sur votre "
+"ordinateur. Les listes et tâches Google précédemment synchronisées peuvent "
+"être consultées hors ligne ; la création ou la modification d'éléments "
+"Google nécessite une connexion Internet. Les listes locales ne sont pas "
+"automatiquement téléchargées sur Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Google Tasks integration is optional and requires GNOME Online Accounts "
+"(GOA) to be installed and running on your host system, with a Google account"
+" authorized for Google Tasks. GOA is not included in this Flatpak. Without "
+"GOA, you can still create and manage local lists and tasks offline."
+msgstr ""
+"L'intégration de Google Tasks est facultative et nécessite que des comptes "
+"en ligne GNOME (GOA) soient installés et exécutés sur votre système hôte, "
+"avec un compte Google autorisé pour Google Tasks. GOA n'est pas inclus dans "
+"ce Flatpak. Sans GOA, vous pouvez toujours créer et gérer des listes et des "
+"tâches locales hors ligne."
+
+#: data/io.github.rafatosta.gtasks.desktop.in
+msgid "Tasks;Todo;To-do;Lists;Productivity;Google Tasks;"
+msgstr "Tâches;À faire;Liste de tâches;Listes;Productivité;Google Tasks;"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "First release of GTasks."
+msgstr "Première version de GTasks."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Organize local lists and tasks offline, with notes, dates, and subtasks."
+msgstr ""
+"Organisez des listes et des tâches locales hors ligne, avec des notes, des "
+"dates et des sous-tâches."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Connect Google Tasks accounts through GNOME Online Accounts, with manual or "
+"automatic refresh."
+msgstr ""
+"Connectez les comptes Google Tasks via les comptes GNOME en ligne, avec "
+"actualisation manuelle ou automatique."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid ""
+"Use an adaptive interface with spell checking, keyboard shortcuts, and "
+"Brazilian Portuguese translations."
+msgstr ""
+"Utilisez une interface adaptative avec vérification orthographique, "
+"raccourcis clavier et traductions en portugais brésilien."
