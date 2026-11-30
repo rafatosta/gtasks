@@ -56,6 +56,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.1" date="2026-11-30" type="stable">
+      <description>
+        <p>Improved task management and Google account discovery.</p>
+        <ul>
+          <li>Undo completing a task from the confirmation toast.</li>
+          <li>Find Google Tasks accounts even when calendar access is disabled in GNOME Online Accounts.</li>
+          <li>Use GTasks in Spanish, French, Arabic, Hindi, and Simplified Chinese.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-10-21" type="stable">
       <description>
         <p>First release of GTasks.</p>
