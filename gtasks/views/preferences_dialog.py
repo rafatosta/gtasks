@@ -58,7 +58,7 @@ def create_preferences_dialog(settings: Gio.Settings) -> Adw.PreferencesDialog:
 
     completed = Adw.SwitchRow(
         title=_("Show Completed Tasks"),
-        subtitle=_("Show completed tasks alongside pending tasks"),
+        subtitle=_("Show completed tasks in a collapsible section at the bottom"),
     )
     settings.bind(
         "show-completed", completed, "active", Gio.SettingsBindFlags.DEFAULT
