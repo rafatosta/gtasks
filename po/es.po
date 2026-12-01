@@ -393,8 +393,8 @@ msgid "Show Completed Tasks"
 msgstr "Mostrar tareas completadas"
 
 #: gtasks/views/preferences_dialog.py:61
-msgid "Show completed tasks alongside pending tasks"
-msgstr "Mostrar tareas completadas junto con tareas pendientes"
+msgid "Show completed tasks in a collapsible section at the bottom"
+msgstr "Mostrar tareas completadas en una sección plegable en la parte inferior"
 
 #: gtasks/views/preferences_dialog.py:69
 msgid "Restore Last List"
@@ -516,6 +516,11 @@ msgstr "Agregar tarea"
 #: gtasks/views/task_panel.py:100
 msgid "This List Has No Tasks"
 msgstr "Esta lista no tiene tareas"
+
+#: gtasks/views/task_panel.py:139
+#, python-brace-format
+msgid "Completed ({count})"
+msgstr "Completadas ({count})"
 
 #: gtasks/views/task_panel.py:124
 #, python-brace-format

@@ -380,8 +380,8 @@ msgid "Show Completed Tasks"
 msgstr "显示已完成的任务"
 
 #: gtasks/views/preferences_dialog.py:61
-msgid "Show completed tasks alongside pending tasks"
-msgstr "显示已完成的任务以及待处理的任务"
+msgid "Show completed tasks in a collapsible section at the bottom"
+msgstr "在底部的可折叠区域中显示已完成的任务"
 
 #: gtasks/views/preferences_dialog.py:69
 msgid "Restore Last List"
@@ -500,6 +500,11 @@ msgstr "添加任务"
 #: gtasks/views/task_panel.py:100
 msgid "This List Has No Tasks"
 msgstr "该列表没有任务"
+
+#: gtasks/views/task_panel.py:139
+#, python-brace-format
+msgid "Completed ({count})"
+msgstr "已完成 ({count})"
 
 #: gtasks/views/task_panel.py:124
 #, python-brace-format
