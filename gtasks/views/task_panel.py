@@ -166,6 +166,7 @@ class TaskPanel(Gtk.Box):
         if task.completed:
             row.add_css_class("dim-label")
         if self._on_task_action is not None:
+            on_task_action = self._on_task_action
             menu = Gtk.MenuButton(icon_name="view-more-symbolic", valign=Gtk.Align.CENTER)
             menu.add_css_class("flat")
             menu.set_tooltip_text(_("Options for {name}").format(name=task.title))
@@ -187,16 +188,23 @@ class TaskPanel(Gtk.Box):
                 if ((action == "subtask" and (task.assigned or task.parent or task.pending))
                         or (task.pending == "unconfirmed" and action in ("edit", "move", "promote", "reparent"))):
                     button.set_sensitive(False)
-                def activate(_button, item=task, name=action, popover=popup):
-                    popover.popdown()
-                    self._on_task_action(item, name)
+                def activate(btn, item=task, name=action, callback=on_task_action):
+                    popover = btn.get_ancestor(Gtk.Popover)
+                    if popover is not None:
+                        popover.popdown()
+                    callback(item, name)
                 button.connect("clicked", activate)
                 actions.append(button)
             popup.set_child(actions)
             menu.set_popover(popup)
             row.add_suffix(menu)
             row.set_activatable(True)
-            row.connect("activated", lambda _row, button=menu: button.popup())
+            menu_ref = menu.weak_ref()
+            def open_row_menu(_row, ref=menu_ref):
+                button = ref()
+                if button is not None:
+                    button.popup()
+            row.connect("activated", open_row_menu)
             self._connect_row_clicks(row, check, menu, task)
         return row
 
@@ -204,6 +212,9 @@ class TaskPanel(Gtk.Box):
         # Wait for the desktop double-click interval before opening the popover,
         # otherwise it grabs the pointer before the second click reaches the row.
         pending: int | None = None
+        check_ref = check.weak_ref()
+        menu_ref = menu.weak_ref()
+        on_task_action = self._on_task_action
         gesture = Gtk.GestureClick(button=1)
         gesture.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
 
@@ -213,36 +224,45 @@ class TaskPanel(Gtk.Box):
                 GLib.source_remove(pending)
                 pending = None
 
-        def is_control(x, y):
-            target = row.pick(x, y, Gtk.PickFlags.DEFAULT)
-            return target is not None and any(
-                target == control or target.is_ancestor(control)
-                for control in (check, menu)
+        def is_control(widget, x, y):
+            target = widget.pick(x, y, Gtk.PickFlags.DEFAULT)
+            if target is None:
+                return False
+            return any(
+                control is not None and (target == control or target.is_ancestor(control))
+                for control in (check_ref(), menu_ref())
             )
 
         def pressed(controller, count, x, y):
-            if is_control(x, y):
+            widget = controller.get_widget()
+            if widget is None or is_control(widget, x, y):
                 cancel_pending()
                 return
             controller.set_state(Gtk.EventSequenceState.CLAIMED)
             cancel_pending()
 
-        def released(_controller, count, x, y):
+        def released(controller, count, x, y):
             nonlocal pending
-            if is_control(x, y):
+            widget = controller.get_widget()
+            if widget is None or is_control(widget, x, y):
                 return
+            menu_button = menu_ref()
             if count == 2:
-                menu.popdown()
+                if menu_button is not None:
+                    menu_button.popdown()
                 if task.pending != "unconfirmed":
-                    self._on_task_action(task, "edit")
+                    on_task_action(task, "edit")
             elif count == 1:
+                row_ref = widget.weak_ref()
                 def open_menu():
                     nonlocal pending
                     pending = None
-                    if row.get_mapped():
-                        menu.popup()
+                    target_row = row_ref()
+                    target_menu = menu_ref()
+                    if target_row is not None and target_menu is not None and target_row.get_mapped():
+                        target_menu.popup()
                     return GLib.SOURCE_REMOVE
-                interval = row.get_settings().get_property("gtk-double-click-time")
+                interval = widget.get_settings().get_property("gtk-double-click-time")
                 pending = GLib.timeout_add(interval, open_menu)
 
         gesture.connect("pressed", pressed)

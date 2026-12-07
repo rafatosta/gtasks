@@ -20,6 +20,7 @@ def create_preferences_dialog(
     """Native GNOME preferences with persistent GSettings bindings."""
     dialog = Adw.PreferencesDialog()
     dialog.set_title(_("Preferences"))
+    dialog_ref = dialog.weak_ref()
 
     page = Adw.PreferencesPage()
     dialog.add(page)
@@ -32,42 +33,62 @@ def create_preferences_dialog(
         native_available = controller.native_login_available()
         if browser_available:
             accounts_group.add(login)
+        accounts_group_ref = accounts_group.weak_ref()
+        login_ref = login.weak_ref()
         account_rows = []
 
         def rebuild():
-            for row in account_rows:
-                accounts_group.remove(row)
+            group = accounts_group_ref()
+            if group is None:
+                return
+            for row_ref in account_rows:
+                old_row = row_ref()
+                if old_row is not None:
+                    group.remove(old_row)
             account_rows.clear()
             for account in controller.browser_accounts():
                 row = Adw.ButtonRow(title=account.identity, end_icon_name="list-remove-symbolic",
                                     tooltip_text=_("Disconnect Google Account"), use_markup=False)
                 row.connect("activated", lambda _row, subject=account.object_path: confirm(subject))
-                accounts_group.add(row)
-                account_rows.append(row)
-            accounts_group.set_visible(browser_available or native_available or bool(account_rows))
+                group.add(row)
+                account_rows.append(row.weak_ref())
+            group.set_visible(browser_available or native_available or bool(account_rows))
 
         def changed(_result):
-            login.set_sensitive(True)
+            btn = login_ref()
+            if btn is not None:
+                btn.set_sensitive(True)
             rebuild()
             on_accounts_changed()
 
         def failed(error):
-            login.set_sensitive(True)
-            dialog.add_toast(Adw.Toast.new(str(error)))
+            btn = login_ref()
+            if btn is not None:
+                btn.set_sensitive(True)
+            dlg = dialog_ref()
+            if dlg is not None:
+                dlg.add_toast(Adw.Toast.new(str(error)))
 
         def connect(_row):
-            login.set_sensitive(False)
-            dialog.add_toast(Adw.Toast.new(_("Continue in your browser.")))
+            btn = login_ref()
+            if btn is not None:
+                btn.set_sensitive(False)
+            dlg = dialog_ref()
+            if dlg is not None:
+                dlg.add_toast(Adw.Toast.new(_("Continue in your browser.")))
             controller.connect_google_async(changed, failed)
 
         def confirm(subject):
+            dlg = dialog_ref()
+            if dlg is None:
+                return
             prompt = Adw.AlertDialog.new(_("Disconnect Google Account"), _("Remove browser sign-in from this device?"))
             prompt.add_response("cancel", _("Cancel"))
             prompt.add_response("disconnect", _("Disconnect"))
             prompt.set_close_response("cancel")
             prompt.connect("response", lambda _, response: controller.disconnect_google_async(
                 subject, changed, failed) if response == "disconnect" else None)
-            prompt.present(dialog)
+            prompt.present(dlg)
 
         if native_available:
             accounts_group.set_description(_("For GNOME Online Accounts, add the account in GNOME Settings."))
@@ -136,18 +157,23 @@ def create_preferences_dialog(
         )
         selector.set_selected(INTERFACES.index(settings.get_string("interface")))
         display_group.add(selector)
+        selector_ref = selector.weak_ref()
 
         def apply(preference, confirmed=False):
+            dlg = dialog_ref()
+            sel = selector_ref()
+            if dlg is None or sel is None:
+                return
             result = change_interface(
-                settings, "gtk", preference, dirty=has_draft(dialog),
+                settings, "gtk", preference, dirty=has_draft(dlg),
                 pending=has_pending(), confirmed=confirmed,
             )
             if result == "restart":
                 restart()
                 return
             # Show only the saved value while the user decides or resolves a draft.
-            with selector.handler_block(handler):
-                selector.set_selected(INTERFACES.index(settings.get_string("interface")))
+            with sel.handler_block(handler):
+                sel.set_selected(INTERFACES.index(settings.get_string("interface")))
             if result == "confirm":
                 confirmation = Adw.AlertDialog.new(restart_title(), restart_description())
                 confirmation.add_response("cancel", _("Cancel"))
@@ -157,9 +183,9 @@ def create_preferences_dialog(
                 confirmation.set_response_appearance("restart", Adw.ResponseAppearance.SUGGESTED)
                 confirmation.connect("response", lambda _, response:
                                      apply(preference, True) if response == "restart" else None)
-                confirmation.present(dialog)
+                confirmation.present(dlg)
             elif result in ("blocked", "failed"):
-                dialog.add_toast(Adw.Toast.new(switch_blocked() if result == "blocked" else settings_error()))
+                dlg.add_toast(Adw.Toast.new(switch_blocked() if result == "blocked" else settings_error()))
 
         def selected(row, _property):
             apply(INTERFACES[row.get_selected()])

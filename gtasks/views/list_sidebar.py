@@ -47,14 +47,19 @@ class SourceListGroup(Gtk.Box):
         create = Gtk.Button(icon_name="list-add-symbolic")
         create.add_css_class("flat")
         create.set_tooltip_text(_("Create List"))
-        create.connect("clicked", lambda _button: on_create(self.source_id))
+        create.connect("clicked", lambda _button, sid=source_id: on_create(sid))
         header.append(create)
         self.append(header)
 
         self._list_box = Gtk.ListBox()
         self._list_box.set_selection_mode(Gtk.SelectionMode.SINGLE)
         self._list_box.add_css_class("navigation-sidebar")
-        self._list_box.connect("row-selected", self._row_selected)
+        group_ref = self.weak_ref()
+        def on_row_selected(box, row):
+            group = group_ref()
+            if group is not None:
+                group._row_selected(box, row)
+        self._list_box.connect("row-selected", on_row_selected)
         self.append(self._list_box)
 
     def set_lists(self, lists: list[TaskList], selected: TaskList | None) -> None:
@@ -88,8 +93,10 @@ class SourceListGroup(Gtk.Box):
                 if title == _("Delete List") and self.source_id != "local" and len(lists) <= 1:
                     button.set_sensitive(False)
                     button.set_tooltip_text(_("The last list in an account cannot be deleted."))
-                def activate(_button, item=task_list, action=callback, popup=popover):
-                    popup.popdown()
+                def activate(btn, item=task_list, action=callback):
+                    popup = btn.get_ancestor(Gtk.Popover)
+                    if popup is not None:
+                        popup.popdown()
                     action(item)
                 button.connect("clicked", activate)
                 actions.append(button)
