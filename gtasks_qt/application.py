@@ -1,0 +1,244 @@
+"""Kirigami frontend using the same repositories and asynchronous controller as GTK."""
+from dataclasses import asdict
+from pathlib import Path
+
+from PySide6.QtCore import QObject, Property, Signal, Slot, Qt, QUrl, QTimer
+from PySide6.QtGui import QGuiApplication, QIcon
+from PySide6.QtQml import QQmlApplicationEngine
+
+from gtasks.core import APP_ID, create_controller, create_settings
+from gtasks.i18n import _
+from gtasks.launcher import ApplicationIdentity, request_restart
+from gtasks.preferences import change_interface
+from gtasks_qt.spelling import Spelling
+from gtasks.presentation import operation_error, partition_tasks, task_subtitle
+import shiboken6
+
+
+class Backend(QObject):
+    changed = Signal()
+    dispatch = Signal(object)
+    message = Signal(str)
+    saved = Signal()
+    preferencesChanged = Signal()
+
+    def __init__(self):
+        super().__init__()
+        self.dispatch.connect(self.deliver, Qt.ConnectionType.QueuedConnection)
+        self.ctrl = create_controller(self.dispatch.emit)
+        self.settings = create_settings()
+        self.spell = Spelling()
+        self.settings.connect("changed", self.setting_changed)
+        self.accounts = []
+        self.rows = []
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.refresh)
+        self.setting_changed()
+
+    def setting_changed(self, *_args):
+        self.spell.configure(self.settings.get_boolean("spell-check-enabled"),
+                             self.settings.get_string("spelling-language"))
+        self.configure_timer()
+        self.preferencesChanged.emit()
+        self.changed.emit()
+
+    @Property("QVariantMap", notify=preferencesChanged)
+    def preferences(self):
+        return {key: self.settings.get_value(key).unpack() for key in self.settings.props.settings_schema.list_keys()}
+
+    @Slot(str, "QVariant")
+    def setPreference(self, key, value):
+        if key == "spelling-language":
+            self.settings.set_string(key, str(value))
+        elif key == "sync-interval" and int(value) in (0, 5, 15, 30, 60):
+            self.settings.set_int(key, int(value))
+        elif key in ("show-completed", "sync-on-startup", "restore-last-list", "spell-check-enabled"):
+            self.settings.set_boolean(key, bool(value))
+
+    @Property(str, notify=preferencesChanged)
+    def spellingLanguage(self):
+        return self.spell.language
+
+    @Slot(result="QStringList")
+    def dictionaries(self):
+        return self.spell.languages
+
+    @Slot(str, result="QVariantList")
+    def spellingRanges(self, text):
+        return [dict(start=start, end=end) for start, end in self.spell.ranges(text)]
+
+    @Slot(str, int, result="QVariantMap")
+    def spelling(self, text, position):
+        return self.spell.at(text, position)
+
+    @Slot(object)
+    def deliver(self, callback):
+        callback()
+
+    @Property(str, notify=changed)
+    def preference(self):
+        return self.settings.get_string("interface")
+
+    def configure_timer(self):
+        minutes = self.settings.get_int("sync-interval")
+        self.timer.stop()
+        if minutes:
+            self.timer.start(minutes * 60000)
+
+    @Slot(str, result=str)
+    def text(self, value):
+        return _(value)
+
+    @Property("QVariantList", notify=changed)
+    def sources(self):
+        groups = []
+        for source, name in [("local", _("On This Device")), *self.accounts]:
+            lists = [asdict(x) for x in self.ctrl.get_lists() if x.source == source]
+            for row in lists:
+                row["canDelete"] = source == "local" or len(lists) > 1
+            groups.append(dict(source=source, name=name, lists=lists))
+        return groups
+
+    @Property("QVariantMap", notify=changed)
+    def selected(self):
+        item = self.ctrl.selected_list
+        return asdict(item) if item else {"id":"", "source":"", "name":""}
+
+    @Property("QVariantList", notify=changed)
+    def tasks(self):
+        return [row for row in self.rows if self.settings.get_boolean("show-completed") or not row["completedGroup"]]
+
+    @Property(bool, notify=changed)
+    def busy(self):
+        return self.ctrl.has_pending_operations
+
+    @Property(str, notify=changed)
+    def status(self):
+        return ""
+
+    def error(self, error):
+        self.changed.emit()
+        self.message.emit(operation_error(error))
+
+    def present_tasks(self, tasks):
+        active, completed = partition_tasks(tasks)
+        by_id = {item.id: item for item in tasks}
+        return [dict(asdict(item), depth=depth, subtitle=task_subtitle(item, by_id),
+                     completedGroup=is_completed)
+                for group, is_completed in ((active, False), (completed, True))
+                for item, depth in group]
+
+    def restore(self):
+        if self.ctrl.selected_list or not self.settings.get_boolean("restore-last-list"):
+            return
+        source = self.settings.get_string("last-source")
+        list_id = self.settings.get_string("last-list-id")
+        if any(x.source == source and x.id == list_id for x in self.ctrl.get_lists()):
+            self.ctrl.select_list(list_id, source)
+
+    def reload(self, *_args):
+        self.restore()
+        item = self.ctrl.selected_list
+        self.changed.emit()
+        if item is None:
+            self.rows = []
+            self.changed.emit()
+            return
+        if item.source != "local":
+            self.rows = self.present_tasks(self.ctrl.cached_tasks(item) or [])
+            self.changed.emit()
+            return
+        def loaded(tasks):
+            if item == self.ctrl.selected_list:
+                self.rows = self.present_tasks(tasks)
+                self.changed.emit()
+        self.ctrl.get_tasks_async(item, loaded, self.error)
+
+    @Slot()
+    def refresh(self, synchronize=True):
+        def found(accounts):
+            self.accounts = accounts
+            self.reload()
+            for source, _name in accounts if synchronize else ():
+                self.ctrl.sync_account_async(source, self.reload, self.reload, self.error)
+        self.ctrl.discover_remote_async(found, self.error)
+
+    @Slot(str, str)
+    def select(self, source, list_id):
+        self.ctrl.select_list(list_id, source)
+        self.settings.set_string("last-list-id", list_id)
+        self.settings.set_string("last-source", source)
+        self.reload()
+
+    @Slot(str, "QVariantMap")
+    def apply(self, action, data):
+        selected = self.ctrl.selected_list
+        title = data.get("title", "")
+        task_id = data.get("id", "")
+        def completed(*args):
+            self.saved.emit()
+            self.reload()
+        callbacks = (completed, self.error)
+        if action == "createList":
+            self.ctrl.create_list_async(title, data["source"], *callbacks)
+        elif action in ("renameList", "deleteList"):
+            item = next((x for x in self.ctrl.get_lists() if x.id == task_id and x.source == data["source"]), None)
+            if item and action == "renameList":
+                self.ctrl.rename_list_async(item, title, *callbacks)
+            elif item:
+                self.ctrl.delete_list_async(item, *callbacks)
+        elif selected:
+            operations = {
+                "create": (self.ctrl.create_task_async, (title,)),
+                "edit": (self.ctrl.update_task_async, (task_id, title, data.get("notes"), data.get("due") or None)),
+                "delete": (self.ctrl.delete_task_async, (task_id,)),
+                "complete": (self.ctrl.set_completed_async, (task_id, data.get("completed"))),
+                "subtask": (self.ctrl.create_subtask_async, (task_id, title)),
+            }
+            if action == "move":
+                target = next((x for x in self.ctrl.get_lists() if x.id == data.get("destination") and x.source == selected.source), None)
+                if target:
+                    self.ctrl.move_task_async(selected, task_id, target, *callbacks)
+            elif action in operations:
+                method, args = operations[action]
+                method(selected, *args, *callbacks)
+        self.changed.emit()
+
+    @Slot(str, bool, bool, result=str)
+    def switchGui(self, value, dirty, confirmed):
+        outcome = change_interface(self.settings, "qt", value, dirty=dirty,
+                                   pending=self.busy, confirmed=confirmed)
+        if outcome == "restart":
+            request_restart()
+            QGuiApplication.quit()
+        return outcome
+
+
+def run(argv, ready):
+    app = QGuiApplication(argv)
+    app.setApplicationName("GTasks")
+    app.setDesktopFileName(APP_ID)
+    app.setWindowIcon(QIcon.fromTheme(APP_ID))
+    engine = QQmlApplicationEngine()
+    def activate():
+        for window in engine.rootObjects():
+            window.show()
+            window.requestActivate()
+    identity = ApplicationIdentity(activate)
+    if not identity.register():
+        ready()
+        return 0
+    backend = Backend()
+    try:
+        engine.rootContext().setContextProperty("backend", backend)
+        engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("qml") / "Main.qml")))
+        if not engine.rootObjects():
+            raise RuntimeError("Kirigami application window failed to load")
+        ready()
+        backend.reload()
+        backend.refresh(backend.settings.get_boolean("sync-on-startup"))
+        return app.exec()
+    finally:
+        shiboken6.delete(engine)
+        backend.ctrl.close()
+        backend.spell.close()
