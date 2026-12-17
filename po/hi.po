@@ -769,3 +769,27 @@ msgstr "GNOME (GTK/Libadwaita)"
 
 msgid "KDE Plasma (Qt/Kirigami)"
 msgstr "KDE Plasma (Qt/Kirigami)"
+
+msgid "Refresh"
+msgstr "रीफ़्रेश करें"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgid "Paste"
+msgstr "चिपकाएँ"
+
+msgid "Cut"
+msgstr "काटें"
+
+msgid "Select All"
+msgstr "सभी चुनें"
+
+msgid "Ignore Word"
+msgstr "शब्द अनदेखा करें"
+
+msgid "Add to Dictionary"
+msgstr "शब्दकोश में जोड़ें"

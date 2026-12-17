@@ -761,3 +761,27 @@ msgstr "GNOME (GTK/Libadwaita)"
 
 msgid "KDE Plasma (Qt/Kirigami)"
 msgstr "KDE Plasma (Qt/Kirigami)"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Paste"
+msgstr "لصق"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "Ignore Word"
+msgstr "تجاهل الكلمة"
+
+msgid "Add to Dictionary"
+msgstr "أضف إلى القاموس"

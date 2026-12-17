@@ -20,6 +20,8 @@ def _load_library():
         "enchant_broker_list_dicts": (None, [C.c_void_p, _DictCallback, C.c_void_p]),
         "enchant_broker_request_dict": (C.c_void_p, [C.c_void_p, C.c_char_p]),
         "enchant_broker_free_dict": (None, [C.c_void_p, C.c_void_p]),
+        "enchant_dict_add_to_session": (None, [C.c_void_p, C.c_char_p, C.c_ssize_t]),
+        "enchant_dict_add": (None, [C.c_void_p, C.c_char_p, C.c_ssize_t]),
         "enchant_dict_check": (C.c_int, [C.c_void_p, C.c_char_p, C.c_ssize_t]),
         "enchant_dict_suggest": (_StringList, [C.c_void_p, C.c_char_p, C.c_ssize_t,
                                               C.POINTER(C.c_size_t)]),
@@ -85,6 +87,13 @@ class Spelling:
     def _misspelled(self, word):
         data = word.encode()
         return self._lib.enchant_dict_check(self._dict, data, len(data)) > 0
+
+    def accept(self, word, personal):
+        if self.enabled and self._dict and word:
+            data = word.encode()
+            add = self._lib.enchant_dict_add if personal else self._lib.enchant_dict_add_to_session
+            add(self._dict, data, len(data))
+            self._check.cache_clear()
 
     def ranges(self, text):
         if self.enabled and self._dict:

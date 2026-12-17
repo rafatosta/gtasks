@@ -21,6 +21,7 @@ class Backend(QObject):
     dispatch = Signal(object)
     message = Signal(str)
     saved = Signal()
+    taskCompleted = Signal()
     preferencesChanged = Signal()
 
     def __init__(self):
@@ -32,6 +33,7 @@ class Backend(QObject):
         self.settings.connect("changed", self.setting_changed)
         self.accounts = []
         self.rows = []
+        self.last_completion = None
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.setting_changed()
@@ -73,6 +75,11 @@ class Backend(QObject):
     @Slot(str, result="QVariantList")
     def spellingRanges(self, text):
         return [dict(start=start, end=end) for start, end in self.spell.ranges(text)]
+
+    @Slot(str, bool)
+    def acceptWord(self, word, personal):
+        self.spell.accept(word, personal)
+        self.preferencesChanged.emit()
 
     @Slot(str, int, result="QVariantMap")
     def spelling(self, text, position):
@@ -121,7 +128,7 @@ class Backend(QObject):
 
     @Property(str, notify=changed)
     def status(self):
-        return ""
+        return _("Synchronizing tasks…") if any(self.ctrl.is_syncing(source) for source, _name in self.accounts) else ""
 
     def error(self, error):
         self.changed.emit()
@@ -183,6 +190,9 @@ class Backend(QObject):
         title = data.get("title", "")
         task_id = data.get("id", "")
         def completed(*args):
+            if action == "complete" and data.get("completed"):
+                self.last_completion = (selected, task_id)
+                self.taskCompleted.emit()
             self.saved.emit()
             self.reload()
         callbacks = (completed, self.error)
@@ -210,6 +220,13 @@ class Backend(QObject):
                 method, args = operations[action]
                 method(selected, *args, *callbacks)
         self.changed.emit()
+
+    @Slot()
+    def undoCompletion(self):
+        if self.last_completion:
+            item, task_id = self.last_completion
+            self.last_completion = None
+            self.ctrl.set_completed_async(item, task_id, False, self.reload, self.error)
 
     @Slot(str, bool, bool, result=str)
     def switchGui(self, value, dirty, confirmed):

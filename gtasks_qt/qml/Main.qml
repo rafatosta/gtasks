@@ -24,6 +24,7 @@ K.ApplicationWindow {
     Connections {
         target: backend
         function onMessage(message) { win.showPassiveNotification(message) }
+        function onTaskCompleted() { win.showPassiveNotification(backend.text("Task completed"), "long", backend.text("Undo"), () => backend.undoCompletion()) }
         function onSaved() { editor.close() }
     }
     Shortcut { sequences: ["F5", "Ctrl+R"]; onActivated: backend.refresh() }
@@ -68,6 +69,9 @@ K.ApplicationWindow {
             K.Action { text: backend.text("Open Main Menu"); icon.name: "application-menu"; onTriggered: appMenu.popup() }
         ]
         property bool showingTasks: false
+        property bool expanded: false
+        property string selectedKey: backend.selected.source + "/" + backend.selected.id
+        onSelectedKeyChanged: expanded = false
         RowLayout {
             anchors.fill: parent
             ListPane {
@@ -91,15 +95,21 @@ K.ApplicationWindow {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     clip: true
-                    model: backend.tasks
+                    model: backend.tasks.filter(x => !x.completedGroup || page.expanded)
+                    footer: C.Button {
+                        property int count: backend.tasks.filter(x => x.completedGroup).length
+                        visible: count > 0
+                        text: backend.text("Completed ({count})").replace("{count}",count)
+                        onClicked: page.expanded = !page.expanded
+                    }
                     delegate: RowLayout {
                         required property var modelData
                         width: ListView.view.width
                         C.CheckBox { checked: modelData.completed; Accessible.name: modelData.title; onClicked: backend.apply("complete",{id:modelData.id, completed:checked}) }
-                        C.ItemDelegate { Layout.fillWidth: true; text: (modelData.parent ? "↳ " : "") + modelData.title; onClicked: win.edit("edit", modelData) }
-                        IconButton { text: backend.text("Options"); icon.name: "view-more-symbolic"; onClicked: menu.popup()
+                        C.ItemDelegate { Layout.fillWidth: true; text: modelData.title; leftPadding: 8 + modelData.depth * 12; contentItem: Column { C.Label { text: modelData.title; textFormat: Text.PlainText } C.Label { text: modelData.subtitle; visible: !!text; textFormat: Text.PlainText; opacity: 0.75 } } onClicked: win.edit("edit", modelData) }
+                        IconButton { text: backend.text("Options for {name}").replace("{name}", () => modelData.title); icon.name: "view-more-symbolic"; onClicked: menu.popup()
                             C.Menu { id: menu
-                                C.MenuItem { text: backend.text("Create Subtask"); onTriggered: win.edit("subtask", modelData) }
+                                C.MenuItem { text: backend.text("Add Subtask"); onTriggered: win.edit("subtask", modelData) }
                                 C.MenuItem { text: backend.text("Move Task"); onTriggered: win.edit("move", modelData) }
                                 C.MenuItem { text: backend.text("Delete Task"); onTriggered: win.edit("delete", modelData) }
                             }
@@ -117,7 +127,9 @@ K.ApplicationWindow {
         title: operation.startsWith("delete") ? backend.text("Delete") : backend.selected.name || "GTasks"
         ColumnLayout {
             anchors.fill: parent
-            C.Label { visible: operation.startsWith("delete"); text: record.name || record.title || ""; textFormat: Text.PlainText }
+            C.Label { visible: operation.startsWith("delete"); Layout.fillWidth: true; wrapMode: Text.Wrap
+                text: operation === "deleteList" ? backend.text("The list “{name}” and all its tasks will be deleted. This cannot be undone.").replace("{name}",() => record.name) : backend.text("The task “{title}” and its subtasks will be deleted.").replace("{title}",() => record.title) + (record.assigned ? " " + backend.text("This also deletes the task in the original Google document or space.") : "")
+                textFormat: Text.PlainText }
             SpellField { id: entry; Layout.fillWidth: true; visible: !operation.startsWith("delete") && operation !== "move"; placeholderText: backend.text("Title") }
             C.TextArea { id: notes; readOnly: !!record.assigned
                 Component.onCompleted: backend.highlight(textDocument)
@@ -165,6 +177,7 @@ K.ApplicationWindow {
         id: preferences
         anchors.centerIn: parent
         modal: true
+        width: Math.min(win.width - 24, 420)
         title: backend.text("Preferences")
         ColumnLayout {
             Repeater {
@@ -174,6 +187,7 @@ K.ApplicationWindow {
             C.Label { text: backend.text("Automatic Refresh") }
             C.ComboBox { model: [0,5,15,30,60]; currentIndex: model.indexOf(backend.preferences["sync-interval"]); onActivated: i => backend.setPreference("sync-interval", model[i]) }
             C.Label { text: backend.text("Graphical Interface") }
+            C.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: backend.text("Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment.") }
             C.ComboBox { model: [backend.text("Automatic"), "GNOME (GTK/Libadwaita)", "KDE Plasma (Qt/Kirigami)"]
                 currentIndex: ["auto","gtk","qt"].indexOf(backend.preference)
                 onActivated: index => {

@@ -696,3 +696,27 @@ msgstr ""
 
 msgid "KDE Plasma (Qt/Kirigami)"
 msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Paste"
+msgstr ""
+
+msgid "Cut"
+msgstr ""
+
+msgid "Select All"
+msgstr ""
+
+msgid "Ignore Word"
+msgstr ""
+
+msgid "Add to Dictionary"
+msgstr ""

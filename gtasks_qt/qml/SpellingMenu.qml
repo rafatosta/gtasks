@@ -26,6 +26,14 @@ QQC.Menu {
         onObjectAdded: (index, item) => menu.insertItem(index, item)
         onObjectRemoved: (index, item) => menu.removeItem(item)
     }
+    QQC.MenuItem {
+        text: backend.text("Ignore Word"); visible: menu.word.end > menu.word.start
+        onTriggered: backend.acceptWord(menu.editor.text.slice(menu.word.start,menu.word.end),false)
+    }
+    QQC.MenuItem {
+        text: backend.text("Add to Dictionary"); visible: menu.word.end > menu.word.start
+        onTriggered: backend.acceptWord(menu.editor.text.slice(menu.word.start,menu.word.end),true)
+    }
     QQC.Menu {
         id: languages
         title: backend.text("Language")
