@@ -386,8 +386,8 @@ msgid "Show Completed Tasks"
 msgstr "إظهار المهام المكتملة"
 
 #: gtasks/views/preferences_dialog.py:61
-msgid "Show completed tasks alongside pending tasks"
-msgstr "إظهار المهام المكتملة إلى جانب المهام المعلقة"
+msgid "Show completed tasks in a collapsible section at the bottom"
+msgstr "إظهار المهام المكتملة في قسم قابل للطي في الأسفل"
 
 #: gtasks/views/preferences_dialog.py:69
 msgid "Restore Last List"
@@ -508,6 +508,11 @@ msgstr "إضافة مهمة"
 #: gtasks/views/task_panel.py:100
 msgid "This List Has No Tasks"
 msgstr "هذه القائمة لا تحتوي على مهام"
+
+#: gtasks/views/task_panel.py:139
+#, python-brace-format
+msgid "Completed ({count})"
+msgstr "المكتملة ({count})"
 
 #: gtasks/views/task_panel.py:124
 #, python-brace-format

@@ -390,8 +390,8 @@ msgid "Show Completed Tasks"
 msgstr "पूर्ण किए गए कार्य दिखाएँ"
 
 #: gtasks/views/preferences_dialog.py:61
-msgid "Show completed tasks alongside pending tasks"
-msgstr "लंबित कार्यों के साथ-साथ पूर्ण किए गए कार्य भी दिखाएँ"
+msgid "Show completed tasks in a collapsible section at the bottom"
+msgstr "पूर्ण किए गए कार्यों को नीचे एक सिमटने योग्य अनुभाग में दिखाएँ"
 
 #: gtasks/views/preferences_dialog.py:69
 msgid "Restore Last List"
@@ -512,6 +512,11 @@ msgstr "कार्य जोड़ें"
 #: gtasks/views/task_panel.py:100
 msgid "This List Has No Tasks"
 msgstr "इस सूची में कोई कार्य नहीं है"
+
+#: gtasks/views/task_panel.py:139
+#, python-brace-format
+msgid "Completed ({count})"
+msgstr "पूर्ण ({count})"
 
 #: gtasks/views/task_panel.py:124
 #, python-brace-format
