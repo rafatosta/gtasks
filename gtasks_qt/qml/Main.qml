@@ -193,6 +193,7 @@ K.ApplicationWindow {
                 onActivated: index => {
                     nextGui = ["auto","gtk","qt"][index]
                     let outcome = backend.switchGui(nextGui, editor.opened, false)
+                    currentIndex = Qt.binding(() => ["auto","gtk","qt"].indexOf(backend.preference))
                     if (outcome === "confirm") restart.open()
                     else if (outcome === "blocked") win.showPassiveNotification(backend.text("Finish editing and wait for pending operations before restarting."))
                 }
@@ -211,6 +212,10 @@ K.ApplicationWindow {
             C.Button { text: backend.text("Cancel"); C.DialogButtonBox.buttonRole: C.DialogButtonBox.RejectRole }
             C.Button { text: backend.text("Restart"); C.DialogButtonBox.buttonRole: C.DialogButtonBox.AcceptRole }
         }
-        onAccepted: backend.switchGui(nextGui, editor.opened, true)
+        onAccepted: {
+            let result = backend.switchGui(nextGui, editor.opened, true)
+            if (result === "blocked") win.showPassiveNotification(backend.text("Finish editing and wait for pending operations before restarting."))
+            if (result === "failed") win.showPassiveNotification(backend.text("The preference could not be saved."))
+        }
     }
 }

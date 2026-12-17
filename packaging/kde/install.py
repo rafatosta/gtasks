@@ -24,7 +24,7 @@ def location(key):
 
 qml = location("QT_INSTALL_QML")
 plugins = location("QT_INSTALL_PLUGINS")
-for folder in ("QtQml", "QtQuick", "QtCore", "org/kde/kirigami", "org/kde/kirigamiaddons"):
+for folder in ("QtQml", "QtQuick", "QtCore", "Qt5Compat", "org/kde/kirigami", "org/kde/kirigamiaddons"):
     if (qml / folder).exists():
         shutil.copytree(qml / folder, lib / "qt6/qml" / folder, dirs_exist_ok=True)
 for folder in ("platforms", "imageformats", "iconengines", "platforminputcontexts", "wayland-shell-integration", "wayland-decoration-client", "wayland-graphics-integration-client", "styles", "kf6"):
@@ -38,6 +38,6 @@ for obj in list(root.rglob("*.so*")):
         continue
     result = subprocess.run(["ldd", obj], text=True, capture_output=True)
     for name, path in re.findall(r"^\s*(\S+) => (/\S+)", result.stdout, re.M):
-        if name.startswith(("libQt6", "libKF6", "libKirigami", "libkirigami", "libdouble-conversion", "libmd4c", "libb2", "libxcb-cursor")) and not (lib / name).exists():
+        if name.startswith(("libQt6", "libKF6", "libKirigami", "libkirigami", "libdouble-conversion", "libmd4c", "libb2", "libxcb-cursor", "libicu", "libpcre2-16", "libxkbcommon-x11")) and not (lib / name).exists():
             shutil.copy2(path, lib / name)
 (root / "manifest.json").write_text(json.dumps({"api": 1, "bindings": "abi3", "minimum-python": [3, 9]}))

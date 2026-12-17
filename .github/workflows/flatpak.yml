@@ -66,18 +66,21 @@ jobs:
 
       - name: Build KDE extension against the installed application
         run: |
+          dbus-uuidgen --ensure
           flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak --user install --noninteractive flathub org.kde.Sdk//6.10
           flatpak build-export multi-repo build-dir master
           flatpak --user remote-add --no-gpg-verify gtasks-ci multi-repo
           flatpak --user install --noninteractive gtasks-ci io.github.rafatosta.gtasks//master
-          flatpak-builder --user --force-clean --install --repo=multi-repo \
+          dbus-run-session -- flatpak-builder --disable-rofiles-fuse --user --force-clean --install --repo=multi-repo \
             build-kde packaging/kde/io.github.rafatosta.gtasks.UI.Kde.json
           flatpak build-update-repo multi-repo
+          flatpak info --user --show-size io.github.rafatosta.gtasks
+          flatpak info --user --show-size io.github.rafatosta.gtasks.UI.Kde//1
           tar -cf gtasks-flatpak-repo.tar multi-repo
       - name: Check installed frontend and QML
         run: |
-          flatpak run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
+          dbus-run-session -- flatpak run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
             --command=python3 io.github.rafatosta.gtasks - <<'PY'
           import os, sys
           sys.path.insert(0, '/app/share/gtasks')

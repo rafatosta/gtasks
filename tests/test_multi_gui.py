@@ -86,3 +86,39 @@ raise SystemExit(run(['gtasks'], ready))"""
             finally:
                 backend.ctrl.close()
                 backend.spell.close()
+
+    def test_temporary_extension_loss_preserves_manual_choice(self):
+        from gtasks.launcher import effective_interface
+        with patch.dict(os.environ, {"XDG_CURRENT_DESKTOP": "GNOME"}):
+            for present, expected in ((True, "qt"), (False, "gtk"), (True, "qt")):
+                with patch("gtasks.launcher.qt_available", return_value=present):
+                    self.assertEqual(effective_interface("qt"), expected)
+
+    def test_rejects_incompatible_extension_before_loading_bindings(self):
+        import tempfile
+        from pathlib import Path
+        from gtasks.launcher import discover_extension
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"GTASKS_KDE_EXTENSION": folder}):
+            file = Path(folder, "manifest.json")
+            for metadata in ('{"api": 2}', '{"api": 1, "python": "2.7"}', '{invalid'):
+                file.write_text(metadata)
+                extension, reason = discover_extension()
+                self.assertIsNone(extension)
+                self.assertTrue(reason)
+
+    def test_runtime_error_preserves_qt_status_and_arguments(self):
+        from gtasks import launcher
+        try:
+            from gtasks.core import create_settings
+        except ImportError:
+            self.skipTest("Requires Gio")
+        settings = Mock()
+        settings.get_string.return_value = "qt"
+        args = ["gtasks", "--example", "two words"]
+        with patch("gtasks.core.create_settings", return_value=settings), \
+             patch.object(launcher, "discover_extension", return_value=("installed", "")), \
+             patch.object(launcher, "_run_qt", return_value=launcher.QtExit(17, False, False)) as run, \
+             patch.object(launcher, "_run_gtk") as gtk:
+            self.assertEqual(launcher.launch(args), 17)
+            run.assert_called_once_with("installed", args)
+            gtk.assert_not_called()
