@@ -669,3 +669,39 @@ msgstr "Conecte contas do Google Tasks pelas Contas Online do GNOME, com atualiz
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Use an adaptive interface with spell checking, keyboard shortcuts, and Brazilian Portuguese translations."
 msgstr "Use uma interface adaptável com verificação ortográfica, atalhos de teclado e tradução para português brasileiro."
+
+msgid "Graphical Interface"
+msgstr "Interface gráfica"
+
+msgid "Automatic"
+msgstr "Automática"
+
+msgid "Restart application?"
+msgstr "Reiniciar aplicativo?"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgstr "Escolha a interface gráfica utilizada pelo aplicativo. No modo automático, a interface acompanha o ambiente desktop."
+
+msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgstr "A alteração da interface gráfica será aplicada após reiniciar o GTasks. Suas tarefas e configurações serão preservadas."
+
+msgid "Finish editing and wait for pending operations before restarting."
+msgstr "Conclua a edição e aguarde as operações pendentes antes de reiniciar."
+
+msgid "The preference could not be saved."
+msgstr "Não foi possível salvar a preferência."
+
+msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgstr "A interface KDE está indisponível. O GTasks abriu com a interface GNOME."
+
+msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgstr "A interface KDE não pôde iniciar. O GTasks abriu com a interface GNOME."
+
+msgid "GNOME (GTK/Libadwaita)"
+msgstr "GNOME (GTK/Libadwaita)"
+
+msgid "KDE Plasma (Qt/Kirigami)"
+msgstr "KDE Plasma (Qt/Kirigami)"

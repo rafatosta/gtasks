@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="gtasks">
   <schema id="io.github.rafatosta.gtasks" path="/io/github/rafatosta/gtasks/">
+    <key name="interface" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="gtk"/>
+        <choice value="qt"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Preferred graphical interface</summary>
+    </key>
     <key name="sync-on-startup" type="b">
       <default>true</default>
       <summary>Synchronize Google accounts on startup</summary>

@@ -725,3 +725,39 @@ msgid ""
 msgstr ""
 "استخدم واجهة قابلة للتكيف مع التدقيق الإملائي واختصارات لوحة المفاتيح "
 "والترجمات البرتغالية البرازيلية."
+
+msgid "Graphical Interface"
+msgstr "واجهة رسومية"
+
+msgid "Automatic"
+msgstr "تلقائية"
+
+msgid "Restart application?"
+msgstr "هل تريد إعادة تشغيل التطبيق؟"
+
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgstr "اختر الواجهة الرسومية للتطبيق. تتبع الواجهة بيئة سطح المكتب في الوضع التلقائي."
+
+msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgstr "ستتغير الواجهة بعد إعادة تشغيل GTasks. ستبقى مهامك وإعداداتك محفوظة."
+
+msgid "Finish editing and wait for pending operations before restarting."
+msgstr "أكمل التحرير وانتظر انتهاء العمليات قبل إعادة التشغيل."
+
+msgid "The preference could not be saved."
+msgstr "تعذّر حفظ التفضيل."
+
+msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgstr "واجهة KDE غير متاحة. فُتح GTasks بواجهة GNOME."
+
+msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgstr "تعذّر تشغيل واجهة KDE. فُتح GTasks بواجهة GNOME."
+
+msgid "GNOME (GTK/Libadwaita)"
+msgstr "GNOME (GTK/Libadwaita)"
+
+msgid "KDE Plasma (Qt/Kirigami)"
+msgstr "KDE Plasma (Qt/Kirigami)"

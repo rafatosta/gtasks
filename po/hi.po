@@ -733,3 +733,39 @@ msgid ""
 msgstr ""
 "वर्तनी जाँच, कीबोर्ड शॉर्टकट और ब्राज़ीलियाई पुर्तगाली अनुवाद के साथ एक "
 "अनुकूली इंटरफ़ेस का उपयोग करें।"
+
+msgid "Graphical Interface"
+msgstr "ग्राफ़िकल इंटरफ़ेस"
+
+msgid "Automatic"
+msgstr "स्वचालित"
+
+msgid "Restart application?"
+msgstr "ऐप पुनः आरंभ करें?"
+
+msgid "Restart"
+msgstr "पुनः आरंभ करें"
+
+msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgstr "ऐप का ग्राफ़िकल इंटरफ़ेस चुनें। स्वचालित मोड में यह डेस्कटॉप परिवेश का अनुसरण करता है।"
+
+msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgstr "GTasks पुनः आरंभ होने पर इंटरफ़ेस बदल जाएगा। आपके कार्य और सेटिंग सुरक्षित रहेंगे।"
+
+msgid "Finish editing and wait for pending operations before restarting."
+msgstr "पुनः आरंभ करने से पहले संपादन पूरा करें और लंबित कार्यों की प्रतीक्षा करें।"
+
+msgid "The preference could not be saved."
+msgstr "वरीयता सहेजी नहीं जा सकी।"
+
+msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgstr "KDE इंटरफ़ेस अनुपलब्ध है। GTasks GNOME इंटरफ़ेस में खुला।"
+
+msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgstr "KDE इंटरफ़ेस शुरू नहीं हुआ। GTasks GNOME इंटरफ़ेस में खुला।"
+
+msgid "GNOME (GTK/Libadwaita)"
+msgstr "GNOME (GTK/Libadwaita)"
+
+msgid "KDE Plasma (Qt/Kirigami)"
+msgstr "KDE Plasma (Qt/Kirigami)"

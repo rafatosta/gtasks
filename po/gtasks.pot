@@ -660,3 +660,39 @@ msgstr ""
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Use an adaptive interface with spell checking, keyboard shortcuts, and Brazilian Portuguese translations."
 msgstr ""
+
+msgid "Graphical Interface"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Restart application?"
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgstr ""
+
+msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgstr ""
+
+msgid "Finish editing and wait for pending operations before restarting."
+msgstr ""
+
+msgid "The preference could not be saved."
+msgstr ""
+
+msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgstr ""
+
+msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgstr ""
+
+msgid "GNOME (GTK/Libadwaita)"
+msgstr ""
+
+msgid "KDE Plasma (Qt/Kirigami)"
+msgstr ""
