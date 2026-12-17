@@ -22,6 +22,7 @@ class Backend(QObject):
     message = Signal(str)
     saved = Signal()
     taskCompleted = Signal()
+    taskCreated = Signal(str, str, str)
     preferencesChanged = Signal()
 
     def __init__(self):
@@ -34,6 +35,7 @@ class Backend(QObject):
         self.accounts = []
         self.rows = []
         self.last_completion = None
+        self.cache_missing = False
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.setting_changed()
@@ -120,7 +122,7 @@ class Backend(QObject):
 
     @Property("QVariantList", notify=changed)
     def tasks(self):
-        return [row for row in self.rows if self.settings.get_boolean("show-completed") or not row["completedGroup"]]
+        return [row for row in self.rows if self.settings.get_boolean("show-completed") or not row["completed"]]
 
     @Property(bool, notify=changed)
     def busy(self):
@@ -129,6 +131,17 @@ class Backend(QObject):
     @Property(str, notify=changed)
     def status(self):
         return _("Synchronizing tasks…") if any(self.ctrl.is_syncing(source) for source, _name in self.accounts) else ""
+
+    @Property(str, notify=changed)
+    def emptyMessage(self):
+        item = self.ctrl.selected_list
+        if item is None:
+            return _("Select a List to View Tasks") if self.ctrl.get_lists() else _("Create a List to Get Started")
+        if self.cache_missing:
+            if self.ctrl.is_syncing(item.source):
+                return _("Synchronizing tasks…")
+            return _("No local copy is available. Refresh to synchronize.")
+        return _("This List Has No Tasks") if self.settings.get_boolean("show-completed") else _("No Pending Tasks")
 
     def error(self, error):
         self.changed.emit()
@@ -158,8 +171,11 @@ class Backend(QObject):
             self.rows = []
             self.changed.emit()
             return
+        self.cache_missing = False
         if item.source != "local":
-            self.rows = self.present_tasks(self.ctrl.cached_tasks(item) or [])
+            snapshot = self.ctrl.cached_tasks(item)
+            self.cache_missing = snapshot is None
+            self.rows = self.present_tasks(snapshot or [])
             self.changed.emit()
             return
         def loaded(tasks):
@@ -190,6 +206,12 @@ class Backend(QObject):
         title = data.get("title", "")
         task_id = data.get("id", "")
         def completed(*args):
+            if action == "createList":
+                new_list = args[0]
+                self.settings.set_string("last-source", new_list.source)
+                self.settings.set_string("last-list-id", new_list.id)
+            if action == "create":
+                self.taskCreated.emit(selected.source, selected.id, title)
             if action == "complete" and data.get("completed"):
                 self.last_completion = (selected, task_id)
                 self.taskCompleted.emit()

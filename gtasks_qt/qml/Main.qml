@@ -29,6 +29,10 @@ K.ApplicationWindow {
         function onTaskCompleted() {
             win.showPassiveNotification(backend.text("Task completed"), "long", backend.text("Undo"), () => backend.undoCompletion());
         }
+        function onTaskCreated(source, listId, title) {
+            if (backend.selected.source === source && backend.selected.id === listId && quickTitle.text === title)
+                quickTitle.clear();
+        }
         function onSaved() {
             editor.close();
         }
@@ -161,10 +165,29 @@ K.ApplicationWindow {
                     text: backend.text("Lists")
                     onClicked: page.showingTasks = false
                 }
-                C.Button {
-                    enabled: !!backend.selected.id
-                    text: backend.text("Add Task")
-                    onClicked: win.edit("create", {})
+                RowLayout {
+                    visible: !!backend.selected.id
+                    Layout.fillWidth: true
+                    SpellField {
+                        id: quickTitle
+                        Layout.fillWidth: true
+                        placeholderText: backend.text("Add Task")
+                        onAccepted: if (addTask.enabled)
+                            addTask.clicked()
+                    }
+                    IconButton {
+                        id: addTask
+                        enabled: !!quickTitle.text.trim() && !backend.busy
+                        text: backend.text("Add Task")
+                        icon.name: "list-add"
+                        onClicked: backend.apply("create", {
+                            title: quickTitle.text
+                        })
+                    }
+                }
+                C.Label {
+                    visible: !backend.tasks.length && !backend.busy
+                    text: backend.emptyMessage
                 }
                 ListView {
                     Layout.fillHeight: true
@@ -204,7 +227,12 @@ K.ApplicationWindow {
                                     opacity: 0.75
                                 }
                             }
-                            onClicked: win.edit("edit", modelData)
+                            onClicked: if (activeFocus && !hovered)
+                                menu.popup()
+                            TapHandler {
+                                onSingleTapped: menu.popup()
+                                onDoubleTapped: win.edit("edit", modelData)
+                            }
                         }
                         IconButton {
                             text: backend.text("Options for {name}").replace("{name}", () => modelData.title)
@@ -212,6 +240,10 @@ K.ApplicationWindow {
                             onClicked: menu.popup()
                             C.Menu {
                                 id: menu
+                                C.MenuItem {
+                                    text: backend.text("Edit Task")
+                                    onTriggered: win.edit("edit", modelData)
+                                }
                                 C.MenuItem {
                                     text: backend.text("Add Subtask")
                                     onTriggered: win.edit("subtask", modelData)
@@ -389,7 +421,7 @@ K.ApplicationWindow {
                 currentIndex: ["auto", "gtk", "qt"].indexOf(backend.preference)
                 onActivated: index => {
                     nextGui = ["auto", "gtk", "qt"][index];
-                    let outcome = backend.switchGui(nextGui, editor.opened, false);
+                    let outcome = backend.switchGui(nextGui, editor.opened || quickTitle.text.length > 0, false);
                     currentIndex = Qt.binding(() => ["auto", "gtk", "qt"].indexOf(backend.preference));
                     if (outcome === "confirm")
                         restart.open();
@@ -422,7 +454,7 @@ K.ApplicationWindow {
             }
         }
         onAccepted: {
-            let result = backend.switchGui(nextGui, editor.opened, true);
+            let result = backend.switchGui(nextGui, editor.opened || quickTitle.text.length > 0, true);
             if (result === "blocked")
                 win.showPassiveNotification(backend.text("Finish editing and wait for pending operations before restarting."));
             if (result === "failed")
