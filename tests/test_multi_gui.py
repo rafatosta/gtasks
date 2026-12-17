@@ -35,15 +35,9 @@ class SelectionTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("GTASKS_TEST_QT"), "Requires Qt and Kirigami")
     def test_qml_startup_and_exit(self):
-        command = """from gtasks_qt.application import run
-from PySide6.QtCore import QTimer
-from PySide6.QtGui import QGuiApplication
-import sys
-def ready():
-    assert 'gi.repository.Gtk' not in sys.modules
-    QTimer.singleShot(50, QGuiApplication.quit)
-raise SystemExit(run(['gtasks'], ready))"""
-        subprocess.run([sys.executable, "-c", command], check=True, timeout=15)
+        subprocess.run([sys.executable, "-c",
+                        "import runpy; runpy.run_path('tests/qt_window_session.py', run_name='__main__')"],
+                       check=True, timeout=15)
 
     @unittest.skipUnless(os.getenv("GTASKS_TEST_QT"), "Requires Qt and Kirigami")
     def test_qt_edits_persist_in_shared_storage(self):
