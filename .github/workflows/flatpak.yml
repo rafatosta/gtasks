@@ -66,9 +66,11 @@ jobs:
 
       - name: Build KDE extension against the installed application
         run: |
+          flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak --user install --noninteractive flathub org.kde.Sdk//6.10
-          flatpak-builder --user --force-clean --install --repo=multi-repo \
-            build-main io.github.rafatosta.gtasks.json
+          flatpak build-export multi-repo build-dir master
+          flatpak --user remote-add --no-gpg-verify gtasks-ci multi-repo
+          flatpak --user install --noninteractive gtasks-ci io.github.rafatosta.gtasks//master
           flatpak-builder --user --force-clean --install --repo=multi-repo \
             build-kde packaging/kde/io.github.rafatosta.gtasks.UI.Kde.json
           flatpak build-update-repo multi-repo

@@ -36,7 +36,18 @@
       "sources": [
         {
           "type": "dir",
-          "path": "."
+          "path": ".",
+          "skip": [
+            ".git",
+            ".flatpak-builder",
+            "build-dir",
+            "build-main",
+            "build-kde",
+            "repo",
+            "multi-repo",
+            "gtasks.flatpak",
+            "gtasks-flatpak-repo.tar"
+          ]
         }
       ],
       "post-install": [

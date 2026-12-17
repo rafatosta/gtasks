@@ -11,12 +11,17 @@
       "name": "kde-frontend",
       "buildsystem": "simple",
       "build-commands": [
-        "python3 packaging/kde/install.py /app/extensions/kde"
+        "python3 install.py /app/extensions/kde"
       ],
       "sources": [
         {
           "type": "dir",
-          "path": "../.."
+          "path": "../../gtasks_qt",
+          "dest": "gtasks_qt"
+        },
+        {
+          "type": "file",
+          "path": "install.py"
         },
         {
           "type": "file",
