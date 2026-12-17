@@ -14,6 +14,25 @@ jobs:
       - run: python3 -m compileall -q gtasks
       - run: python3 -m unittest discover -s tests -v
 
+  graphical-tests:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native test dependencies
+        run: |
+          apt-get update
+          apt-get install -y gettext python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gtksource-5 gir1.2-spelling-1 \
+            python3-pyside6.qtquickcontrols2 python3-pyside6.qtquick qml6-module-org-kde-kirigami \
+            qml6-module-qtquick-layouts qml6-module-qtquick-controls qml6-module-qtqml-workerscript \
+            qml6-module-qtquick-templates qml6-module-qtquick-window hunspell-pt-br xvfb xauth dbus-daemon
+      - name: Run toolkit and storage tests
+        run: |
+          glib-compile-schemas --strict data
+          xvfb-run -a dbus-run-session -- env GSETTINGS_SCHEMA_DIR="$PWD/data" GSETTINGS_BACKEND=memory \
+            GTASKS_TEST_GTK=1 GTASKS_TEST_QT=1 QT_QUICK_BACKEND=software GTK_A11Y=none \
+            python3 -m unittest discover -s tests -v
+
   build:
     runs-on: ubuntu-latest
     container:

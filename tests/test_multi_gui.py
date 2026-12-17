@@ -44,3 +44,45 @@ def ready():
     QTimer.singleShot(50, QGuiApplication.quit)
 raise SystemExit(run(['gtasks'], ready))"""
         subprocess.run([sys.executable, "-c", command], check=True, timeout=15)
+
+    @unittest.skipUnless(os.getenv("GTASKS_TEST_QT"), "Requires Qt and Kirigami")
+    def test_qt_edits_persist_in_shared_storage(self):
+        import tempfile
+        import time
+        from pathlib import Path
+        from PySide6.QtGui import QGuiApplication
+        from gtasks_qt.application import Backend
+        from gtasks.repositories.sqlite import SQLiteTaskRepository
+
+        app = QGuiApplication.instance() or QGuiApplication([])
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"XDG_DATA_HOME": folder}):
+            backend = Backend()
+            errors = []
+            backend.message.connect(errors.append)
+            def apply(action, **fields):
+                backend.apply(action, fields)
+                deadline = time.monotonic() + 3
+                while backend.busy and time.monotonic() < deadline:
+                    app.processEvents()
+                    time.sleep(0.001)
+                self.assertFalse(backend.busy)
+                self.assertFalse(errors)
+            try:
+                apply("createList", source="local", title="Personal")
+                list_id = backend.selected["id"]
+                apply("create", title="Call")
+                task_id = backend.tasks[0]["id"]
+                apply("edit", id=task_id, title="Call back", notes="Afternoon", due="2027-03-22")
+                apply("subtask", id=task_id, title="Find number")
+                apply("complete", id=task_id, completed=True)
+                storage = SQLiteTaskRepository(Path(folder) / "gtasks/tasks.db")
+                rows = storage.list_tasks(list_id)
+                self.assertEqual((rows[0].title, rows[0].due, rows[0].notes),
+                                 ("Call back", "2027-03-22", "Afternoon"))
+                self.assertTrue(rows[0].completed)
+                self.assertEqual(rows[1].parent, task_id)
+                apply("delete", id=task_id)
+                self.assertEqual(storage.list_tasks(list_id), [])
+            finally:
+                backend.ctrl.close()
+                backend.spell.close()

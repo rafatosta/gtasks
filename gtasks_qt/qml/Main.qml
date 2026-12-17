@@ -27,6 +27,36 @@ K.ApplicationWindow {
         function onSaved() { editor.close() }
     }
     Shortcut { sequences: ["F5", "Ctrl+R"]; onActivated: backend.refresh() }
+    Shortcut { sequences: ["Ctrl+F1", "Ctrl+?"]; onActivated: shortcuts.open() }
+    Shortcut { sequence: "Alt+Left"; onActivated: page.showingTasks = false }
+    Shortcut { sequence: "Ctrl+W"; onActivated: {
+        for (let dialog of [restart, editor, preferences, shortcuts, about]) {
+            if (dialog.opened) { dialog.close(); return }
+        }
+        win.close()
+    } }
+    Shortcut { sequence: "F10"; onActivated: appMenu.popup() }
+    C.Menu {
+        id: appMenu
+        C.MenuItem { text: backend.text("Preferences"); onTriggered: preferences.open() }
+        C.MenuItem { text: backend.text("Keyboard Shortcuts"); onTriggered: shortcuts.open() }
+        C.MenuItem { text: backend.text("About GTasks"); onTriggered: about.open() }
+    }
+    C.Dialog {
+        id: shortcuts; anchors.centerIn: parent; modal: true
+        title: backend.text("Keyboard Shortcuts"); standardButtons: C.Dialog.Close
+        ColumnLayout {
+            Repeater {
+                model: [["Ctrl+Q","Quit Application"],["Ctrl+W","Close Window or Dialog"],["Ctrl+,","Preferences"],["F5 / Ctrl+R","Refresh Lists and Tasks"],["F10","Open Main Menu"],["Alt+←","Go Back"]]
+                C.Label { required property var modelData; text: modelData[0] + "    " + backend.text(modelData[1]) }
+            }
+        }
+    }
+    C.Dialog {
+        id: about; anchors.centerIn: parent; modal: true; title: "GTasks"
+        standardButtons: C.Dialog.Close
+        C.Label { text: "GTasks 0.1.0 · GPL-3.0-or-later" }
+    }
     Shortcut { sequence: "Ctrl+Q"; onActivated: win.close() }
     Shortcut { sequence: "Ctrl+,"; onActivated: preferences.open() }
     pageStack.initialPage: K.Page {
@@ -34,7 +64,8 @@ K.ApplicationWindow {
         title: backend.selected.name || "GTasks"
         actions: [
             K.Action { text: backend.text("Refresh"); icon.name: "view-refresh"; onTriggered: backend.refresh() },
-            K.Action { text: backend.text("Preferences"); icon.name: "configure"; onTriggered: preferences.open() }
+            K.Action { text: backend.text("Preferences"); icon.name: "configure"; onTriggered: preferences.open() },
+            K.Action { text: backend.text("Open Main Menu"); icon.name: "application-menu"; onTriggered: appMenu.popup() }
         ]
         property bool showingTasks: false
         RowLayout {
@@ -88,8 +119,40 @@ K.ApplicationWindow {
             anchors.fill: parent
             C.Label { visible: operation.startsWith("delete"); text: record.name || record.title || ""; textFormat: Text.PlainText }
             SpellField { id: entry; Layout.fillWidth: true; visible: !operation.startsWith("delete") && operation !== "move"; placeholderText: backend.text("Title") }
-            C.TextArea { id: notes; Layout.fillWidth: true; visible: operation === "edit"; placeholderText: backend.text("Details"); wrapMode: TextEdit.Wrap }
+            C.TextArea { id: notes; readOnly: !!record.assigned
+                Component.onCompleted: backend.highlight(textDocument)
+                SpellingMenu { id: notesMenu; editor: notes }
+                TapHandler { acceptedButtons: Qt.RightButton; onTapped: point => notesMenu.openAt(notes.positionAt(point.position.x,point.position.y),point.position.x,point.position.y) }
+                Layout.fillWidth: true; visible: operation === "edit"; placeholderText: backend.text("Details"); wrapMode: TextEdit.Wrap }
             C.TextField { id: due; visible: operation === "edit"; placeholderText: "YYYY-MM-DD" }
+            RowLayout {
+                visible: operation === "edit"
+                Repeater {
+                    model: ["Today","Tomorrow"]
+                    C.Button { required property string modelData; text: backend.text(modelData); onClicked: {
+                        let d = new Date()
+                        if (modelData === "Tomorrow") d.setDate(d.getDate()+1)
+                        due.text = Qt.formatDate(d,"yyyy-MM-dd")
+                    } }
+                }
+                IconButton { text: backend.text("Date"); icon.name: "view-calendar"; onClicked: calendar.open() }
+            }
+            C.Popup {
+                id: calendar
+                property date month: new Date()
+                ColumnLayout {
+                    RowLayout {
+                        C.Button { text: "‹"; onClicked: calendar.month = new Date(calendar.month.getFullYear(),calendar.month.getMonth()-1,1) }
+                        C.Label { text: Qt.formatDate(calendar.month,"MMMM yyyy") }
+                        C.Button { text: "›"; onClicked: calendar.month = new Date(calendar.month.getFullYear(),calendar.month.getMonth()+1,1) }
+                    }
+                    C.MonthGrid {
+                        month: calendar.month.getMonth()
+                        year: calendar.month.getFullYear()
+                        onClicked: date => { due.text = Qt.formatDate(date,"yyyy-MM-dd"); calendar.close() }
+                    }
+                }
+            }
             C.ComboBox { id: destination; visible: operation === "move"; textRole: "name"; valueRole: "id"; model: (backend.sources.find(x => x.source === backend.selected.source)?.lists || []).filter(x => x.id !== backend.selected.id) }
             RowLayout {
                 C.Button { text: backend.text("Cancel"); onClicked: editor.close() }
@@ -128,7 +191,12 @@ K.ApplicationWindow {
         anchors.centerIn: parent
         modal: true
         title: backend.text("Restart application?")
-        standardButtons: C.Dialog.Cancel | C.Dialog.Ok
+        width: Math.min(win.width-24, 420)
+        C.Label { width: parent.width; wrapMode: Text.Wrap; text: backend.text("The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved.") }
+        footer: C.DialogButtonBox {
+            C.Button { text: backend.text("Cancel"); C.DialogButtonBox.buttonRole: C.DialogButtonBox.RejectRole }
+            C.Button { text: backend.text("Restart"); C.DialogButtonBox.buttonRole: C.DialogButtonBox.AcceptRole }
+        }
         onAccepted: backend.switchGui(nextGui, editor.opened, true)
     }
 }

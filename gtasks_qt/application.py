@@ -4,13 +4,14 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, Property, Signal, Slot, Qt, QUrl, QTimer
 from PySide6.QtGui import QGuiApplication, QIcon
+from PySide6.QtQuick import QQuickTextDocument
 from PySide6.QtQml import QQmlApplicationEngine
 
 from gtasks.core import APP_ID, create_controller, create_settings
 from gtasks.i18n import _
 from gtasks.launcher import ApplicationIdentity, request_restart
 from gtasks.preferences import change_interface
-from gtasks_qt.spelling import Spelling
+from gtasks_qt.spelling import Spelling, SpellingHighlighter
 from gtasks.presentation import operation_error, partition_tasks, task_subtitle
 import shiboken6
 
@@ -58,6 +59,12 @@ class Backend(QObject):
     @Property(str, notify=preferencesChanged)
     def spellingLanguage(self):
         return self.spell.language
+
+    @Slot(QObject)
+    def highlight(self, quick_document):
+        if quick_document:
+            self.highlighter = SpellingHighlighter(quick_document.textDocument(), self.spell)
+            self.preferencesChanged.connect(self.highlighter.rehighlight)
 
     @Slot(result="QStringList")
     def dictionaries(self):
