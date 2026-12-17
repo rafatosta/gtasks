@@ -10,6 +10,8 @@ Este diretório registra as decisões técnicas, os limites funcionais, os contr
 
 As decisões descritas como **normativas** devem orientar a primeira versão. Itens explicitamente assinalados como **dependentes de validação** não são funcionalidades prontas nem garantias de compatibilidade. Alterações posteriores exigem atualização da documentação correspondente no mesmo conjunto de mudanças.
 
+A implementação multi-GUI tem um [relatório e roteiro para Fedora](multi-gui-fedora.md) e [notas de reutilização no DriveSync](multi-gui-drivesync.md). Esses documentos atualizam as decisões iniciais sobre a interface e o empacotamento.
+
 ## Documentos
 
 Para executar ou testar o código atual, comece pelo [guia de desenvolvimento](08-desenvolvimento.md). A apresentação do aplicativo fica no [README para usuários](../README.md).

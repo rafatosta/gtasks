@@ -1,0 +1,43 @@
+"""Stage the KDE SDK's Qt/Kirigami runtime and ABI3 bindings in the app extension."""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from zipfile import ZipFile
+
+root = Path(sys.argv[1])
+lib = root / "lib"
+python = root / "python"
+lib.mkdir(parents=True, exist_ok=True)
+python.mkdir(parents=True, exist_ok=True)
+for wheel in Path.cwd().glob("*.whl"):
+    with ZipFile(wheel) as archive:
+        for item in archive.namelist():
+            if not item.startswith("PySide6/Qt/"):
+                archive.extract(item, python)
+shutil.copytree("gtasks_qt", python / "gtasks_qt", ignore=shutil.ignore_patterns("__pycache__"))
+qtpaths = next(p for p in ("qtpaths6", "qtpaths") if shutil.which(p))
+def location(key):
+    return Path(subprocess.check_output([qtpaths, "--query", key], text=True).strip())
+
+qml = location("QT_INSTALL_QML")
+plugins = location("QT_INSTALL_PLUGINS")
+for folder in ("QtQml", "QtQuick", "QtCore", "org/kde/kirigami", "org/kde/kirigamiaddons"):
+    if (qml / folder).exists():
+        shutil.copytree(qml / folder, lib / "qt6/qml" / folder, dirs_exist_ok=True)
+for folder in ("platforms", "imageformats", "iconengines", "platforminputcontexts", "wayland-shell-integration", "wayland-decoration-client", "wayland-graphics-integration-client", "styles", "kf6"):
+    if (plugins / folder).exists():
+        shutil.copytree(plugins / folder, lib / "qt6/plugins" / folder, dirs_exist_ok=True)
+
+# ldd resolves the transitive graph against the same SDK as the QML plugins.
+# The GNOME runtime provides glibc, the graphics stack and the Freedesktop base.
+for obj in list(root.rglob("*.so*")):
+    if not obj.is_file():
+        continue
+    result = subprocess.run(["ldd", obj], text=True, capture_output=True)
+    for name, path in re.findall(r"^\s*(\S+) => (/\S+)", result.stdout, re.M):
+        if name.startswith(("libQt6", "libKF6", "libKirigami", "libkirigami", "libdouble-conversion", "libmd4c", "libb2", "libxcb-cursor")) and not (lib / name).exists():
+            shutil.copy2(path, lib / name)
+(root / "manifest.json").write_text(json.dumps({"api": 1, "bindings": "abi3", "minimum-python": [3, 9]}))

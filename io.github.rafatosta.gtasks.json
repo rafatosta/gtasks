@@ -38,8 +38,20 @@
           "type": "dir",
           "path": "."
         }
+      ],
+      "post-install": [
+        "mkdir -p /app/extensions/kde"
       ]
     }
   ],
-  "separate-locales": false
+  "separate-locales": false,
+  "add-extensions": {
+    "io.github.rafatosta.gtasks.UI.Kde": {
+      "directory": "extensions/kde",
+      "version": "1",
+      "no-autodownload": false,
+      "autodelete": true,
+      "download-if": "on-xdg-desktop-KDE"
+    }
+  }
 }

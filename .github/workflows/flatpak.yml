@@ -2,7 +2,7 @@ name: Flatpak
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/multi-gui]
   pull_request:
 
 jobs:
@@ -44,3 +44,33 @@ jobs:
           translation = gettext.translation('gtasks', '/app/share/locale', languages=['pt_BR'])
           assert translation.gettext('Save') == 'Salvar'
           PY
+
+      - name: Build KDE extension against the installed application
+        run: |
+          flatpak --user install --noninteractive flathub org.kde.Sdk//6.10
+          flatpak-builder --user --force-clean --install --repo=multi-repo \
+            build-main io.github.rafatosta.gtasks.json
+          flatpak-builder --user --force-clean --install --repo=multi-repo \
+            build-kde packaging/kde/io.github.rafatosta.gtasks.UI.Kde.json
+          flatpak build-update-repo multi-repo
+          tar -cf gtasks-flatpak-repo.tar multi-repo
+      - name: Check installed frontend and QML
+        run: |
+          flatpak run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
+            --command=python3 io.github.rafatosta.gtasks - <<'PY'
+          import os, sys
+          sys.path.insert(0, '/app/share/gtasks')
+          from gtasks.launcher import discover_extension
+          extension, reason = discover_extension()
+          assert extension, reason
+          env = extension.environment()
+          code = """from gtasks_qt.application import run
+          from PySide6.QtCore import QTimer
+          from PySide6.QtGui import QGuiApplication
+          raise SystemExit(run(['gtasks'], lambda: QTimer.singleShot(0, QGuiApplication.quit)))"""
+          os.execve(sys.executable, [sys.executable, '-c', code], env)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gtasks-flatpak-repo
+          path: gtasks-flatpak-repo.tar

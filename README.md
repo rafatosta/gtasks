@@ -1,6 +1,6 @@
 # GTasks
 
-Organize your tasks on GNOME, with lists saved on your computer and access to
+Organize your tasks on GNOME or KDE Plasma, with lists saved on your computer and access to
 your Google Tasks lists in one app.
 
 Use GTasks to plan your week, keep projects in separate lists, and track what
@@ -11,6 +11,8 @@ you have finished. You can start without a Google account and connect one later.
 *Screenshots use fictional tasks and an account for demonstration purposes.*
 
 ## What you can do
+
+The main Flatpak includes the GNOME interface. With the KDE extension installed, GTasks can use Kirigami on Plasma. Both interfaces share tasks and preferences. See the [build and validation guide](docs/multi-gui-fedora.md).
 
 ### Organize your lists
 

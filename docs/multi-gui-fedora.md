@@ -1,0 +1,45 @@
+# GTasks multi-GUI no Fedora
+
+## Implementação
+
+A base é a revisão 09d2bc78 da main. O ponto de entrada consulta a chave GSettings `interface` e reconhece GNOME, KDE e Plasma nos componentes de XDG_CURRENT_DESKTOP. A preferência explícita tem prioridade. A extensão monta em /app/extensions/kde. Seu ramo 1 identifica a primeira versão do contrato. O pacote principal mantém o runtime GNOME 51, as permissões, a entrada no menu e o ID io.github.rafatosta.gtasks. O manifesto da extensão usa o SDK KDE e bindings PySide6 Essentials e shiboken6 6.10.0 com hashes fixos para x86_64 e aarch64.
+
+O GTK chama diretamente o núcleo. Para Qt, o launcher aguarda o processo gráfico e recebe a confirmação de inicialização por um pipe privado. Esse processo executa o controlador e os repositórios. O pai permanece sem toolkit, preserva o ambiente de fallback e termina ao fechar a aplicação. A identidade Gio.Application encaminha a ativação. O banco permanece em XDG_DATA_HOME/gtasks/tasks.db. O cliente Google e a descoberta GOA são compartilhados. Os controladores usam um executor serial para trabalho local e um executor para operações remotas. GTK entrega callbacks pelo GLib e Qt os entrega por sinais enfileirados.
+
+## Construção e instalação local
+
+Em um perfil de teste com Flathub configurado, execute na raiz do checkout:
+
+```sh
+app=io.github.rafatosta.gtasks
+ext=$app.UI.Kde
+flatpak install --user flathub org.gnome.Platform//51 org.gnome.Sdk//51 org.kde.Sdk//6.10
+flatpak-builder --user --install --force-clean --repo=repo build-main "$app.json"
+flatpak-builder --user --install --force-clean --repo=repo build-kde "packaging/kde/$ext.json"
+flatpak build-update-repo repo
+flatpak run "$app"
+flatpak run --env=XDG_CURRENT_DESKTOP=KDE "$app"
+flatpak info --user --show-size "$app"
+flatpak info --user --show-size "$ext//1"
+```
+
+Abra o checkout no GNOME Builder, escolha o manifesto principal da raiz e use **Build**, **Run** e o painel de testes. Verifique GTK com a extensão ausente. Para testar o pacote com a extensão instalada, encerre todas as instâncias antes de usar o segundo comando de execução acima. Na configuração de execução do Builder, simule Plasma com XDG_CURRENT_DESKTOP=KDE e confira se a extensão está montada no sandbox utilizado pelo Builder. Para depuração Qt, acompanhe o processo filho gtasks.qt_worker. No desenvolvimento nativo, com PySide6, Kirigami, Enchant, PyGObject e o schema instalado, use:
+
+```sh
+GTASKS_DEVELOPMENT=1 XDG_CURRENT_DESKTOP=KDE python3 -m gtasks.main
+GTASKS_TEST_GTK=1 GTASKS_TEST_QT=1 python3 -m unittest discover -s tests -v
+```
+
+## Evidências e limites
+
+No Debian, a suíte original com Xvfb executou 61 testes com uma classe de ortografia pulada por falta de dicionário português. Após as mudanças, foram 65 testes e a mesma classe pulada. O teste Qt carregou a janela Kirigami com o backend offscreen e encerrou o event loop. Uma execução separada com Xvfb mediu 0,532 s até o primeiro callback após a criação da janela, RSS 99.484 KiB e PSS 97.155 KiB para o processo gráfico Qt. O mapeamento incluía Qt6 e estava livre de libgtk-4. A medição exclui o launcher e não representa um benchmark do Flatpak. O desktop de teste usou o estilo Fusion.
+
+O Debian disponibilizou libadwaita 1.7. A abertura da aplicação GTK completa, tanto no baseline como após a alteração, encontrou AttributeError em Adw.ShortcutsDialog. O requisito do projeto é libadwaita 1.8. O flatpak-builder interpretou o manifesto de extensão. Bubblewrap falhou com “setting up uid map: Read-only file system”. Não houve build nem medição de tamanho instalado no sandbox. É necessário confirmar o fechamento de dependências no runtime, o download condicional pelo cliente e o comportamento das duas GUIs com GOA real.
+
+## Roteiro de aceitação
+
+1. No Fedora, abra uma lista local existente. Crie e edite tarefas com data, notas e subtarefas. Reabra, conclua, mova e exclua itens nas duas interfaces. Teste uma segunda conta GOA e o cache offline. Compare os dados após cada troca.
+2. Em Aparência, cancele e confirme a troca. Repita com editor aberto e sincronização em andamento. Verifique a janela compacta, teclado, leitor de tela, ortografia, temas e idiomas nas duas interfaces.
+3. Com Qt selecionado, encerre o aplicativo, execute `flatpak uninstall --user "$ext//1"` e reabra. Confira o aviso no GTK e a preferência preservada. Reinstale a extensão a partir do repositório local e repita a seleção. Teste instalação limpa em Plasma e GNOME pelo mesmo remoto para validar download-if.
+4. Execute uma segunda instância durante cada sessão, confirme a ativação da primeira janela, alterne interfaces e inspecione RSS/PSS em /proc/PID/smaps_rollup para o launcher e a GUI. Verifique /proc/PID/maps e a ausência dos processos após encerrar.
+5. Valide os dois builds e a depuração no Builder. Registre versões dos SDKs, arquitetura, tamanhos instalados, tempos de três inicializações por GUI e logs de QML. A paridade visual, o fluxo de edição, o calendário e os recursos de ortografia exigem revisão funcional adicional.

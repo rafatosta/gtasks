@@ -1,0 +1,56 @@
+{
+  "id": "io.github.rafatosta.gtasks.UI.Kde",
+  "branch": "1",
+  "runtime": "io.github.rafatosta.gtasks",
+  "runtime-version": "master",
+  "sdk": "org.kde.Sdk//6.10",
+  "build-extension": true,
+  "separate-locales": false,
+  "modules": [
+    {
+      "name": "kde-frontend",
+      "buildsystem": "simple",
+      "build-commands": [
+        "python3 packaging/kde/install.py /app/extensions/kde"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../.."
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/5c/75/e17efc7eb900993e0e3925885635c6cf373c817196f09bcbcc102b00ac94/pyside6_essentials-6.10.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "1d5e013a8698e37ab8ef360e6960794eb5ef20832a8d562e649b8c5a0574b2d8",
+          "only-arches": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/06/62/fbd1e81caafcda97b147c03f5b06cfaadd8da5fa8298f527d2ec648fa5b7/pyside6_essentials-6.10.0-cp39-abi3-manylinux_2_39_aarch64.whl",
+          "sha256": "b1dd0864f0577a448fb44426b91cafff7ee7cccd1782ba66491e1c668033f998",
+          "only-arches": [
+            "aarch64"
+          ]
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/ea/09/4ffa3284a17b6b765d45b41c9a7f1b2cde6c617c853ac6f170fb62bbbece/shiboken6-6.10.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "e612734da515d683696980107cdc0396a3ae0f07b059f0f422ec8a2333810234",
+          "only-arches": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/31/29/00e26f33a0fb259c2edce9c761a7a438d7531ca514bdb1a4c072673bd437/shiboken6-6.10.0-cp39-abi3-manylinux_2_39_aarch64.whl",
+          "sha256": "b01377e68d14132360efb0f4b7233006d26aa8ae9bb50edf00960c2a5f52d148",
+          "only-arches": [
+            "aarch64"
+          ]
+        }
+      ]
+    }
+  ]
+}
