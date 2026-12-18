@@ -793,3 +793,7 @@ msgstr "शब्द अनदेखा करें"
 
 msgid "Add to Dictionary"
 msgstr "शब्दकोश में जोड़ें"
+
+#: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
+msgid "Copy Task"
+msgstr "कार्य कॉपी करें"

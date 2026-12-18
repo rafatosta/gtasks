@@ -66,6 +66,11 @@ def partition_tasks(
     return order_subset(active_ids), order_subset(completed_ids)
 
 
+def task_clipboard_text(title: str, notes: str) -> str:
+    """Keep URLs and line breaks intact in the plain-text clipboard."""
+    return f"{title}\n\n{notes}" if notes.strip() else title
+
+
 def task_subtitle(task: Task, by_id: dict[str, Task]) -> str:
     parts = []
     if task.parent:

@@ -250,6 +250,10 @@ K.ApplicationWindow {
                                     onTriggered: win.edit("edit", modelData)
                                 }
                                 C.MenuItem {
+                                    text: backend.text("Copy Task")
+                                    onTriggered: backend.copyTask(modelData.title, modelData.notes)
+                                }
+                                C.MenuItem {
                                     text: backend.text("Add Subtask")
                                     onTriggered: win.edit("subtask", modelData)
                                 }

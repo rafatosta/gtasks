@@ -164,6 +164,45 @@ class TaskPanelUITest(unittest.TestCase):
         self.assertTrue(self.panel._completed_list_box.get_visible())
         self.assertFalse(self.panel._completed_expander.get_expanded())
 
+    def test_copy_task_menu_writes_clipboard_without_opening_editor(self):
+        from types import SimpleNamespace
+        from gtasks.views.main_window import MainWindow
+
+        task = Task(id="1", list_id="l1", title="Reference", notes="https://example.org")
+        task_list = TaskList(id="l1", name="Work")
+        clipboard = self.window.get_clipboard()
+        target = SimpleNamespace(
+            _controller=SimpleNamespace(selected_list=task_list),
+            get_clipboard=lambda: clipboard,
+        )
+        self.panel._on_task_action = lambda item, action: MainWindow._task_action(target, item, action)
+        self.panel.set_list(task_list)
+        self.panel.show_tasks([task])
+
+        row = self.panel._list_box.get_row_at_index(0)
+        pending = [row]
+        while pending:
+            widget = pending.pop()
+            if isinstance(widget, self.Gtk.MenuButton):
+                menu = widget
+                break
+            child = widget.get_first_child()
+            while child:
+                pending.append(child)
+                child = child.get_next_sibling()
+        else:
+            self.fail("Task options menu is missing")
+        button = menu.get_popover().get_child().get_first_child()
+        while button and button.get_label() != "Copy Task":
+            button = button.get_next_sibling()
+        self.assertIsNotNone(button)
+        button.emit("clicked")
+
+        result = []
+        clipboard.read_text_async(None, lambda source, reply: result.append(source.read_text_finish(reply)))
+        self.drain()
+        self.assertEqual(result, ["Reference\n\nhttps://example.org"])
+
 
 if __name__ == "__main__":
     unittest.main()
