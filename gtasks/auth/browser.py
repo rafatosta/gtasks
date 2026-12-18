@@ -178,7 +178,7 @@ class BrowserAuthProvider:
         try:
             return oauth_client() is not None
         except BrowserAuthError:
-            return True  # Clicking explains an invalid configuration.
+            return False
 
     def records(self):
         with closing(self.connect()) as db:

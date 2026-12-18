@@ -227,7 +227,7 @@ class MainWindow(Adw.ApplicationWindow):
                 return
             force_sync = self._auto_sync_run
             self._auto_sync_run = False
-            self._sidebar.set_accounts(accounts)
+            self._sidebar.set_accounts(accounts, native_available=self._controller.native_login_available())
             self._refresh_lists()
             if self._settings.get_boolean("sync-on-startup") or force_sync:
                 for source, _identity in accounts:

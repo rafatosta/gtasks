@@ -38,17 +38,13 @@ def create_controller(dispatch, database: Path | None = None) -> TaskController:
             return []
 
     def discover():
-        try:
-            accounts = auth.list_accounts()
-        except GoaError:
-            if not browser.configured() and not browser.accounts():
-                raise
-            accounts = []
+        accounts = goa_accounts()
         return [
             (account.source, account.identity, GoogleTasksRepository(account, provider))
             for account, provider in browser.merge(accounts, auth)
         ]
 
-    registry = RepositoryRegistry({"local": storage}, discover_remote=discover, cache=cache)
+    registry = RepositoryRegistry({"local": storage}, discover_remote=discover, cache=cache,
+                                  can_prune_missing=lambda: auth.available)
     return TaskController(TaskService(registry), dispatch=dispatch, browser_auth=browser,
-                          goa_accounts=goa_accounts)
+                          goa_accounts=goa_accounts, native_auth_available=lambda: auth.available)

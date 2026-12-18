@@ -77,3 +77,28 @@ class BrowserOAuthTest(unittest.TestCase):
                 restarted.disconnect(account.object_path)
                 self.assertEqual(restarted.merge([goa_account], goa), [(goa_account, goa)])
                 ring.remove.assert_called_once_with("example.apps.googleusercontent.com:stable-subject")
+
+    def test_local_tasks_work_without_a_google_provider(self):
+        from gtasks.auth.goa import GoaError
+        from gtasks.core import create_controller
+
+        with TemporaryDirectory() as folder, \
+             patch.dict("os.environ", {"GTASKS_GOOGLE_OAUTH_CONFIG": str(Path(folder) / "absent.json")}), \
+             patch("gtasks.core.GoaAuthProvider") as goa:
+            goa.return_value.available = False
+            goa.return_value.list_accounts.side_effect = GoaError("Unavailable")
+            controller = create_controller(None, Path(folder) / "tasks.db")
+            self.addCleanup(controller.close)
+            self.assertFalse(controller.browser_login_available())
+            self.assertFalse(controller.native_login_available())
+            self.assertEqual(controller._service.discover_remote(), [])
+            created = controller.create_list("Local")
+            self.assertIn(created, controller.get_lists())
+
+    def test_invalid_oauth_configuration_is_hidden(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "client.json"
+            path.write_text('{"web": {}}')
+            with patch.dict("os.environ", {"GTASKS_GOOGLE_OAUTH_CONFIG": str(path)}):
+                provider = BrowserAuthProvider(Path(folder) / "test.db", Mock())
+                self.assertFalse(provider.configured())

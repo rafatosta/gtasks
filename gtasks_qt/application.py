@@ -46,6 +46,10 @@ class Backend(QObject):
         self.timer.timeout.connect(self.refresh)
         self.setting_changed()
 
+    @Property(bool, notify=changed)
+    def nativeLoginAvailable(self):
+        return self.ctrl.native_login_available()
+
     @Property(bool, constant=True)
     def browserLoginAvailable(self):
         return self.ctrl.browser_login_available()

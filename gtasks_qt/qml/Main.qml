@@ -424,6 +424,7 @@ K.ApplicationWindow {
             C.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
+                visible: backend.nativeLoginAvailable
                 text: backend.text("For GNOME Online Accounts, add the account in GNOME Settings.")
             }
             C.Button {
@@ -470,6 +471,7 @@ K.ApplicationWindow {
         title: backend.text("Preferences")
         ColumnLayout {
             C.Button {
+                visible: backend.nativeLoginAvailable || backend.browserLoginAvailable || backend.browserAccounts.length > 0
                 text: backend.text("Google Accounts")
                 onClicked: googleAccounts.open()
             }

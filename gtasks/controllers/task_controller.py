@@ -17,11 +17,12 @@ class TaskController:
         self,
         service: TaskService,
         dispatch: Callable[[Callable[[], None]], object] | None = None,
-        *, browser_auth=None, goa_accounts=None,
+        *, browser_auth=None, goa_accounts=None, native_auth_available=None,
     ) -> None:
         self._service = service
         self._browser_auth = browser_auth
         self._goa_accounts = goa_accounts
+        self._native_auth_available = native_auth_available or (lambda: False)
         self._signing_in = False
         self._selected_list_id: str | None = None
         self._selected_source: str | None = None
@@ -121,6 +122,9 @@ class TaskController:
         if selected is None:
             raise ValueError(_("Select a list first"))
         return self._service.set_completed(selected, task_id, completed)
+
+    def native_login_available(self):
+        return self._native_auth_available()
 
     def browser_login_available(self):
         return self._browser_auth is not None and self._browser_auth.configured()

@@ -28,7 +28,9 @@ def create_preferences_dialog(
         accounts_group = Adw.PreferencesGroup(title=_("Google Accounts"))
         page.add(accounts_group)
         login = Adw.ButtonRow(title=_("Sign in with Google"))
-        if controller.browser_login_available():
+        browser_available = controller.browser_login_available()
+        native_available = controller.native_login_available()
+        if browser_available:
             accounts_group.add(login)
         account_rows = []
 
@@ -42,6 +44,7 @@ def create_preferences_dialog(
                 row.connect("activated", lambda _row, subject=account.object_path: confirm(subject))
                 accounts_group.add(row)
                 account_rows.append(row)
+            accounts_group.set_visible(browser_available or native_available or bool(account_rows))
 
         def changed(_result):
             login.set_sensitive(True)
@@ -66,7 +69,8 @@ def create_preferences_dialog(
                 subject, changed, failed) if response == "disconnect" else None)
             prompt.present(dialog)
 
-        accounts_group.set_description(_("For GNOME Online Accounts, add the account in GNOME Settings."))
+        if native_available:
+            accounts_group.set_description(_("For GNOME Online Accounts, add the account in GNOME Settings."))
         login.connect("activated", connect)
         rebuild()
 

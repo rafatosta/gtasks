@@ -16,10 +16,12 @@ class RepositoryRegistry:
         sources: dict[str, TaskRepository],
         discover_remote: Callable[[], list[RemoteSource]] | None = None,
         cache: RemoteTaskCache | None = None,
+        *, can_prune_missing: Callable[[], bool] | None = None,
     ) -> None:
         self._sources = dict(sources)
         self._discover = discover_remote
         self._cache = cache
+        self._can_prune_missing = can_prune_missing or (lambda: True)
         self._accounts: dict[str, str] = {}
         self._remote_lists: dict[str, list[TaskList]] = {}
 
@@ -32,7 +34,7 @@ class RepositoryRegistry:
             self._sources.pop(source, None)
             self._accounts.pop(source, None)
             self._remote_lists.pop(source, None)
-            if self._cache is not None:
+            if self._cache is not None and self._can_prune_missing():
                 self._cache.clear_source(source)
         for source, identity, repository in sources:
             self._sources[source] = repository

@@ -98,13 +98,13 @@ QQC.ScrollView {
             }
         }
         Kirigami.Heading {
-            visible: backend.sources.length <= 1
+            visible: backend.nativeLoginAvailable && backend.sources.length <= 1
             text: "Google Tasks"
             level: 3
             Layout.margins: Kirigami.Units.largeSpacing
         }
         QQC.Label {
-            visible: backend.sources.length <= 1
+            visible: backend.nativeLoginAvailable && backend.sources.length <= 1
             Layout.fillWidth: true
             Layout.leftMargin: Kirigami.Units.largeSpacing
             Layout.rightMargin: Kirigami.Units.largeSpacing
