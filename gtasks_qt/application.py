@@ -1,10 +1,14 @@
 """Kirigami frontend using the same repositories and asynchronous controller as GTK."""
+import os
 from dataclasses import asdict
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Property, Signal, Slot, Qt, QUrl, QTimer
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQuick import QQuickTextDocument
+from PySide6.QtWidgets import QApplication, QStyleFactory
+from PySide6.QtQuickControls2 import QQuickStyle
+from PySide6.QtCore import QLibraryInfo, QStandardPaths
 from PySide6.QtQml import QQmlApplicationEngine
 
 from gtasks.core import APP_ID, create_controller, create_settings
@@ -261,7 +265,24 @@ class Backend(QObject):
 
 
 def run(argv, ready):
-    app = QGuiApplication(argv)
+    qml_dirs = [Path(path) for path in os.environ.get("QML_IMPORT_PATH", "").split(os.pathsep) if path]
+    qml_dirs.append(Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.QmlImportsPath)))
+    if not os.environ.get("QT_QUICK_CONTROLS_STYLE") and any(
+        (folder / "org/kde/desktop/qmldir").is_file() for folder in qml_dirs
+    ):
+        QQuickStyle.setStyle("org.kde.desktop")
+    app = QApplication(argv)
+    if not os.environ.get("QT_STYLE_OVERRIDE") and "Breeze" in QStyleFactory.keys():
+        app.setStyle("Breeze")
+    icon_paths = QIcon.themeSearchPaths()
+    for directory in QStandardPaths.standardLocations(QStandardPaths.StandardLocation.GenericDataLocation):
+        icons = Path(directory) / "icons"
+        if icons.is_dir() and str(icons) not in icon_paths:
+            icon_paths.append(str(icons))
+    QIcon.setThemeSearchPaths(icon_paths)
+    QIcon.setFallbackThemeName("Adwaita")
+    if not QIcon.themeName():
+        QIcon.setThemeName("breeze")
     app.setApplicationName("GTasks")
     app.setDesktopFileName(APP_ID)
     app.setWindowIcon(QIcon.fromTheme(APP_ID))

@@ -2,7 +2,7 @@
 
 ## Implementação
 
-A base é a revisão 09d2bc78 da main. O ponto de entrada consulta a chave GSettings `interface` e reconhece GNOME, KDE e Plasma nos componentes de XDG_CURRENT_DESKTOP. A preferência explícita tem prioridade. A extensão monta em /app/extensions/kde. Seu ramo 1 identifica a primeira versão do contrato. O pacote principal mantém o runtime GNOME 51, as permissões, a entrada no menu e o ID io.github.rafatosta.gtasks. O manifesto da extensão usa o SDK KDE e bindings PySide6 Essentials e shiboken6 6.10.0 com hashes fixos para x86_64 e aarch64.
+A base é a revisão 09d2bc78 da main. O ponto de entrada consulta a chave GSettings `interface` e reconhece GNOME, KDE e Plasma nos componentes de XDG_CURRENT_DESKTOP. A preferência explícita tem prioridade. A extensão monta em /app/extensions/kde. Seu ramo 1 identifica a primeira versão do contrato. O pacote principal mantém o runtime GNOME 51, as permissões, a entrada no menu e o ID io.github.rafatosta.gtasks. O manifesto da extensão usa o SDK KDE e bindings PySide6 Essentials e shiboken6 selecionados pela versão exata de patch Qt 6.10 do SDK com hashes fixos para x86_64 e aarch64.
 
 O GTK chama diretamente o núcleo. Para Qt, o launcher aguarda o processo gráfico e recebe a confirmação de inicialização por um pipe privado. Esse processo executa o controlador e os repositórios. O pai permanece sem toolkit, preserva o ambiente de fallback e termina ao fechar a aplicação. A identidade Gio.Application encaminha a ativação. O banco permanece em XDG_DATA_HOME/gtasks/tasks.db. O cliente Google e a descoberta GOA são compartilhados. Os controladores usam um executor serial para trabalho local e um executor para operações remotas. GTK entrega callbacks pelo GLib e Qt os entrega por sinais enfileirados.
 
@@ -27,7 +27,7 @@ Abra o checkout no GNOME Builder, escolha o manifesto principal da raiz e use **
 
 ```sh
 GTASKS_DEVELOPMENT=1 XDG_CURRENT_DESKTOP=KDE python3 -m gtasks.main
-GTASKS_TEST_GTK=1 GTASKS_TEST_QT=1 python3 -m unittest discover -s tests -v
+GTASKS_TEST_GTK=1 GTASKS_TEST_QT=1 GTASKS_TEST_SWITCH=1 python3 -m unittest discover -s tests -v
 ```
 
 ## Evidências e limites
@@ -45,6 +45,8 @@ A distribuição trouxe libadwaita 1.7, insuficiente para Adw.ShortcutsDialog. C
 O ponto de medição é o primeiro retorno ao loop de eventos após a ativação, sob Xvfb. Para reproduzir no checkout de interesse, execute `python3 tools/measure-frontend.py gtk` ou `python3 tools/measure-frontend.py qt` com o schema compilado e sem instância existente. Para a revisão anterior, use o mesmo script pelo caminho absoluto a partir daquele checkout. Os processos GTK mapearam somente GTK entre os dois toolkits, e o processo Qt mapeou somente Qt.
 
 Bubblewrap falhou no Cloud com “setting up uid map: Read-only file system”. O GitHub Actions construiu e instalou as duas refs x86_64 da revisão f84c943. O Flatpak informou 1.259.520 bytes para o aplicativo e 268.037.120 bytes para a extensão, sem contar runtimes compartilhados. Essa execução identificou uma colisão com o nome de arquivo manifest.json reservado pelo Builder. O contrato próprio passou a usar frontend-api.json.
+
+O teste de troca em uma sessão D-Bus isolada confirmou GTK → Qt → GTK pelo launcher real. Verificou a confirmação GTK, o veto a rascunho no Qt, a preservação de uma tarefa no banco, o PID do launcher após a troca e o encerramento do processo Qt. A suíte com esse cenário totalizou 75 testes.
 
 ## Roteiro de aceitação
 

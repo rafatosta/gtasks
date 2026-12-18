@@ -82,6 +82,7 @@ K.ApplicationWindow {
     }
     C.Dialog {
         id: shortcuts
+        width: Math.min(win.width - 24, 400)
         anchors.centerIn: parent
         modal: true
         title: backend.text("Keyboard Shortcuts")
@@ -98,6 +99,7 @@ K.ApplicationWindow {
     }
     C.Dialog {
         id: about
+        width: Math.min(win.width - 24, 320)
         anchors.centerIn: parent
         modal: true
         title: "GTasks"
@@ -116,6 +118,7 @@ K.ApplicationWindow {
     }
     pageStack.initialPage: K.Page {
         id: page
+        objectName: "tasksPage"
         title: backend.selected.name || "GTasks"
         actions: [
             K.Action {
@@ -222,6 +225,8 @@ K.ApplicationWindow {
                                 }
                                 C.Label {
                                     text: modelData.subtitle
+                                    width: parent.width
+                                    elide: Text.ElideRight
                                     visible: !!text
                                     textFormat: Text.PlainText
                                     opacity: 0.75
@@ -269,9 +274,10 @@ K.ApplicationWindow {
         anchors.centerIn: parent
         modal: true
         width: Math.min(win.width - 24, 420)
-        title: operation.startsWith("delete") ? backend.text("Delete") : backend.selected.name || "GTasks"
-        ColumnLayout {
-            anchors.fill: parent
+        title: backend.text(({edit:"Edit Task",createList:"Create List",renameList:"Edit List",deleteList:"Delete List",delete:"Delete Task",subtask:"Add Subtask",move:"Move Task"})[operation] || "Add Task")
+        contentHeight: editorFields.implicitHeight
+        contentItem: ColumnLayout {
+            id: editorFields
             C.Label {
                 visible: operation.startsWith("delete")
                 Layout.fillWidth: true
@@ -279,6 +285,7 @@ K.ApplicationWindow {
                 text: operation === "deleteList" ? backend.text("The list “{name}” and all its tasks will be deleted. This cannot be undone.").replace("{name}", () => record.name) : backend.text("The task “{title}” and its subtasks will be deleted.").replace("{title}", () => record.title) + (record.assigned ? " " + backend.text("This also deletes the task in the original Google document or space.") : "")
                 textFormat: Text.PlainText
             }
+            C.Label { visible: entry.visible; text: backend.text("Title") }
             SpellField {
                 id: entry
                 objectName: "titleEntry"
@@ -286,6 +293,7 @@ K.ApplicationWindow {
                 visible: !operation.startsWith("delete") && operation !== "move"
                 placeholderText: backend.text("Title")
             }
+            C.Label { visible: notes.visible; text: backend.text("Details") }
             C.TextArea {
                 id: notes
                 readOnly: !!record.assigned
@@ -303,6 +311,7 @@ K.ApplicationWindow {
                 placeholderText: backend.text("Details")
                 wrapMode: TextEdit.Wrap
             }
+            C.Label { visible: due.visible; text: backend.text("Date") }
             C.TextField {
                 id: due
                 visible: operation === "edit"
