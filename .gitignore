@@ -5,3 +5,5 @@ __pycache__/
 *.py[cod]
 *.flatpak
 *.mo
+
+/gtasks/auth/google-oauth.json

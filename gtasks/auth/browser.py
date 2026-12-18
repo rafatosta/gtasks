@@ -68,6 +68,16 @@ class Keyring:
             raise BrowserAuthError(_("The system keyring is unavailable.")) from None
 
 
+def parse_desktop_client(config):
+    installed = config["installed"]
+    client = {key: installed[key] for key in ("client_id", "client_secret")}
+    if not all(isinstance(value, str) and value.strip() == value and value for value in client.values()):
+        raise ValueError("Invalid Google desktop OAuth client")
+    if not client["client_id"].endswith(".apps.googleusercontent.com"):
+        raise ValueError("Invalid Google desktop OAuth client ID")
+    return client
+
+
 def oauth_client():
     override = os.environ.get("GTASKS_GOOGLE_OAUTH_CONFIG")
     config_home = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
@@ -78,13 +88,7 @@ def oauth_client():
         if not path.is_file():
             continue
         try:
-            installed = json.loads(path.read_text())["installed"]
-            client = {key: installed[key] for key in ("client_id", "client_secret")}
-            if not all(isinstance(value, str) and value for value in client.values()):
-                raise ValueError
-            if not client["client_id"].endswith(".apps.googleusercontent.com"):
-                raise ValueError
-            return client
+            return parse_desktop_client(json.loads(path.read_text()))
         except (OSError, KeyError, TypeError, ValueError):
             raise BrowserAuthError(_("Choose a valid Google desktop OAuth configuration.")) from None
     return None

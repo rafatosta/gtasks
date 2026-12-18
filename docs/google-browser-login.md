@@ -8,7 +8,16 @@ O GTasks usa o navegador padrão para autorização e o chaveiro da sessão para
 2. Adicione os escopos `openid`, `email` e `https://www.googleapis.com/auth/tasks`. Os escopos de identidade permitem identificar a conta autorizada e associá-la à conta existente do GNOME quando ambas usam o mesmo e-mail.
 3. Crie um cliente **Aplicativo para computador** e baixe o JSON. No modo Teste, inclua as contas autorizadas na lista de testadores. Para uso público, siga a verificação do escopo sensível.
 4. Para testar no checkout, execute `GTASKS_GOOGLE_OAUTH_CONFIG=/caminho/cliente.json python3 -m gtasks.main`. Para usar o Flatpak, copie o JSON para `~/.var/app/io.github.rafatosta.gtasks/config/gtasks/google-oauth.json` e abra o GTasks.
-5. Para compilar uma distribuição com um cliente oficial, forneça o arquivo de cliente Desktop em `gtasks/auth/google-oauth.json` durante a construção. A instalação Meson já inclui esse diretório. O cliente Desktop é público por design. O arquivo não deve conter tokens de usuário nem credenciais de clientes Web.
+5. Para builds da `main` no GitHub Actions, cadastre o conteúdo completo do JSON em **Settings → Secrets and variables → Actions → New repository secret**, com o nome `GTASKS_GOOGLE_OAUTH_JSON`. O workflow valida o JSON, inclui somente o ID e o segredo do cliente Desktop, e verifica a configuração dentro do Flatpak. Pull requests e builds sem a variável geram o pacote sem login pelo navegador.
+
+## Build local do Flatpak
+
+```sh
+python3 tools/configure-google-oauth.py --input /caminho/cliente-desktop.json
+flatpak-builder --user --force-clean --install build-main io.github.rafatosta.gtasks.json
+```
+
+O mesmo arquivo é usado pelo build via Meson e pelo manifesto de desenvolvimento do Builder. A configuração gerada é ignorada pelo Git. Use `python3 tools/configure-google-oauth.py --clear` antes de montar um pacote sem OAuth. O cliente Desktop acompanha o pacote e pode ser extraído dele. Forneça somente um cliente do tipo Desktop, preparado para distribuição, e mantenha os tokens de usuário no chaveiro.
 
 ## Validar no GNOME e KDE Plasma
 

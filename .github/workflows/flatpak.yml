@@ -2,7 +2,7 @@ name: Flatpak
 
 on:
   push:
-    branches: [main, feature/multi-gui]
+    branches: [main, feature/multi-gui, feature/google-browser-login]
   pull_request:
 
 jobs:
@@ -40,6 +40,17 @@ jobs:
       options: --privileged
     steps:
       - uses: actions/checkout@v4
+      - name: Configure the optional Google desktop OAuth client
+        id: google-oauth
+        env:
+          GTASKS_GOOGLE_OAUTH_JSON: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.GTASKS_GOOGLE_OAUTH_JSON || '' }}
+        run: |
+          python3 tools/configure-google-oauth.py
+          if test -f gtasks/auth/google-oauth.json; then
+            echo 'bundled=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'bundled=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Build main bundle with the GNOME SDK provided by the container
         run: |
           dbus-uuidgen --ensure=/etc/machine-id
@@ -47,6 +58,20 @@ jobs:
             --force-clean build-dir io.github.rafatosta.gtasks.json
           flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
             multi-repo gtasks.flatpak io.github.rafatosta.gtasks master
+      - name: Verify bundled Google OAuth availability
+        env:
+          EXPECTED_OAUTH: ${{ steps.google-oauth.outputs.bundled }}
+        run: |
+          flatpak build --env=PYTHONPATH=/app/share/gtasks --env=EXPECTED_OAUTH="$EXPECTED_OAUTH" \
+            build-dir python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from gtasks.auth import browser
+
+          expected = os.environ["EXPECTED_OAUTH"] == "true"
+          assert Path(browser.__file__).with_name("google-oauth.json").is_file() == expected
+          assert (browser.oauth_client() is not None) == expected
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: gtasks-x86_64.flatpak
