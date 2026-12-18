@@ -12,16 +12,21 @@ lib = root / "lib"
 python = root / "python"
 lib.mkdir(parents=True, exist_ok=True)
 python.mkdir(parents=True, exist_ok=True)
-for wheel in Path.cwd().glob("*.whl"):
+qtpaths = next(p for p in ("qtpaths6", "qtpaths") if shutil.which(p))
+def location(key):
+    return Path(subprocess.check_output([qtpaths, "--query", key], text=True).strip())
+
+qt_version = subprocess.check_output([qtpaths, "--query", "QT_VERSION"], text=True).strip()
+wheels = sorted(Path.cwd().glob(f"*-{qt_version}-*.whl"))
+if len(wheels) != 2:
+    raise RuntimeError(f"Missing matching PySide6 and shiboken6 wheels for Qt {qt_version}")
+print(f"Installing bindings for SDK Qt {qt_version}", flush=True)
+for wheel in wheels:
     with ZipFile(wheel) as archive:
         for item in archive.namelist():
             if not item.startswith("PySide6/Qt/"):
                 archive.extract(item, python)
 shutil.copytree("gtasks_qt", python / "gtasks_qt", ignore=shutil.ignore_patterns("__pycache__"))
-qtpaths = next(p for p in ("qtpaths6", "qtpaths") if shutil.which(p))
-def location(key):
-    return Path(subprocess.check_output([qtpaths, "--query", key], text=True).strip())
-
 qml = location("QT_INSTALL_QML")
 plugins = location("QT_INSTALL_PLUGINS")
 for folder in ("QtQml", "QtQuick", "QtCore", "Qt5Compat", "org/kde/kirigami", "org/kde/kirigamiaddons"):
