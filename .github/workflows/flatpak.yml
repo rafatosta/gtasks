@@ -40,11 +40,17 @@ jobs:
       options: --privileged
     steps:
       - uses: actions/checkout@v4
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - name: Build main bundle with the GNOME SDK provided by the container
+        run: |
+          dbus-uuidgen --ensure=/etc/machine-id
+          dbus-run-session -- flatpak-builder --disable-rofiles-fuse --repo=multi-repo --default-branch=master \
+            --force-clean build-dir io.github.rafatosta.gtasks.json
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
+            multi-repo gtasks.flatpak io.github.rafatosta.gtasks master
+      - uses: actions/upload-artifact@v4
         with:
-          manifest-path: io.github.rafatosta.gtasks.json
-          bundle: gtasks.flatpak
-          build-dir: build-dir
+          name: gtasks-x86_64.flatpak
+          path: gtasks.flatpak
       - name: Verify installed GSettings schema
         run: >-
           flatpak build build-dir
@@ -69,7 +75,6 @@ jobs:
           dbus-uuidgen --ensure=/etc/machine-id
           flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak --user install --noninteractive flathub org.kde.Sdk//6.10
-          flatpak build-export multi-repo build-dir master
           flatpak --user remote-add --no-gpg-verify gtasks-ci multi-repo
           flatpak --user install --noninteractive gtasks-ci io.github.rafatosta.gtasks//master
           dbus-run-session -- flatpak-builder --disable-rofiles-fuse --user --force-clean --install --repo=multi-repo \
