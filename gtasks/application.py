@@ -1,6 +1,3 @@
-import os
-from pathlib import Path
-
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -8,13 +5,8 @@ gi.require_version("Adw", "1")
 
 from gi.repository import Adw, Gio, GLib
 
-from gtasks.auth.goa import GoaAuthProvider
-from gtasks.controllers.task_controller import TaskController
-from gtasks.repositories.google import GoogleTasksRepository
-from gtasks.repositories.cache import RemoteTaskCache
-from gtasks.repositories.sqlite import SQLiteTaskRepository
-from gtasks.repositories.registry import RepositoryRegistry
-from gtasks.services.task_service import TaskService
+from gtasks.core import APP_ID, VERSION as APP_VERSION, create_controller, create_settings
+from gtasks.launcher import fallback_reason, request_restart
 from gtasks.views.main_window import MainWindow
 from gtasks.views.about_dialog import create_about_dialog
 from gtasks.views.preferences_dialog import create_preferences_dialog
@@ -22,19 +14,16 @@ from gtasks.views.shortcuts_dialog import create_shortcuts_dialog
 
 
 class GTasksApplication(Adw.Application):
-    VERSION = "0.1.0"
+    VERSION = APP_VERSION
+
     def __init__(self) -> None:
         super().__init__(
-            application_id="io.github.rafatosta.gtasks",
+            application_id=APP_ID,
             flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
         )
-        data_dir = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share"))
-        database = data_dir / "gtasks" / "tasks.db"
-        storage = SQLiteTaskRepository(database)
-        cache = RemoteTaskCache(database)
-        auth = GoaAuthProvider()
-
-        self._settings = Gio.Settings.new("io.github.rafatosta.gtasks")
+        self._settings = create_settings()
+        self._controller = None
+        self._fallback_shown = False
 
         preferences_action = Gio.SimpleAction.new("preferences", None)
         preferences_action.connect("activate", self._show_preferences)
@@ -57,30 +46,23 @@ class GTasksApplication(Adw.Application):
         about_action.connect("activate", self._show_about)
         self.add_action(about_action)
 
-        def discover():
-            return [
-                (account.source, account.identity, GoogleTasksRepository(account, auth))
-                for account in auth.list_accounts()
-            ]
-
-        registry = RepositoryRegistry(
-            {"local": storage}, discover_remote=discover, cache=cache
-        )
-        service = TaskService(registry)
-        self._controller = TaskController(
-            service,
-            dispatch=lambda callback: GLib.idle_add(
-                lambda: (callback(), GLib.SOURCE_REMOVE)[1]
-            ),
-        )
-
     def do_activate(self) -> None:
         window = self.props.active_window
         if window is None:
+            self._controller = create_controller(
+                dispatch=lambda callback: GLib.idle_add(
+                    lambda: (callback(), GLib.SOURCE_REMOVE)[1]
+                ),
+            )
             window = MainWindow(
                 application=self, controller=self._controller, settings=self._settings
             )
         window.present()
+        if not self._fallback_shown:
+            reason = fallback_reason()
+            if reason:
+                window.notify_fallback(reason)
+            self._fallback_shown = True
 
     def _show_about(self, _action: Gio.SimpleAction, _parameter) -> None:
         window = self.props.active_window
@@ -92,13 +74,22 @@ class GTasksApplication(Adw.Application):
     def _show_preferences(self, _action: Gio.SimpleAction, _parameter) -> None:
         window = self.props.active_window
         if window is not None:
-            create_preferences_dialog(self._settings).present(window)
+            def restart():
+                request_restart()
+                self._quit(None, None)
+
+            create_preferences_dialog(
+                self._settings, has_draft=window.has_draft,
+                has_pending=lambda: self._controller.has_pending_operations,
+                restart=restart,
+            ).present(window)
 
     def _quit(self, _action: Gio.SimpleAction, _parameter) -> None:
         # Close windows through their normal cleanup path before exiting.
         for window in self.get_windows():
             window.close()
-        self._controller.close()
+        if self._controller is not None:
+            self._controller.close()
         self.quit()
 
     def _show_shortcuts(self, _action: Gio.SimpleAction, _parameter) -> None:

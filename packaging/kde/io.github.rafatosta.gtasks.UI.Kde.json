@@ -1,0 +1,61 @@
+{
+  "id": "io.github.rafatosta.gtasks.UI.Kde",
+  "branch": "1",
+  "runtime": "io.github.rafatosta.gtasks",
+  "runtime-version": "master",
+  "sdk": "org.kde.Sdk//6.10",
+  "build-extension": true,
+  "separate-locales": false,
+  "modules": [
+    {
+      "name": "kde-frontend",
+      "buildsystem": "simple",
+      "build-commands": [
+        "python3 install.py /app/extensions/kde"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../../gtasks_qt",
+          "dest": "gtasks_qt"
+        },
+        {
+          "type": "file",
+          "path": "install.py"
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/df/78/1b2bc96e720c17b35f8d6f54a13d32fbcd4cb8a8fc4a3dba8741711a3ab0/pyside6_essentials-6.10.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "5fb32b48010f513335a2166ac3df279c5996fb96402fd91a4875fc717fe55de0",
+          "only-arches": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/73/9d/90c6c356f7a261be3e40d655baaec394622cd58b14fd98fdd582ed0c644a/pyside6_essentials-6.10.3-cp39-abi3-manylinux_2_39_aarch64.whl",
+          "sha256": "6f1b226930828caef622aef0f1fe718db54849b29102617bc978c0120368ed6b",
+          "only-arches": [
+            "aarch64"
+          ]
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/1b/c5/cbc20e31c0d7c47adeb5a6557991ce0eaab7a0288ee3b6aa25edaf3215d7/shiboken6-6.10.3-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "99e8ac3319a2c93a4a8f8bb4512d71a9d43bc9f226f094a80a728d6dcc3e4826",
+          "only-arches": [
+            "x86_64"
+          ]
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/da/e3/ee446f92a8fd84a46230e6fb811cd914857802a0987ee91d87738e6bad20/shiboken6-6.10.3-cp39-abi3-manylinux_2_39_aarch64.whl",
+          "sha256": "49d08bff0c36edb839aca0a8059fd771c81b4a0770f38f374542aae03f860c07",
+          "only-arches": [
+            "aarch64"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -694,3 +694,63 @@ msgid ""
 "Use an adaptive interface with spell checking, keyboard shortcuts, and "
 "Brazilian Portuguese translations."
 msgstr "使用带有拼写检查、键盘快捷键和巴西葡萄牙语翻译的自适应界面。"
+
+msgid "Graphical Interface"
+msgstr "图形界面"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Restart application?"
+msgstr "重新启动应用程序？"
+
+msgid "Restart"
+msgstr "重新启动"
+
+msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgstr "选择应用使用的图形界面。自动模式下会跟随桌面环境。"
+
+msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgstr "重启 GTasks 后将更改界面。任务和设置将保留。"
+
+msgid "Finish editing and wait for pending operations before restarting."
+msgstr "请完成编辑并等待操作结束后再重新启动。"
+
+msgid "The preference could not be saved."
+msgstr "无法保存首选项。"
+
+msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgstr "KDE 界面不可用。GTasks 已使用 GNOME 界面打开。"
+
+msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgstr "无法启动 KDE 界面。GTasks 已使用 GNOME 界面打开。"
+
+msgid "GNOME (GTK/Libadwaita)"
+msgstr "GNOME (GTK/Libadwaita)"
+
+msgid "KDE Plasma (Qt/Kirigami)"
+msgstr "KDE Plasma (Qt/Kirigami)"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Cut"
+msgstr "剪切"
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Ignore Word"
+msgstr "忽略此词"
+
+msgid "Add to Dictionary"
+msgstr "添加到词典"

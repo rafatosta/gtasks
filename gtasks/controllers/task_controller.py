@@ -11,7 +11,7 @@ T = TypeVar("T")
 
 
 class TaskController:
-    """Coordinates operations and keeps remote I/O off the GTK thread."""
+    """Dispatches completions on the frontend loop; workers perform network and disk writes."""
 
     def __init__(
         self,
@@ -23,11 +23,21 @@ class TaskController:
         self._selected_source: str | None = None
         self._dispatch = dispatch or (lambda callback: callback())
         self._executor = ThreadPoolExecutor(max_workers=3)
+        self._local_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gtasks-local")
+        self._pending = 0
         self._closed = False
         self._syncing: set[str] = set()
 
+    @property
+    def has_pending_operations(self) -> bool:
+        return self._pending != 0
+
     def close(self) -> None:
+        if self._closed:
+            return
         self._closed = True
+        # An accepted local edit must reach SQLite even if the window closes.
+        self._local_executor.shutdown(wait=False)
         self._executor.shutdown(wait=False, cancel_futures=True)
 
     def _run(
@@ -41,6 +51,7 @@ class TaskController:
             return
 
         def finish(future: Future[T]) -> None:
+            self._pending -= 1
             if self._closed:
                 return
             try:
@@ -50,16 +61,15 @@ class TaskController:
             else:
                 on_success(result)
 
-        if source == "local":
-            future: Future[T] = Future()
-            try:
-                future.set_result(action())
-            except Exception as error:
-                future.set_exception(error)
-            finish(future)
-        else:
-            future = self._executor.submit(action)
-            future.add_done_callback(lambda done: self._dispatch(lambda: finish(done)))
+        executor = self._local_executor if source == "local" else self._executor
+        self._pending += 1
+        future = executor.submit(action)
+
+        def completed(done):
+            if not self._closed:
+                self._dispatch(lambda: finish(done))
+
+        future.add_done_callback(completed)
 
     @property
     def selected_list(self) -> TaskList | None:

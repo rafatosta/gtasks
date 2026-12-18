@@ -13,3 +13,7 @@ gtasks/views/task_panel.py
 data/io.github.rafatosta.gtasks.desktop.in
 data/io.github.rafatosta.gtasks.metainfo.xml.in
 data/io.github.rafatosta.gtasks.gschema.xml
+gtasks/launcher.py
+gtasks/preferences.py
+gtasks/presentation.py
+gtasks_qt/application.py

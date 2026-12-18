@@ -36,10 +36,33 @@
       "sources": [
         {
           "type": "dir",
-          "path": "."
+          "path": ".",
+          "skip": [
+            ".git",
+            ".flatpak-builder",
+            "build-dir",
+            "build-main",
+            "build-kde",
+            "repo",
+            "multi-repo",
+            "gtasks.flatpak",
+            "gtasks-flatpak-repo.tar"
+          ]
         }
+      ],
+      "post-install": [
+        "mkdir -p /app/extensions/kde"
       ]
     }
   ],
-  "separate-locales": false
+  "separate-locales": false,
+  "add-extensions": {
+    "io.github.rafatosta.gtasks.UI.Kde": {
+      "directory": "extensions/kde",
+      "version": "1",
+      "no-autodownload": false,
+      "autodelete": true,
+      "download-if": "on-xdg-desktop-KDE"
+    }
+  }
 }

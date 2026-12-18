@@ -29,3 +29,10 @@ subdir('data')
 
 gnome = import('gnome')
 gnome.post_install(glib_compile_schemas: true)
+
+python = import('python').find_installation('python3')
+test('gtasks', python,
+  args: ['-m', 'unittest', 'discover', '-s', 'tests', '-v'],
+  workdir: meson.project_source_root(),
+  timeout: 120,
+)

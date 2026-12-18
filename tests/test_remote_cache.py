@@ -20,7 +20,6 @@ class OfflineCacheTest(unittest.TestCase):
         self.cache = RemoteTaskCache(self.path)
 
     def tearDown(self):
-        self.local._connection.close()
         self.folder.cleanup()
 
     def test_empty_list_is_distinct_from_list_not_yet_loaded(self):

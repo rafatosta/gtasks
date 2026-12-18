@@ -24,7 +24,6 @@ class TaskDetailsTest(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.path = Path(self.folder.name) / 'tasks.db'
         self.local = SQLiteTaskRepository(self.path)
-        self.addCleanup(self.local._connection.close)
         self.service = TaskService(RepositoryRegistry({'local': self.local}))
         self.list = self.service.create_list('First')
         self.task = self.service.create_task(self.list, 'Original')
@@ -33,7 +32,6 @@ class TaskDetailsTest(unittest.TestCase):
         updated = self.service.update_task(self.list, self.task.id, ' New ', 'Notes\nsecond line', '2026-10-20')
         completed = self.service.set_completed(self.list, self.task.id, True)
         reopened = SQLiteTaskRepository(self.path)
-        self.addCleanup(reopened._connection.close)
         self.assertEqual(reopened.list_tasks(self.list.id), [replace(updated, completed=True)])
         self.assertEqual(completed.notes, updated.notes)
         self.service.update_task(self.list, self.task.id, 'New', '', None)
@@ -79,7 +77,6 @@ class TaskDetailsTest(unittest.TestCase):
                 INSERT INTO task_lists VALUES ('l', 'Old');
                 INSERT INTO tasks VALUES ('t', 'l', 'Keep', 1);""")
         repository = SQLiteTaskRepository(path)
-        self.addCleanup(repository._connection.close)
         self.assertEqual(repository.list_tasks('l'), [Task('t', 'l', 'Keep', True)])
         repository.update_task('l', 't', 'Keep', 'Added later', '2026-10-20')
         self.assertEqual(repository.list_tasks('l')[0].notes, 'Added later')

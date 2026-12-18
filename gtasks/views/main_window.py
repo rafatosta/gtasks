@@ -7,6 +7,7 @@ from gi.repository import Adw, Gio, GLib, Gtk
 
 from gtasks.i18n import _
 from gtasks.controllers.task_controller import TaskController
+from gtasks.presentation import move_destinations, operation_error
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.views.list_sidebar import ListSidebar
@@ -113,6 +114,20 @@ class MainWindow(Adw.ApplicationWindow):
         self._refresh_google()
         self._configure_auto_sync()
 
+    def has_draft(self, preferences: Adw.PreferencesDialog) -> bool:
+        # Shortcuts can open preferences above an editor or list-name dialog.
+        dialogs = self.get_dialogs()
+        for index in range(dialogs.get_n_items()):
+            dialog = dialogs.get_item(index)
+            if dialog != preferences and not isinstance(dialog, Adw.AlertDialog):
+                return True
+            if isinstance(dialog, Adw.AlertDialog) and dialog.get_extra_child() is not None:
+                return True
+        return self._task_panel.has_draft()
+
+    def notify_fallback(self, message: str) -> None:
+        self._toast_overlay.add_toast(Adw.Toast.new(message))
+
     def _close_current(self, _action, _parameter) -> None:
         dialog = self.get_visible_dialog()
         if dialog is not None:
@@ -191,12 +206,7 @@ class MainWindow(Adw.ApplicationWindow):
                 return
             if on_error is not None:
                 on_error()
-            if isinstance(error, KeyError):
-                self._show_error(_("The list or task is no longer available."))
-            elif isinstance(error, (ValueError, RuntimeError)):
-                self._show_error(str(error))
-            else:
-                self._show_error(_("The operation could not be completed."))
+            self._show_error(operation_error(error))
 
         submit(succeeded, failed)
 
@@ -448,8 +458,7 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.connect("response", create)
             dialog.present(self)
         elif action == "move":
-            lists = [item for item in self._controller.get_lists()
-                     if item.source == selected.source and item.id != selected.id]
+            lists = move_destinations(self._controller.get_lists(), selected)
             if not lists:
                 self._show_error(_("Create another list in this account or on this device to move the task."))
                 return

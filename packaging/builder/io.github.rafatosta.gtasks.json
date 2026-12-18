@@ -1,0 +1,76 @@
+{
+  "id": "io.github.rafatosta.gtasks",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "gtasks",
+  "finish-args": [
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
+    "--share=network",
+    "--talk-name=org.gnome.OnlineAccounts",
+    "--env=XDG_CURRENT_DESKTOP=KDE"
+  ],
+  "modules": [
+    {
+      "name": "libspelling",
+      "buildsystem": "meson",
+      "config-opts": [
+        "-Ddocs=false",
+        "-Dvapi=false",
+        "-Dsysprof=false",
+        "-Dintrospection=enabled"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://gitlab.gnome.org/GNOME/libspelling.git",
+          "tag": "0.4.10",
+          "commit": "1facdde8e1c0fd72bed806f9a9be2fbec83af5f2"
+        }
+      ]
+    },
+    {
+      "name": "gtasks",
+      "buildsystem": "meson",
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../..",
+          "skip": [
+            ".git",
+            ".flatpak-builder",
+            "build-dir",
+            "build-main",
+            "build-kde",
+            "repo",
+            "multi-repo",
+            "gtasks.flatpak",
+            "gtasks-flatpak-repo.tar"
+          ]
+        }
+      ],
+      "post-install": [
+        "mkdir -p /app/extensions/kde"
+      ]
+    }
+  ],
+  "separate-locales": false,
+  "add-extensions": {
+    "io.github.rafatosta.gtasks.UI.Kde": {
+      "directory": "extensions/kde",
+      "version": "1",
+      "no-autodownload": false,
+      "autodelete": true,
+      "download-if": "on-xdg-desktop-KDE"
+    }
+  },
+  "add-build-extensions": {
+    "io.github.rafatosta.gtasks.UI.Kde": {
+      "directory": "extensions/kde",
+      "version": "1"
+    }
+  },
+  "x-run-args": []
+}

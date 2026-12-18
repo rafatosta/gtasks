@@ -745,3 +745,63 @@ msgid ""
 msgstr ""
 "Utilisez une interface adaptative avec vérification orthographique, "
 "raccourcis clavier et traductions en portugais brésilien."
+
+msgid "Graphical Interface"
+msgstr "Interface graphique"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Restart application?"
+msgstr "Redémarrer l’application ?"
+
+msgid "Restart"
+msgstr "Redémarrer"
+
+msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgstr "Choisissez l’interface graphique de l’application. En mode automatique, elle suit l’environnement de bureau."
+
+msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgstr "L’interface changera après le redémarrage de GTasks. Vos tâches et réglages seront conservés."
+
+msgid "Finish editing and wait for pending operations before restarting."
+msgstr "Terminez la saisie et attendez la fin des opérations avant de redémarrer."
+
+msgid "The preference could not be saved."
+msgstr "Impossible d’enregistrer la préférence."
+
+msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgstr "L’interface KDE est indisponible. GTasks a ouvert l’interface GNOME."
+
+msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgstr "Impossible de démarrer l’interface KDE. GTasks a ouvert l’interface GNOME."
+
+msgid "GNOME (GTK/Libadwaita)"
+msgstr "GNOME (GTK/Libadwaita)"
+
+msgid "KDE Plasma (Qt/Kirigami)"
+msgstr "KDE Plasma (Qt/Kirigami)"
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Paste"
+msgstr "Coller"
+
+msgid "Cut"
+msgstr "Couper"
+
+msgid "Select All"
+msgstr "Tout sélectionner"
+
+msgid "Ignore Word"
+msgstr "Ignorer le mot"
+
+msgid "Add to Dictionary"
+msgstr "Ajouter au dictionnaire"

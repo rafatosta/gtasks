@@ -1,7 +1,11 @@
 import sys
 
-from gtasks.application import GTasksApplication
+from gtasks.launcher import launch
 
 
 def main() -> int:
-    return GTasksApplication().run(sys.argv)
+    return launch(sys.argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

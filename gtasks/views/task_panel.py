@@ -1,5 +1,4 @@
 from collections.abc import Callable
-from datetime import date
 
 import gi
 
@@ -12,7 +11,7 @@ from gtasks.i18n import _
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.views.spellcheck import attach_entry_spellcheck
-from gtasks.views.task_grouping import partition_tasks
+from gtasks.presentation import partition_tasks, task_subtitle
 
 
 class TaskPanel(Gtk.Box):
@@ -106,6 +105,9 @@ class TaskPanel(Gtk.Box):
         self._entry.set_sensitive(enabled)
         self._add_button.set_sensitive(enabled)
 
+    def has_draft(self) -> bool:
+        return bool(self._entry.get_text())
+
     def clear_entry(self) -> None:
         self._entry.set_text("")
 
@@ -151,15 +153,7 @@ class TaskPanel(Gtk.Box):
     ) -> Adw.ActionRow:
         row = Adw.ActionRow(use_markup=False, title_lines=0)
         row.set_title(task.title)
-        subtitle = []
-        if task.parent:
-            parent = by_id.get(task.parent)
-            subtitle.append(_("Subtask of {title}").format(title=parent.title) if parent else _("Subtask"))
-        if task.due:
-            subtitle.append(_("Date: {date}").format(date=date.fromisoformat(task.due).strftime("%x")))
-        if task.notes:
-            subtitle.append(task.notes.replace("\n", " "))
-        row.set_subtitle(" · ".join(subtitle))
+        row.set_subtitle(task_subtitle(task, by_id))
         row.set_subtitle_lines(2)
         check = Gtk.CheckButton(active=task.completed)
         check.set_valign(Gtk.Align.CENTER)
