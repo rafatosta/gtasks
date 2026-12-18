@@ -6,6 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from gtasks.models.task import Task
+from gtasks.repositories.outbox import TaskOutbox
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.task_details import ensure_details_column, encode_details, decode_details
 
@@ -55,6 +56,7 @@ class RemoteTaskCache:
                 )
 
                 ensure_details_column(db, "remote_tasks")
+        self.outbox = TaskOutbox(self._connect)
 
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self._path, timeout=15)
@@ -127,7 +129,14 @@ class RemoteTaskCache:
                 ).fetchall()
                 removed = set(row[0] for row in previous) - set(ids)
                 db.executemany(
-                    "DELETE FROM remote_lists WHERE source = ? AND id = ?",
+                    """UPDATE google_outbox SET state = 'missing-list'
+                       WHERE source = ? AND list_id = ? AND state != 'unconfirmed'""",
+                    [(source, list_id) for list_id in removed],
+                )
+                db.executemany(
+                    """DELETE FROM remote_lists WHERE source = ? AND id = ?
+                       AND NOT EXISTS (SELECT 1 FROM google_outbox
+                                       WHERE source = remote_lists.source AND list_id = remote_lists.id)""",
                     [(source, list_id) for list_id in removed],
                 )
 
@@ -169,7 +178,7 @@ class RemoteTaskCache:
                     (task_list.source, task_list.id),
                 )
 
-    def add_task(self, task_list: TaskList, task: Task) -> None:
+    def add_task(self, task_list: TaskList, task: Task, *, draft_id=None) -> None:
         with closing(self._connect()) as db:
             with db:
                 position = db.execute(
@@ -187,6 +196,10 @@ class RemoteTaskCache:
                     (task_list.source, task_list.id, task.id, task.title,
                      int(task.completed), position, encode_details(task)),
                 )
+
+                if draft_id is not None:
+                    db.execute("DELETE FROM google_outbox WHERE source = ? AND list_id = ? AND id = ?",
+                               (task_list.source, task_list.id, draft_id))
 
     def update_task(self, task_list: TaskList, task: Task) -> None:
         with closing(self._connect()) as db:

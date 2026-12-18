@@ -83,7 +83,7 @@ def create_task_editor(
         dates.append(button)
     date_group.add(dates)
     repeat = None
-    if not task.assigned and not task.parent and not task.completed:
+    if not task.pending and not task.assigned and not task.parent and not task.completed:
         repeat = Adw.ComboRow(title=_("Repeat"), model=Gtk.StringList.new(labels()))
         repeat.set_selected(RULES.index(task.recurrence))
         date_group.add(repeat)

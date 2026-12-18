@@ -73,6 +73,8 @@ class RepositoryRegistry:
         if self.has_source(source):
             if self._cache is not None:
                 self._cache.replace_lists(source, lists)
+                present = {item.id for item in lists}
+                lists = [*lists, *(item for item in self._cache.lists(source) if item.id not in present)]
             self._remote_lists[source] = list(lists)
 
     def remember_created(self, task_list: TaskList) -> None:
@@ -80,6 +82,10 @@ class RepositoryRegistry:
             if self._cache is not None:
                 self._cache.add_list(task_list)
             self._remote_lists.setdefault(task_list.source, []).append(task_list)
+
+    @property
+    def outbox(self):
+        return self._cache.outbox if self._cache is not None else None
 
     def recurrence(self, task_list: TaskList, task_id: str):
         return self._cache.recurrence(task_list, task_id) if self._cache is not None else ("", None)
@@ -93,11 +99,18 @@ class RepositoryRegistry:
     def cached_tasks(self, task_list: TaskList) -> list | None:
         if task_list.source == "local":
             return self.resolve("local").list_tasks(task_list.id)
-        return self._cache.tasks(task_list) if self._cache is not None else None
+        if self._cache is None:
+            return None
+        drafts = self.outbox.tasks(task_list)
+        tasks = self._cache.tasks(task_list)
+        return (tasks or []) + drafts if drafts else tasks
 
     def cache_tasks(self, task_list: TaskList, tasks: list) -> None:
         if self._cache is not None and self.has_source(task_list.source):
             self._cache.replace_tasks(task_list, tasks)
+
+    def confirm_draft(self, task_list, draft_id, task):
+        self._cache.add_task(task_list, task, draft_id=draft_id)
 
     def cache_created_task(self, task_list: TaskList, task) -> None:
         if self._cache is not None:

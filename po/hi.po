@@ -896,3 +896,33 @@ msgstr "डिस्कनेक्ट करें"
 
 msgid "For GNOME Online Accounts, add the account in GNOME Settings."
 msgstr "GNOME ऑनलाइन खातों के लिए खाता GNOME सेटिंग्स में जोड़ें।"
+
+msgid "Waiting to sync"
+msgstr "सिंक की प्रतीक्षा है"
+
+msgid "Parent unavailable"
+msgstr "मुख्य कार्य उपलब्ध नहीं है"
+
+msgid "Google rejected this draft"
+msgstr "Google ने यह ड्राफ़्ट अस्वीकार किया"
+
+msgid "Upload unconfirmed — check Google Tasks"
+msgstr "भेजने की पुष्टि नहीं हुई। Google Tasks देखें"
+
+msgid "This draft may already exist in Google Tasks. Check there before making another copy."
+msgstr "यह ड्राफ़्ट Google Tasks में पहले से हो सकता है। दूसरी कॉपी बनाने से पहले जाँचें।"
+
+msgid "Synchronize this draft before completing it."
+msgstr "पूरा करने से पहले इस ड्राफ़्ट को सिंक करें।"
+
+msgid "Choose a synchronized top-level task."
+msgstr "सिंक किया गया मुख्य कार्य चुनें।"
+
+msgid "Send as Standalone Task"
+msgstr "स्वतंत्र कार्य के रूप में भेजें"
+
+msgid "List unavailable"
+msgstr "सूची उपलब्ध नहीं है"
+
+msgid "Choose a Parent Task"
+msgstr "मुख्य कार्य चुनें"

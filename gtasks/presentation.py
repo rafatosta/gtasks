@@ -74,6 +74,14 @@ def task_clipboard_text(title: str, notes: str) -> str:
 
 def task_subtitle(task: Task, by_id: dict[str, Task]) -> str:
     parts = []
+    if task.pending:
+        parts.append({
+            "queued": _("Waiting to sync"),
+            "missing-list": _("List unavailable"),
+            "missing-parent": _("Parent unavailable"),
+            "rejected": _("Google rejected this draft"),
+            "unconfirmed": _("Upload unconfirmed — check Google Tasks"),
+        }[task.pending])
     if task.parent:
         parent = by_id.get(task.parent)
         parts.append(_("Subtask of {title}").format(title=parent.title) if parent else _("Subtask"))

@@ -259,9 +259,11 @@ class MainWindow(Adw.ApplicationWindow):
                 else _("The account could not be synchronized.")
             )
             selected = self._controller.selected_list
-            if (selected is not None and selected.source == source
-                    and self._controller.cached_tasks(selected) is None):
-                self._task_panel.show_message(_("Offline with no cached tasks."))
+            if selected is not None and selected.source == source:
+                if self._controller.cached_tasks(selected) is None:
+                    self._task_panel.show_message(_("Offline with no cached tasks."))
+                else:
+                    self._refresh_tasks()
 
         self._controller.sync_account_async(source, progress, completed, failed)
 
@@ -459,6 +461,36 @@ class MainWindow(Adw.ApplicationWindow):
                     )
             dialog.connect("response", create)
             dialog.present(self)
+        elif action == "reparent":
+            parents = [item for item in self._controller.cached_tasks(selected) or []
+                       if not item.parent and not item.assigned and not item.pending]
+            if not parents:
+                self._show_error(_("Choose a synchronized top-level task."))
+                return
+            dialog = Adw.AlertDialog.new(_("Choose a Parent Task"), None)
+            group = Adw.PreferencesGroup()
+            choice = Adw.ComboRow(title=_("Tasks"), model=Gtk.StringList.new([item.title for item in parents]))
+            group.add(choice)
+            dialog.set_extra_child(group)
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("save", _("Save"))
+            dialog.set_close_response("cancel")
+
+            def reparent(_dialog, response):
+                if response == "save":
+                    self._request(
+                        lambda success, error: self._controller.reparent_draft_async(
+                            selected, task.id, parents[choice.get_selected()].id, success, error
+                        ), lambda _result: self._refresh_tasks(), _("Updating task…"),
+                    )
+            dialog.connect("response", reparent)
+            dialog.present(self)
+        elif action == "promote":
+            self._request(
+                lambda success, error: self._controller.promote_draft_async(
+                    selected, task.id, success, error
+                ), lambda _result: self._refresh_tasks(), _("Updating task…"),
+            )
         elif action == "move":
             lists = move_destinations(self._controller.get_lists(), selected)
             if not lists:

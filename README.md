@@ -94,12 +94,11 @@ When a desktop OAuth client is configured, open **Preferences → Google Account
 | Where are your tasks? | What can you do without an internet connection? |
 | --- | --- |
 | **On This Device** | Create, view, edit, complete, move, and delete lists and tasks. |
-| **Google Tasks** | View lists and tasks that have already been synchronized. Creating or changing items requires a connection. |
+| **Google Tasks** | View synchronized tasks and add new subtasks to a task in the cache. Existing Google tasks require a connection for changes. |
 
 Local lists stay on your computer and are not automatically uploaded to Google.
 GTasks does not move tasks between different accounts or between local lists and
-Google. Changes to Google tasks are not queued for later: make those changes
-while connected.
+Google. New subtasks appear as **Waiting to sync** and upload when GTasks next successfully refreshes the account. Before upload, you can edit or discard the draft. If the parent is unavailable, choose a different parent, use **Send as Standalone Task**, or move the draft to another list in the same account to send it there as a standalone task. If a submission was interrupted and Google may have accepted it, GTasks retains the draft and asks you to check Google Tasks before creating another copy.
 
 ### Differences from the Google website
 

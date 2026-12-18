@@ -13,3 +13,4 @@ class Task:
     assigned: bool = False
     recurrence: str = ""
     recurrence_day: int | None = None
+    pending: str = ""
