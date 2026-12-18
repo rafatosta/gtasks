@@ -794,3 +794,15 @@ msgstr "只有本机任务可以重复。"
 
 msgid "Next occurrence added"
 msgstr "已添加下次任务"
+
+msgid "Next occurrence scheduled"
+msgstr "已安排下次任务"
+
+msgid "Set a date on an unassigned top-level task before repeating it."
+msgstr "请为未分配的顶层任务设置日期后再重复。"
+
+msgid "The task date changed in Google Tasks. Refresh and try again."
+msgstr "任务日期已在 Google Tasks 中更改。请刷新后重试。"
+
+msgid "Local storage for repeat rules is unavailable."
+msgstr "无法访问本地重复规则存储。"

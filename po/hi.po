@@ -833,3 +833,15 @@ msgstr "दोहराव केवल स्थानीय कार्यो
 
 msgid "Next occurrence added"
 msgstr "अगली आवृत्ति जोड़ दी गई"
+
+msgid "Next occurrence scheduled"
+msgstr "अगली आवृत्ति निर्धारित है"
+
+msgid "Set a date on an unassigned top-level task before repeating it."
+msgstr "दोहराने से पहले असाइन न किए गए मुख्य कार्य की तारीख तय करें।"
+
+msgid "The task date changed in Google Tasks. Refresh and try again."
+msgstr "Google Tasks में तारीख बदल गई है। रीफ़्रेश करके फिर कोशिश करें।"
+
+msgid "Local storage for repeat rules is unavailable."
+msgstr "दोहराव के नियमों का स्थानीय भंडारण उपलब्ध नहीं है।"

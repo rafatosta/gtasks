@@ -3,7 +3,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from gtasks.repositories.memory import InMemoryTaskRepository
 from gtasks.repositories.registry import RepositoryRegistry
 from gtasks.repositories.sqlite import SQLiteTaskRepository
 from gtasks.services.task_service import TaskService
@@ -41,15 +40,10 @@ class RecurrenceTest(unittest.TestCase):
         self.assertEqual(finished.recurrence, "")
         self.assertEqual(following.due, "2026-10-10")
 
-    def test_rule_requires_date_and_rejects_google(self):
+    def test_rule_requires_date(self):
         task = self.service.create_task(self.list, "Review")
         with self.assertRaises(ValueError):
             self.service.update_task(self.list, task.id, task.title, "", None, recurrence="daily")
-        remote = InMemoryTaskRepository("google:example")
-        remote_list = remote.create_list("Google")
-        service = TaskService(RepositoryRegistry({"local": self.repository, "google:example": remote}))
-        with self.assertRaises(ValueError):
-            service.update_task(remote_list, task.id, "Review", "", "2026-10-03", recurrence="weekly")
 
     def test_disable_recurrence_and_remove_date(self):
         task = self.service.create_task(self.list, "Review")

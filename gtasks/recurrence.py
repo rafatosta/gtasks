@@ -37,6 +37,10 @@ def complete_occurrence(task, completed):
     finished = replace(task, completed=True)
     if not task.recurrence:
         return finished, None
+    return finished, replace(task, id=str(uuid4()), due=next_occurrence_due(task))
+
+
+def next_occurrence_due(task):
     current = date.fromisoformat(task.due)
     try:
         if task.recurrence in ("daily", "weekly"):
@@ -49,4 +53,4 @@ def complete_occurrence(task, completed):
             following = date(year, month, day)
     except (ValueError, OverflowError):
         raise ValueError(_("The next occurrence is outside the supported date range.")) from None
-    return finished, replace(task, id=str(uuid4()), due=following.isoformat())
+    return following.isoformat()

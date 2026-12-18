@@ -415,7 +415,7 @@ class MainWindow(Adw.ApplicationWindow):
                 self._controller.update_task_async(
                     selected, task.id, title, notes, due, saved, error, recurrence=recurrence
                 )
-            create_task_editor(task, save, self._settings, local=selected.source == "local").present(self)
+            create_task_editor(task, save, self._settings).present(self)
         elif action == "delete":
             description = _("The task “{title}” and its subtasks will be deleted.").format(title=task.title)
             if task.assigned:
@@ -496,7 +496,7 @@ class MainWindow(Adw.ApplicationWindow):
         def succeeded(_task: Task) -> None:
             self._refresh_tasks()
             if completed and _task.recurrence:
-                self._toast_overlay.add_toast(Adw.Toast.new(_("Next occurrence added")))
+                self._toast_overlay.add_toast(Adw.Toast.new(_("Next occurrence scheduled")))
             elif completed:
                 toast = Adw.Toast.new(_("Task completed"))
                 toast.set_button_label(_("Undo"))

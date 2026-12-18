@@ -760,3 +760,15 @@ msgstr ""
 
 msgid "Next occurrence added"
 msgstr ""
+
+msgid "Next occurrence scheduled"
+msgstr ""
+
+msgid "Set a date on an unassigned top-level task before repeating it."
+msgstr ""
+
+msgid "The task date changed in Google Tasks. Refresh and try again."
+msgstr ""
+
+msgid "Local storage for repeat rules is unavailable."
+msgstr ""

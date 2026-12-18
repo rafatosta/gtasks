@@ -1,9 +1,11 @@
 from collections.abc import Callable
 from threading import Lock
 from datetime import date
+from dataclasses import replace
 from contextlib import ExitStack
 
 from gtasks.i18n import _
+from gtasks.recurrence import edit_recurrence, next_occurrence_due
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.registry import RemoteSource, RepositoryRegistry
@@ -140,9 +142,22 @@ class TaskService:
                 task_list.id, task_id, completed
             )
         with self._list_lock(task_list):
-            task = self._repositories.resolve(task_list.source).set_completed(
-                task_list.id, task_id, completed
-            )
+            repository = self._repositories.resolve(task_list.source)
+            rule, anchor = self._repositories.recurrence(task_list, task_id)
+            if completed and rule:
+                snapshot = next((item for item in self.cached_tasks(task_list) or []
+                                 if item.id == task_id), None)
+                current = repository.get_task(task_list.id, task_id)
+                if not current.due or current.parent or current.assigned:
+                    raise ValueError(_("Set a date on an unassigned top-level task before repeating it."))
+                if snapshot is not None and snapshot.due != current.due:
+                    self._repositories.cache_updated_task(task_list, current)
+                    raise ValueError(_("The task date changed in Google Tasks. Refresh and try again."))
+                scheduled = replace(current, recurrence=rule, recurrence_day=anchor)
+                task = repository.reschedule_task(task_list.id, task_id, next_occurrence_due(scheduled))
+                task = replace(task, recurrence=rule, recurrence_day=anchor)
+            else:
+                task = repository.set_completed(task_list.id, task_id, completed)
             self._repositories.cache_updated_task(task_list, task)
             return task
 
@@ -165,20 +180,28 @@ class TaskService:
                 raise ValueError(_("Choose a valid date.")) from None
         with self._list_lock(task_list):
             repository = self._repositories.resolve(task_list.source)
-            if task_list.source == "local" and recurrence is not None:
-                return repository.update_task(task_list.id, task_id, title, notes, due,
-                                              recurrence=recurrence)
-            if recurrence:
-                raise ValueError(_("Repeat is available only for local tasks."))
+            if task_list.source == "local":
+                options = {} if recurrence is None else {"recurrence": recurrence}
+                return repository.update_task(task_list.id, task_id, title, notes, due, **options)
+            rule, anchor = self._repositories.recurrence(task_list, task_id)
+            had_rule = bool(rule)
+            if recurrence or rule:
+                current = repository.get_task(task_list.id, task_id)
+                if recurrence and current.assigned:
+                    raise ValueError(_("Set a date on an unassigned top-level task before repeating it."))
+                current = replace(current, recurrence=rule, recurrence_day=anchor)
+                rule, anchor = edit_recurrence(current, due, recurrence)
             updated = repository.update_task(task_list.id, task_id, title, notes, due)
-            if task_list.source != "local":
-                self._repositories.cache_updated_task(task_list, updated)
-            return updated
+            if rule or had_rule:
+                self._repositories.set_recurrence(task_list, task_id, rule, anchor)
+            self._repositories.cache_updated_task(task_list, updated)
+            return replace(updated, recurrence=rule, recurrence_day=anchor)
 
     def delete_task(self, task_list: TaskList, task_id: str) -> None:
         with self._list_lock(task_list):
             self._repositories.resolve(task_list.source).delete_task(task_list.id, task_id)
             if task_list.source != "local":
+                self._repositories.set_recurrence(task_list, task_id, "", None)
                 self._repositories.cache_deleted_task(task_list, task_id)
 
     def create_subtask(self, task_list: TaskList, parent: str, title: str) -> Task:
@@ -200,6 +223,10 @@ class TaskService:
             repository = self._repositories.resolve(task_list.source)
             moved = repository.move_task(task_list.id, task_id, destination.id)
             if task_list.source != "local":
+                rule, anchor = self._repositories.recurrence(task_list, task_id)
+                if rule:
+                    self._repositories.set_recurrence(destination, moved.id, rule, anchor)
+                    self._repositories.set_recurrence(task_list, task_id, "", None)
                 # A move can change IDs and include subtasks; reload both snapshots.
                 for item in (task_list, destination):
                     self._repositories.cache_tasks(item, repository.list_tasks(item.id))

@@ -2,6 +2,7 @@
 
 import sqlite3
 from contextlib import closing
+from dataclasses import replace
 from pathlib import Path
 
 from gtasks.models.task import Task
@@ -32,6 +33,13 @@ class RemoteTaskCache:
                         title TEXT NOT NULL,
                         completed INTEGER NOT NULL,
                         position INTEGER NOT NULL,
+                        PRIMARY KEY (source, list_id, id),
+                        FOREIGN KEY (source, list_id)
+                            REFERENCES remote_lists(source, id) ON DELETE CASCADE
+                    );
+                    CREATE TABLE IF NOT EXISTS remote_recurrence (
+                        source TEXT NOT NULL, list_id TEXT NOT NULL, id TEXT NOT NULL,
+                        rule TEXT NOT NULL, anchor INTEGER NOT NULL,
                         PRIMARY KEY (source, list_id, id),
                         FOREIGN KEY (source, list_id)
                             REFERENCES remote_lists(source, id) ON DELETE CASCADE
@@ -70,15 +78,37 @@ class RemoteTaskCache:
             if not loaded:
                 return None
             rows = db.execute(
-                """SELECT id, title, completed, details FROM remote_tasks
-                   WHERE source = ? AND list_id = ? ORDER BY position""",
+                """SELECT t.id, t.title, t.completed, t.details, r.rule, r.anchor
+                   FROM remote_tasks t LEFT JOIN remote_recurrence r USING (source, list_id, id)
+                   WHERE t.source = ? AND t.list_id = ? ORDER BY t.position""",
                 (task_list.source, task_list.id),
             ).fetchall()
         return [
-            Task(id=id, list_id=task_list.id, title=title, completed=bool(done),
-                 **decode_details(details))
-            for id, title, done, details in rows
+            replace(Task(id=id, list_id=task_list.id, title=title, completed=bool(done),
+                         **decode_details(details)), recurrence=rule or "", recurrence_day=anchor)
+            for id, title, done, details, rule, anchor in rows
         ]
+
+    def recurrence(self, task_list: TaskList, task_id: str):
+        with closing(self._connect()) as db:
+            row = db.execute(
+                "SELECT rule, anchor FROM remote_recurrence WHERE source = ? AND list_id = ? AND id = ?",
+                (task_list.source, task_list.id, task_id),
+            ).fetchone()
+        return row or ("", None)
+
+    def set_recurrence(self, task_list: TaskList, task_id: str, rule: str, anchor: int | None):
+        key = (task_list.source, task_list.id, task_id)
+        with closing(self._connect()) as db, db:
+            if rule:
+                db.execute(
+                    """INSERT INTO remote_recurrence VALUES (?, ?, ?, ?, ?)
+                       ON CONFLICT (source, list_id, id) DO UPDATE
+                       SET rule = excluded.rule, anchor = excluded.anchor""",
+                    (*key, rule, anchor),
+                )
+            else:
+                db.execute("DELETE FROM remote_recurrence WHERE source = ? AND list_id = ? AND id = ?", key)
 
     def replace_lists(self, source: str, lists: list[TaskList]) -> None:
         if any(item.source != source for item in lists):

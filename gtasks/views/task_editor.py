@@ -15,7 +15,7 @@ from gtasks.views.spellcheck import attach_entry_spellcheck, create_details_view
 
 
 def create_task_editor(
-    task: Task, on_save: Callable, settings: Gio.Settings | None = None, *, local=False
+    task: Task, on_save: Callable, settings: Gio.Settings | None = None
 ) -> Adw.Dialog:
     dialog = Adw.Dialog(title=_("Edit Task"), content_width=440, content_height=550)
     toolbar = Adw.ToolbarView()
@@ -83,7 +83,7 @@ def create_task_editor(
         dates.append(button)
     date_group.add(dates)
     repeat = None
-    if local and not task.parent and not task.completed:
+    if not task.assigned and not task.parent and not task.completed:
         repeat = Adw.ComboRow(title=_("Repeat"), model=Gtk.StringList.new(labels()))
         repeat.set_selected(RULES.index(task.recurrence))
         date_group.add(repeat)

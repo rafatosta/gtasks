@@ -122,6 +122,15 @@ class GoogleTasksRepository(TaskRepository):
         )
         return self._task(item, list_id)
 
+    def get_task(self, list_id: str, task_id: str) -> Task:
+        path = f"/lists/{quote(list_id, safe='')}/tasks/{quote(task_id, safe='')}"
+        return self._task(self._request("GET", path), list_id)
+
+    def reschedule_task(self, list_id: str, task_id: str, due: str) -> Task:
+        path = f"/lists/{quote(list_id, safe='')}/tasks/{quote(task_id, safe='')}"
+        payload = {"due": due + "T00:00:00.000Z", "status": "needsAction", "completed": None}
+        return self._task(self._request("PATCH", path, payload), list_id)
+
     def set_completed(self, list_id: str, task_id: str, completed: bool) -> Task:
         path = (
             f"/lists/{quote(list_id, safe='')}/tasks/"

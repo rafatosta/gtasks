@@ -42,6 +42,7 @@ continuing. The last list in a Google account cannot be deleted.
 - **Add details:** change the title and write notes, instructions, or other information.
 - **Set a date:** choose a day from the calendar or use **Today** and **Tomorrow**. You can also remove the date.
 - **Repeat a local task:** edit a pending top-level task, set a date, and choose daily, weekly, monthly, or yearly under **Repeat**. Completing it keeps that occurrence in history and creates the next one from its scheduled date. Monthly and yearly repeats use the last day when a month is too short, then return to the original day when possible. Subtasks stay with the completed occurrence. Reopening an old occurrence makes it a one-off task. To stop a series, remove Repeat on its pending occurrence.
+- **Repeat a Google task in GTasks:** edit a pending, unassigned top-level task and set **Repeat**. GTasks stores the rule on this device. Completing the task in GTasks advances the due date of the same task in Google and keeps it open for the next occurrence. Edits to its title, notes, or date are reflected in Google. Completions in other clients do not advance this schedule.
 - **Create subtasks:** break a task into smaller steps. Each subtask shows which task it belongs to.
 - **Move:** move tasks between local lists or between lists in the same Google account.
 - **Delete:** remove a task and its subtasks after confirming.
@@ -103,7 +104,7 @@ while connected.
 
 GTasks supports titles, notes, dates, subtasks, completion, moving, and deletion.
 Some features from the Google website are not available here: stars, attachments,
-editing Google recurring tasks, and scheduling a time. A task's date represents the
+editing series created by Google, and scheduling a time. A task's date represents the
 selected day, without a reminder at a specific time.
 
 Tasks assigned through other Google services may have editing restrictions.

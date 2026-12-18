@@ -825,3 +825,15 @@ msgstr "التكرار متاح للمهام المحلية فقط."
 
 msgid "Next occurrence added"
 msgstr "أُضيف التكرار التالي"
+
+msgid "Next occurrence scheduled"
+msgstr "جُدول التكرار التالي"
+
+msgid "Set a date on an unassigned top-level task before repeating it."
+msgstr "حدّد تاريخًا لمهمة رئيسية غير مُسندة قبل تكرارها."
+
+msgid "The task date changed in Google Tasks. Refresh and try again."
+msgstr "تغيّر تاريخ المهمة في Google Tasks. حدّث وحاول مجددًا."
+
+msgid "Local storage for repeat rules is unavailable."
+msgstr "التخزين المحلي لقواعد التكرار غير متاح."

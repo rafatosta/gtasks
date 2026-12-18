@@ -28,7 +28,7 @@ K.ApplicationWindow {
             win.showPassiveNotification(message);
         }
         function onOccurrenceAdded() {
-            win.showPassiveNotification(backend.text("Next occurrence added"));
+            win.showPassiveNotification(backend.text("Next occurrence scheduled"));
         }
         function onTaskCompleted() {
             win.showPassiveNotification(backend.text("Task completed"), "long", backend.text("Undo"), () => backend.undoCompletion());
@@ -380,7 +380,7 @@ K.ApplicationWindow {
             C.ComboBox {
                 id: repeatRule
                 property var rules: ["", "daily", "weekly", "monthly", "yearly"]
-                visible: operation === "edit" && backend.selected.source === "local" && !record.parent && !record.completed
+                visible: operation === "edit" && !record.assigned && !record.parent && !record.completed
                 model: backend.repeatLabels()
                 Accessible.name: backend.text("Repeat")
             }

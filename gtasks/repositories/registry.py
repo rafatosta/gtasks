@@ -79,6 +79,15 @@ class RepositoryRegistry:
                 self._cache.add_list(task_list)
             self._remote_lists.setdefault(task_list.source, []).append(task_list)
 
+    def recurrence(self, task_list: TaskList, task_id: str):
+        return self._cache.recurrence(task_list, task_id) if self._cache is not None else ("", None)
+
+    def set_recurrence(self, task_list: TaskList, task_id: str, rule: str, anchor: int | None):
+        if self._cache is not None:
+            self._cache.set_recurrence(task_list, task_id, rule, anchor)
+        elif rule:
+            raise RuntimeError(_("Local storage for repeat rules is unavailable."))
+
     def cached_tasks(self, task_list: TaskList) -> list | None:
         if task_list.source == "local":
             return self.resolve("local").list_tasks(task_list.id)

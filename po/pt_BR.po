@@ -769,3 +769,15 @@ msgstr "A repetição está disponível apenas para tarefas locais."
 
 msgid "Next occurrence added"
 msgstr "Próxima ocorrência adicionada"
+
+msgid "Next occurrence scheduled"
+msgstr "Próxima ocorrência agendada"
+
+msgid "Set a date on an unassigned top-level task before repeating it."
+msgstr "Defina uma data para repetir uma tarefa principal sem atribuição."
+
+msgid "The task date changed in Google Tasks. Refresh and try again."
+msgstr "A data da tarefa mudou no Google Tasks. Atualize e tente novamente."
+
+msgid "Local storage for repeat rules is unavailable."
+msgstr "O armazenamento local das regras de repetição está indisponível."
