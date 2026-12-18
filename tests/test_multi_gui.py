@@ -93,7 +93,7 @@ class SelectionTests(unittest.TestCase):
         from pathlib import Path
         from gtasks.launcher import discover_extension
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"GTASKS_KDE_EXTENSION": folder}):
-            file = Path(folder, "manifest.json")
+            file = Path(folder, "frontend-api.json")
             for metadata in ('{"api": 2}', '{"api": 1, "python": "2.7"}', '{invalid'):
                 file.write_text(metadata)
                 extension, reason = discover_extension()

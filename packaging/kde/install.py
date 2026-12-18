@@ -40,4 +40,4 @@ for obj in list(root.rglob("*.so*")):
     for name, path in re.findall(r"^\s*(\S+) => (/\S+)", result.stdout, re.M):
         if name.startswith(("libQt6", "libKF6", "libKirigami", "libkirigami", "libdouble-conversion", "libmd4c", "libb2", "libxcb-cursor", "libicu", "libpcre2-16", "libxkbcommon-x11")) and not (lib / name).exists():
             shutil.copy2(path, lib / name)
-(root / "manifest.json").write_text(json.dumps({"api": 1, "bindings": "abi3", "minimum-python": [3, 9]}))
+(root / "frontend-api.json").write_text(json.dumps({"api": 1, "bindings": "abi3", "minimum-python": [3, 9]}))

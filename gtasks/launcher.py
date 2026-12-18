@@ -75,7 +75,7 @@ def discover_extension():
     root = Path(os.environ.get("GTASKS_KDE_EXTENSION", EXTENSION_DIR))
     if not root.is_absolute():
         return None, "the KDE extension path must be absolute"
-    metadata = root / "manifest.json"
+    metadata = root / "frontend-api.json"
     if not metadata.exists():
         if os.environ.get("GTASKS_DEVELOPMENT") == "1" and "GTASKS_KDE_EXTENSION" not in os.environ:
             binding = importlib.util.find_spec("PySide6")
