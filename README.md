@@ -6,13 +6,21 @@ your Google Tasks lists in one app.
 Use GTasks to plan your week, keep projects in separate lists, and track what
 you have finished. You can start without a Google account and connect one later.
 
-![GTasks showing lists, tasks, dates, and subtasks](data/screenshots/tasks-en_US.png)
+| GNOME · GTK and Libadwaita | KDE Plasma · Qt and Kirigami |
+| --- | --- |
+| ![GNOME interface showing the weekend trip list and its subtasks](data/screenshots/tasks-en_US.png) | ![KDE Plasma interface showing the same weekend trip list and subtasks](data/screenshots/plasma-tasks-en_US.png) |
 
-*Screenshots use fictional tasks and an account for demonstration purposes.*
+The screenshots use fictional tasks and a demonstration account. [See the editor and compact layouts in English and Brazilian Portuguese](data/screenshots/README.md).
+
+## Switch between GNOME and KDE Plasma
+
+The main Flatpak includes the GNOME interface. To use the KDE interface, install the optional **io.github.rafatosta.gtasks.UI.Kde** extension from the same test repository as GTasks, then close and reopen the app. [Flatpak installation instructions](docs/multi-gui-fedora.md#construção-e-instalação-local).
+
+1. Open **Preferences** with **Ctrl+,**. In GNOME, look under **Appearance → Graphical Interface**. In Plasma, look for **Graphical Interface** in the preferences dialog. The selector appears when both interfaces are available.
+2. Choose **Automatic**, **GNOME (GTK/Libadwaita)** or **KDE Plasma (Qt/Kirigami)**. Automatic uses Kirigami on Plasma when available and GTK on other desktops. A manual choice works on either desktop.
+3. If the active interface will change, finish any unsaved edits, wait for pending operations, and choose **Restart**. Choose **Cancel** to keep the current interface. Both interfaces open the same lists, tasks, accounts and settings.
 
 ## What you can do
-
-The main Flatpak includes the GNOME interface. With the KDE extension installed, GTasks can use Kirigami on Plasma. Both interfaces share tasks and preferences. See the [build and validation guide](docs/multi-gui-fedora.md).
 
 ### Organize your lists
 

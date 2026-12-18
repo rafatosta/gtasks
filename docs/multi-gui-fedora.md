@@ -32,19 +32,19 @@ GTASKS_TEST_GTK=1 GTASKS_TEST_QT=1 GTASKS_TEST_SWITCH=1 python3 -m unittest disc
 
 ## Evidências e limites
 
-No Debian, a suíte original passou nos 66 testes com Xvfb e o dicionário português. Após disponibilizar o dicionário pt_BR para o Enchant, os 74 testes passaram, inclusive a classe de ortografia GTK. O teste Qt carregou a janela Kirigami com o backend offscreen e encerrou o event loop. Outro teste criou lista, tarefa e subtarefa via Qt, editou data e notas, marcou conclusão e confirmou no SQLite a persistência e a exclusão da árvore. Uma execução separada com Xvfb mediu 0,532 s até o primeiro callback após a criação da janela, RSS 99.484 KiB e PSS 97.155 KiB para o processo gráfico Qt. O mapeamento incluía Qt6 e estava livre de libgtk-4. A medição exclui o launcher. Em uma segunda execução pelo launcher, uma nova invocação saiu com código zero e ativou a instância existente. O launcher usou RSS/PSS de 25.280/20.192 KiB e o processo Qt usou 135.584/130.136 KiB. Ao enviar SIGTERM ao launcher, o processo gráfico também encerrou. Ambas as medições usaram uma instalação nativa. O desktop de teste usou o estilo Fusion.
+No Debian, a suíte original passou nos 66 testes com Xvfb e o dicionário português. Após disponibilizar o dicionário pt_BR para o Enchant, os 74 testes passaram, inclusive a classe de ortografia GTK. O teste Qt carregou a janela Kirigami com o backend offscreen e encerrou o event loop. Outro teste criou lista, tarefa e subtarefa via Qt, editou data e notas, marcou conclusão e confirmou no SQLite a persistência e a exclusão da árvore. Uma execução separada com Xvfb mediu 0,532 s até o primeiro callback após a criação da janela, RSS 99.484 KiB e PSS 97.155 KiB para o processo gráfico Qt. O mapeamento incluía Qt6 e estava livre de libgtk-4. A medição exclui o launcher. Em uma segunda execução pelo launcher, uma nova invocação saiu com código zero e ativou a instância existente. O launcher usou RSS/PSS de 25.280/20.192 KiB e o processo Qt usou 135.584/130.136 KiB. Ao enviar SIGTERM ao launcher, o processo gráfico também encerrou. Ambas as medições usaram uma instalação nativa. Essa primeira amostra Qt usou o estilo Fusion. A tabela abaixo usa os controles KDE e o tema Breeze.
 
 A distribuição trouxe libadwaita 1.7, insuficiente para Adw.ShortcutsDialog. Com GTK 4.20.1 e libadwaita 1.8.0 isolados no ambiente de teste, a janela GTK completa abriu nas duas revisões e todos os 74 testes passaram novamente.
 
 | Frontend nativo | Tempo mediano em três aberturas | RSS mediana | PSS mediana |
 | --- | ---: | ---: | ---: |
 | GTK original em 09d2bc7 | 0,678 s | 143.568 KiB | 131.502 KiB |
-| GTK multi-GUI | 0,631 s | 143.376 KiB | 131.310 KiB |
-| Kirigami multi-GUI | 0,919 s | 134.764 KiB | 132.441 KiB |
+| GTK multi-GUI | 0,635 s | 143.724 KiB | 131.678 KiB |
+| Kirigami com controles KDE | 0,880 s | 149.220 KiB | 146.897 KiB |
 
 O ponto de medição é o primeiro retorno ao loop de eventos após a ativação, sob Xvfb. Para reproduzir no checkout de interesse, execute `python3 tools/measure-frontend.py gtk` ou `python3 tools/measure-frontend.py qt` com o schema compilado e sem instância existente. Para a revisão anterior, use o mesmo script pelo caminho absoluto a partir daquele checkout. Os processos GTK mapearam somente GTK entre os dois toolkits, e o processo Qt mapeou somente Qt.
 
-Bubblewrap falhou no Cloud com “setting up uid map: Read-only file system”. O GitHub Actions construiu e instalou as duas refs x86_64 da revisão f84c943. O Flatpak informou 1.259.520 bytes para o aplicativo e 268.037.120 bytes para a extensão, sem contar runtimes compartilhados. Essa execução identificou uma colisão com o nome de arquivo manifest.json reservado pelo Builder. O contrato próprio passou a usar frontend-api.json.
+Bubblewrap falhou no Cloud com “setting up uid map: Read-only file system”. O GitHub Actions construiu e instalou as duas refs x86_64 da revisão f84c943. O Flatpak informou 1.259.520 bytes para o aplicativo e 268.037.120 bytes para a extensão, sem contar runtimes compartilhados. Essa execução identificou uma colisão com o nome de arquivo manifest.json reservado pelo Builder. O contrato próprio passou a usar frontend-api.json. Uma segunda execução identificou incompatibilidade entre os símbolos privados do Qt 6.10.3 do SDK e os bindings 6.10.0. A revisão 10291f1 usou bindings 6.10.3, abriu o QML no runtime GNOME e passou pelas provas de remoção, restauração e atualização.
 
 O teste de troca em uma sessão D-Bus isolada confirmou GTK → Qt → GTK pelo launcher real. Verificou a confirmação GTK, o veto a rascunho no Qt, a preservação de uma tarefa no banco, o PID do launcher após a troca e o encerramento do processo Qt. A suíte com esse cenário totalizou 75 testes.
 
