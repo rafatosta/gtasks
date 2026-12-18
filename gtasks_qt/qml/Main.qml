@@ -15,6 +15,7 @@ K.ApplicationWindow {
     function edit(action, row) {
         operation = action;
         record = row;
+        repeatRule.currentIndex = Math.max(0, repeatRule.rules.indexOf(row.recurrence || ""));
         entry.text = action === "renameList" ? row.name : action === "edit" ? row.title : "";
         notes.text = row.notes || "";
         due.text = row.due || "";
@@ -25,6 +26,9 @@ K.ApplicationWindow {
         target: backend
         function onMessage(message) {
             win.showPassiveNotification(message);
+        }
+        function onOccurrenceAdded() {
+            win.showPassiveNotification(backend.text("Next occurrence added"));
         }
         function onTaskCompleted() {
             win.showPassiveNotification(backend.text("Task completed"), "long", backend.text("Undo"), () => backend.undoCompletion());
@@ -369,6 +373,17 @@ K.ApplicationWindow {
                     }
                 }
             }
+            C.Label {
+                visible: repeatRule.visible
+                text: backend.text("Repeat")
+            }
+            C.ComboBox {
+                id: repeatRule
+                property var rules: ["", "daily", "weekly", "monthly", "yearly"]
+                visible: operation === "edit" && backend.selected.source === "local" && !record.parent && !record.completed
+                model: backend.repeatLabels()
+                Accessible.name: backend.text("Repeat")
+            }
             C.ComboBox {
                 id: destination
                 visible: operation === "move"
@@ -391,6 +406,7 @@ K.ApplicationWindow {
                         title: entry.text,
                         notes: notes.text,
                         due: due.text,
+                        recurrence: repeatRule.visible ? repeatRule.rules[repeatRule.currentIndex] : null,
                         destination: destination.currentValue || ""
                     })
                 }

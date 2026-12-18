@@ -724,3 +724,39 @@ msgstr ""
 #: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
 msgid "Copy Task"
 msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "Does not repeat"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Choose a valid repeat frequency."
+msgstr ""
+
+msgid "Set a date before repeating a task."
+msgstr ""
+
+msgid "Only pending tasks without a parent can repeat."
+msgstr ""
+
+msgid "The next occurrence is outside the supported date range."
+msgstr ""
+
+msgid "Repeat is available only for local tasks."
+msgstr ""
+
+msgid "Next occurrence added"
+msgstr ""

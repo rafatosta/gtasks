@@ -220,8 +220,10 @@ class TaskController:
             on_success, on_error, source=task_list.source,
         )
 
-    def update_task_async(self, task_list, task_id, title, notes, due, on_success, on_error):
-        self._run(lambda: self._service.update_task(task_list, task_id, title, notes, due),
+    def update_task_async(self, task_list, task_id, title, notes, due, on_success, on_error,
+                          *, recurrence=None):
+        self._run(lambda: self._service.update_task(
+                      task_list, task_id, title, notes, due, recurrence=recurrence),
                   on_success, on_error, source=task_list.source)
 
     def delete_task_async(self, task_list, task_id, on_success, on_error):

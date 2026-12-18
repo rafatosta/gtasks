@@ -79,6 +79,14 @@ class SelectionTests(unittest.TestCase):
                 self.assertEqual(rows[1].parent, task_id)
                 apply("delete", id=task_id)
                 self.assertEqual(storage.list_tasks(list_id), [])
+                apply("create", title="Monthly review")
+                recurring_id = backend.tasks[0]["id"]
+                apply("edit", id=recurring_id, title="Monthly review",
+                      due="2028-01-31", recurrence="monthly")
+                apply("complete", id=recurring_id, completed=True)
+                old, following = storage.list_tasks(list_id)
+                self.assertTrue(old.completed)
+                self.assertEqual((following.due, following.recurrence), ("2028-02-29", "monthly"))
             finally:
                 backend.ctrl.close()
                 backend.spell.close()

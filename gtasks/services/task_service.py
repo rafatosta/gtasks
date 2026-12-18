@@ -154,7 +154,7 @@ class TaskService:
         return title
 
     def update_task(self, task_list: TaskList, task_id: str, title: str,
-                    notes: str | None, due: str | None) -> Task:
+                    notes: str | None, due: str | None, *, recurrence: str | None = None) -> Task:
         title = self._validate_title(title)
         if notes is not None and len(notes) > 8192:
             raise ValueError(_("Details can contain up to 8192 characters."))
@@ -164,9 +164,13 @@ class TaskService:
             except (ValueError, TypeError):
                 raise ValueError(_("Choose a valid date.")) from None
         with self._list_lock(task_list):
-            updated = self._repositories.resolve(task_list.source).update_task(
-                task_list.id, task_id, title, notes, due
-            )
+            repository = self._repositories.resolve(task_list.source)
+            if task_list.source == "local" and recurrence is not None:
+                return repository.update_task(task_list.id, task_id, title, notes, due,
+                                              recurrence=recurrence)
+            if recurrence:
+                raise ValueError(_("Repeat is available only for local tasks."))
+            updated = repository.update_task(task_list.id, task_id, title, notes, due)
             if task_list.source != "local":
                 self._repositories.cache_updated_task(task_list, updated)
             return updated

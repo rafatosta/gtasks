@@ -17,3 +17,4 @@ gtasks/launcher.py
 gtasks/preferences.py
 gtasks/presentation.py
 gtasks_qt/application.py
+gtasks/recurrence.py

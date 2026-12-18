@@ -789,3 +789,39 @@ msgstr "أضف إلى القاموس"
 #: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
 msgid "Copy Task"
 msgstr "نسخ المهمة"
+
+msgid "Repeat"
+msgstr "تكرار"
+
+msgid "Does not repeat"
+msgstr "بلا تكرار"
+
+msgid "Daily"
+msgstr "يوميًا"
+
+msgid "Weekly"
+msgstr "أسبوعيًا"
+
+msgid "Monthly"
+msgstr "شهريًا"
+
+msgid "Yearly"
+msgstr "سنويًا"
+
+msgid "Choose a valid repeat frequency."
+msgstr "اختر وتيرة تكرار صالحة."
+
+msgid "Set a date before repeating a task."
+msgstr "حدّد موعدًا قبل تكرار المهمة."
+
+msgid "Only pending tasks without a parent can repeat."
+msgstr "يمكن تكرار المهام المعلّقة غير الفرعية فقط."
+
+msgid "The next occurrence is outside the supported date range."
+msgstr "التكرار التالي خارج نطاق التواريخ المدعوم."
+
+msgid "Repeat is available only for local tasks."
+msgstr "التكرار متاح للمهام المحلية فقط."
+
+msgid "Next occurrence added"
+msgstr "أُضيف التكرار التالي"

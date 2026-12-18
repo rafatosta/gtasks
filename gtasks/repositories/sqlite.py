@@ -5,6 +5,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from gtasks.models.task import Task
+from gtasks.recurrence import complete_occurrence, edit_recurrence
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.base import TaskRepository
 from gtasks.repositories.task_details import ensure_details_column, encode_details, decode_details
@@ -99,30 +100,43 @@ class SQLiteTaskRepository(TaskRepository):
 
     def set_completed(self, list_id: str, task_id: str, completed: bool) -> Task:
         with self._database() as db:
-            cursor = db.execute(
-                "UPDATE tasks SET completed = ? WHERE id = ? AND list_id = ?",
-                (int(completed), task_id, list_id),
+            db.execute("BEGIN IMMEDIATE")
+            task = self._read_task(db, list_id, task_id)
+            finished, following = complete_occurrence(task, completed)
+            db.execute(
+                "UPDATE tasks SET completed = ?, details = ? WHERE id = ? AND list_id = ?",
+                (int(finished.completed), encode_details(finished), task_id, list_id),
             )
-        if cursor.rowcount == 0:
-            raise KeyError(task_id)
-        return self._find_task(list_id, task_id)
+            if following is not None:
+                db.execute(
+                    "INSERT INTO tasks (id, list_id, title, details) VALUES (?, ?, ?, ?)",
+                    (following.id, list_id, following.title, encode_details(following)),
+                )
+            return finished
 
     def _find_task(self, list_id, task_id) -> Task:
         with self._database() as db:
-            row = db.execute(
-                "SELECT title, completed, details FROM tasks WHERE list_id = ? AND id = ?",
-                (list_id, task_id),
-            ).fetchone()
+            return self._read_task(db, list_id, task_id)
+
+    @staticmethod
+    def _read_task(db, list_id, task_id) -> Task:
+        row = db.execute(
+            "SELECT title, completed, details FROM tasks WHERE list_id = ? AND id = ?",
+            (list_id, task_id),
+        ).fetchone()
         if row is None:
             raise KeyError(task_id)
         return Task(id=task_id, list_id=list_id, title=row[0], completed=bool(row[1]),
                     **decode_details(row[2]))
 
     def update_task(self, list_id: str, task_id: str, title: str,
-                    notes: str | None, due: str | None) -> Task:
-        original = self._find_task(list_id, task_id)
-        task = replace(original, title=title, notes=original.notes if notes is None else notes, due=due)
+                    notes: str | None, due: str | None, *, recurrence: str | None = None) -> Task:
         with self._database() as db:
+            db.execute("BEGIN IMMEDIATE")
+            original = self._read_task(db, list_id, task_id)
+            rule, anchor = edit_recurrence(original, due, recurrence)
+            task = replace(original, title=title, notes=original.notes if notes is None else notes,
+                           due=due, recurrence=rule, recurrence_day=anchor)
             db.execute(
                 "UPDATE tasks SET title = ?, details = ? WHERE list_id = ? AND id = ?",
                 (title, encode_details(task), list_id, task_id),

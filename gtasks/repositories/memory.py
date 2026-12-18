@@ -2,6 +2,7 @@ from dataclasses import replace
 from uuid import uuid4
 
 from gtasks.models.task import Task
+from gtasks.recurrence import complete_occurrence, edit_recurrence
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.base import TaskRepository
 
@@ -44,17 +45,21 @@ class InMemoryTaskRepository(TaskRepository):
         tasks = self._tasks[list_id]
         for index, task in enumerate(tasks):
             if task.id == task_id:
-                updated = replace(task, completed=completed)
+                updated, next_task = complete_occurrence(task, completed)
                 tasks[index] = updated
+                if next_task is not None:
+                    tasks.append(next_task)
                 return updated
         raise KeyError(task_id)
 
     def update_task(self, list_id: str, task_id: str, title: str,
-                    notes: str | None, due: str | None) -> Task:
+                    notes: str | None, due: str | None, *, recurrence: str | None = None) -> Task:
         tasks = self._tasks[list_id]
         for index, task in enumerate(tasks):
             if task.id == task_id:
-                updated = replace(task, title=title, notes=task.notes if notes is None else notes, due=due)
+                rule, anchor = edit_recurrence(task, due, recurrence)
+                updated = replace(task, title=title, notes=task.notes if notes is None else notes,
+                                  due=due, recurrence=rule, recurrence_day=anchor)
                 tasks[index] = updated
                 return updated
         raise KeyError(task_id)

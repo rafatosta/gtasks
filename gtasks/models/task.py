@@ -11,3 +11,5 @@ class Task:
     due: str | None = None
     parent: str | None = None
     assigned: bool = False
+    recurrence: str = ""
+    recurrence_day: int | None = None

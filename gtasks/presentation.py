@@ -2,6 +2,7 @@
 from datetime import date
 
 from gtasks.i18n import _
+from gtasks.recurrence import RULES, labels
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 
@@ -78,6 +79,8 @@ def task_subtitle(task: Task, by_id: dict[str, Task]) -> str:
         parts.append(_("Subtask of {title}").format(title=parent.title) if parent else _("Subtask"))
     if task.due:
         parts.append(_("Date: {date}").format(date=date.fromisoformat(task.due).strftime("%x")))
+    if task.recurrence:
+        parts.append(labels()[RULES.index(task.recurrence)])
     if task.notes:
         parts.append(task.notes.replace("\n", " "))
     return " · ".join(parts)

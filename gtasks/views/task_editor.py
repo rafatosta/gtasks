@@ -10,11 +10,12 @@ from gi.repository import Adw, Gio, GLib, Gtk
 
 from gtasks.i18n import _
 from gtasks.models.task import Task
+from gtasks.recurrence import RULES, labels
 from gtasks.views.spellcheck import attach_entry_spellcheck, create_details_view
 
 
 def create_task_editor(
-    task: Task, on_save: Callable, settings: Gio.Settings | None = None
+    task: Task, on_save: Callable, settings: Gio.Settings | None = None, *, local=False
 ) -> Adw.Dialog:
     dialog = Adw.Dialog(title=_("Edit Task"), content_width=440, content_height=550)
     toolbar = Adw.ToolbarView()
@@ -81,6 +82,11 @@ def create_task_editor(
         button.connect("clicked", choose)
         dates.append(button)
     date_group.add(dates)
+    repeat = None
+    if local and not task.parent and not task.completed:
+        repeat = Adw.ComboRow(title=_("Repeat"), model=Gtk.StringList.new(labels()))
+        repeat.set_selected(RULES.index(task.recurrence))
+        date_group.add(repeat)
     body.append(date_group)
 
     error_label = Gtk.Label(wrap=True, xalign=0, visible=False)
@@ -93,8 +99,17 @@ def create_task_editor(
     dialog.set_child(toolbar)
 
     def validate(*_args):
-        save.set_sensitive(bool(title.get_text().strip()))
+        needs_date = repeat is not None and repeat.get_selected() > 0
+        save.set_sensitive(bool(title.get_text().strip()) and (not needs_date or enabled.get_active()))
+        if needs_date and not enabled.get_active():
+            error_label.set_text(_("Set a date before repeating a task."))
+            error_label.set_visible(True)
+        else:
+            error_label.set_visible(False)
     title.connect("changed", validate)
+    enabled.connect("notify::active", validate)
+    if repeat is not None:
+        repeat.connect("notify::selected", validate)
     validate()
 
     def submit(_button):
@@ -112,6 +127,7 @@ def create_task_editor(
             error_label.set_label(str(error) if isinstance(error, (ValueError, RuntimeError))
                                   else _("The task could not be saved. Try again."))
             error_label.set_visible(True)
-        on_save(title.get_text(), None if task.assigned else text, due, succeeded, failed)
+        rule = RULES[repeat.get_selected()] if repeat is not None else None
+        on_save(title.get_text(), None if task.assigned else text, due, rule, succeeded, failed)
     save.connect("clicked", submit)
     return dialog

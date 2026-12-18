@@ -797,3 +797,39 @@ msgstr "शब्दकोश में जोड़ें"
 #: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
 msgid "Copy Task"
 msgstr "कार्य कॉपी करें"
+
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+msgid "Does not repeat"
+msgstr "दोहराव नहीं"
+
+msgid "Daily"
+msgstr "प्रतिदिन"
+
+msgid "Weekly"
+msgstr "हर सप्ताह"
+
+msgid "Monthly"
+msgstr "हर महीने"
+
+msgid "Yearly"
+msgstr "हर वर्ष"
+
+msgid "Choose a valid repeat frequency."
+msgstr "दोहराव की मान्य आवृत्ति चुनें।"
+
+msgid "Set a date before repeating a task."
+msgstr "कार्य दोहराने से पहले तारीख तय करें।"
+
+msgid "Only pending tasks without a parent can repeat."
+msgstr "केवल लंबित मुख्य कार्य दोहराए जा सकते हैं।"
+
+msgid "The next occurrence is outside the supported date range."
+msgstr "अगली तारीख समर्थित सीमा से बाहर है।"
+
+msgid "Repeat is available only for local tasks."
+msgstr "दोहराव केवल स्थानीय कार्यों के लिए उपलब्ध है।"
+
+msgid "Next occurrence added"
+msgstr "अगली आवृत्ति जोड़ दी गई"

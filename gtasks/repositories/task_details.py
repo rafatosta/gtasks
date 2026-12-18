@@ -11,7 +11,8 @@ def ensure_details_column(db, table: str) -> None:
 
 def encode_details(task: Task) -> str:
     return json.dumps({"notes": task.notes, "due": task.due,
-                       "parent": task.parent, "assigned": task.assigned})
+                       "parent": task.parent, "assigned": task.assigned,
+                       "recurrence": task.recurrence, "recurrence_day": task.recurrence_day})
 
 
 def decode_details(value: str) -> dict:

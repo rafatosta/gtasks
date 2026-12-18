@@ -16,6 +16,7 @@ from gtasks.i18n import _
 from gtasks.launcher import ApplicationIdentity, request_restart
 from gtasks.preferences import change_interface
 from gtasks_qt.spelling import Spelling, SpellingHighlighter
+from gtasks.recurrence import labels
 from gtasks.presentation import operation_error, partition_tasks, task_clipboard_text, task_subtitle
 import shiboken6
 
@@ -26,6 +27,7 @@ class Backend(QObject):
     message = Signal(str)
     saved = Signal()
     taskCompleted = Signal()
+    occurrenceAdded = Signal()
     taskCreated = Signal(str, str, str)
     preferencesChanged = Signal()
 
@@ -204,6 +206,10 @@ class Backend(QObject):
         self.settings.set_string("last-source", source)
         self.reload()
 
+    @Slot(result="QStringList")
+    def repeatLabels(self):
+        return list(labels())
+
     @Slot(str, str)
     def copyTask(self, title, notes):
         QGuiApplication.clipboard().setText(task_clipboard_text(title, notes))
@@ -221,8 +227,11 @@ class Backend(QObject):
             if action == "create":
                 self.taskCreated.emit(selected.source, selected.id, title)
             if action == "complete" and data.get("completed"):
-                self.last_completion = (selected, task_id)
-                self.taskCompleted.emit()
+                if args[0].recurrence:
+                    self.occurrenceAdded.emit()
+                else:
+                    self.last_completion = (selected, task_id)
+                    self.taskCompleted.emit()
             self.saved.emit()
             self.reload()
         callbacks = (completed, self.error)
@@ -234,10 +243,13 @@ class Backend(QObject):
                 self.ctrl.rename_list_async(item, title, *callbacks)
             elif item:
                 self.ctrl.delete_list_async(item, *callbacks)
+        elif selected and action == "edit":
+            self.ctrl.update_task_async(selected, task_id, title, data.get("notes"),
+                                        data.get("due") or None, *callbacks,
+                                        recurrence=data.get("recurrence"))
         elif selected:
             operations = {
                 "create": (self.ctrl.create_task_async, (title,)),
-                "edit": (self.ctrl.update_task_async, (task_id, title, data.get("notes"), data.get("due") or None)),
                 "delete": (self.ctrl.delete_task_async, (task_id,)),
                 "complete": (self.ctrl.set_completed_async, (task_id, data.get("completed"))),
                 "subtask": (self.ctrl.create_subtask_async, (task_id, title)),
