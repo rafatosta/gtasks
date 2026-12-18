@@ -48,6 +48,8 @@ Bubblewrap falhou no Cloud com “setting up uid map: Read-only file system”. 
 
 O teste de troca em uma sessão D-Bus isolada confirmou GTK → Qt → GTK pelo launcher real. Verificou a confirmação GTK, o veto a rascunho no Qt, a preservação de uma tarefa no banco, o PID do launcher após a troca e o encerramento do processo Qt. A suíte com esse cenário totalizou 75 testes.
 
+O [CI da revisão a03b9a2](https://github.com/rafatosta/gtasks/actions/runs/50254425664) aprovou os três jobs, incluindo abertura do QML instalado, remoção, restauração, atualização e instalação condicional em repositórios de usuário vazios com XDG_CURRENT_DESKTOP igual a GNOME ou KDE. O tamanho instalado final em x86_64 foi de 729.088 bytes para o principal e 271.481.344 bytes para a extensão, além do runtime compartilhado. As capturas das duas interfaces e as instruções de troca estão no [README principal](../README.md).
+
 ## Roteiro de aceitação
 
 1. No Fedora, abra uma lista local existente. Crie e edite tarefas com data, notas e subtarefas. Reabra, conclua, mova e exclua itens nas duas interfaces. Teste uma segunda conta GOA e o cache offline. Compare os dados após cada troca.
