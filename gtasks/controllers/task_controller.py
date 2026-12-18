@@ -17,8 +17,12 @@ class TaskController:
         self,
         service: TaskService,
         dispatch: Callable[[Callable[[], None]], object] | None = None,
+        *, browser_auth=None, goa_accounts=None,
     ) -> None:
         self._service = service
+        self._browser_auth = browser_auth
+        self._goa_accounts = goa_accounts
+        self._signing_in = False
         self._selected_list_id: str | None = None
         self._selected_source: str | None = None
         self._dispatch = dispatch or (lambda callback: callback())
@@ -117,6 +121,29 @@ class TaskController:
         if selected is None:
             raise ValueError(_("Select a list first"))
         return self._service.set_completed(selected, task_id, completed)
+
+    def browser_login_available(self):
+        return self._browser_auth is not None and self._browser_auth.configured()
+
+    def browser_accounts(self):
+        return self._browser_auth.accounts() if self._browser_auth is not None else []
+
+    def connect_google_async(self, on_success, on_error):
+        if not self.browser_login_available() or self._signing_in:
+            return
+        self._signing_in = True
+
+        def finish(callback, result):
+            self._signing_in = False
+            callback(result)
+
+        self._run(lambda: self._browser_auth.sign_in(self._goa_accounts(), lambda: self._closed),
+                  lambda result: finish(on_success, result), lambda error: finish(on_error, error))
+
+    def disconnect_google_async(self, subject, on_success, on_error):
+        if self._browser_auth is None:
+            return
+        self._run(lambda: self._browser_auth.disconnect(subject), on_success, on_error)
 
     def discover_remote_async(self, on_success, on_error) -> None:
         def found(sources) -> None:

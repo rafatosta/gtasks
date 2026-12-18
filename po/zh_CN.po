@@ -806,3 +806,54 @@ msgstr "任务日期已在 Google Tasks 中更改。请刷新后重试。"
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr "无法访问本地重复规则存储。"
+
+msgid "The system keyring is unavailable."
+msgstr "系统密钥环不可用。"
+
+msgid "Choose a valid Google desktop OAuth configuration."
+msgstr "请使用有效的 Google 桌面 OAuth 配置。"
+
+msgid "Google authorization failed. Connect the account again."
+msgstr "Google 授权失败。请重新连接账号。"
+
+msgid "Could not connect to Google."
+msgstr "无法连接到 Google。"
+
+msgid "Return to GTasks to finish signing in."
+msgstr "返回 GTasks 以完成登录。"
+
+msgid "This Google sign-in request is invalid."
+msgstr "此 Google 登录请求无效。"
+
+msgid "Google sign-in was canceled or could not finish."
+msgstr "Google 登录已取消或未能完成。"
+
+msgid "Google browser sign-in is not configured."
+msgstr "尚未配置 Google 浏览器登录。"
+
+msgid "Allow Google Tasks access to connect the account."
+msgstr "请允许访问 Google Tasks 以连接账号。"
+
+msgid "Google did not return a verified account identity."
+msgstr "Google 未返回经过验证的账号身份。"
+
+msgid "Google Accounts"
+msgstr "Google 账号"
+
+msgid "Sign in with Google"
+msgstr "使用 Google 登录"
+
+msgid "Disconnect Google Account"
+msgstr "断开 Google 账号"
+
+msgid "Continue in your browser."
+msgstr "请在浏览器中继续。"
+
+msgid "Remove browser sign-in from this device?"
+msgstr "从此设备移除浏览器登录？"
+
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgid "For GNOME Online Accounts, add the account in GNOME Settings."
+msgstr "要使用 GNOME 在线账号，请在 GNOME 设置中添加账号。"

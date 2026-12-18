@@ -57,6 +57,9 @@ jobs:
           gsettings --schemadir /app/share/glib-2.0/schemas
           list-keys io.github.rafatosta.gtasks
 
+      - name: Verify the Secret Service binding in the Flatpak runtime
+        run: flatpak build --env=PYTHONPATH=/app/share/gtasks build-dir python3 -c 'from gtasks.auth.browser import Keyring; Keyring()'
+
       - name: Verify bundled Brazilian Portuguese translation
         run: |
           flatpak build build-dir python3 - <<'PY'

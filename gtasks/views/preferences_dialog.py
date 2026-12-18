@@ -15,7 +15,7 @@ from gtasks.preferences import (
 
 
 def create_preferences_dialog(
-    settings: Gio.Settings, *, has_draft=None, has_pending=None, restart=None
+    settings: Gio.Settings, *, has_draft=None, has_pending=None, restart=None, controller=None, on_accounts_changed=None
 ) -> Adw.PreferencesDialog:
     """Native GNOME preferences with persistent GSettings bindings."""
     dialog = Adw.PreferencesDialog()
@@ -23,6 +23,52 @@ def create_preferences_dialog(
 
     page = Adw.PreferencesPage()
     dialog.add(page)
+
+    if controller is not None:
+        accounts_group = Adw.PreferencesGroup(title=_("Google Accounts"))
+        page.add(accounts_group)
+        login = Adw.ButtonRow(title=_("Sign in with Google"))
+        if controller.browser_login_available():
+            accounts_group.add(login)
+        account_rows = []
+
+        def rebuild():
+            for row in account_rows:
+                accounts_group.remove(row)
+            account_rows.clear()
+            for account in controller.browser_accounts():
+                row = Adw.ButtonRow(title=account.identity, end_icon_name="list-remove-symbolic",
+                                    tooltip_text=_("Disconnect Google Account"), use_markup=False)
+                row.connect("activated", lambda _row, subject=account.object_path: confirm(subject))
+                accounts_group.add(row)
+                account_rows.append(row)
+
+        def changed(_result):
+            login.set_sensitive(True)
+            rebuild()
+            on_accounts_changed()
+
+        def failed(error):
+            login.set_sensitive(True)
+            dialog.add_toast(Adw.Toast.new(str(error)))
+
+        def connect(_row):
+            login.set_sensitive(False)
+            dialog.add_toast(Adw.Toast.new(_("Continue in your browser.")))
+            controller.connect_google_async(changed, failed)
+
+        def confirm(subject):
+            prompt = Adw.AlertDialog.new(_("Disconnect Google Account"), _("Remove browser sign-in from this device?"))
+            prompt.add_response("cancel", _("Cancel"))
+            prompt.add_response("disconnect", _("Disconnect"))
+            prompt.set_close_response("cancel")
+            prompt.connect("response", lambda _, response: controller.disconnect_google_async(
+                subject, changed, failed) if response == "disconnect" else None)
+            prompt.present(dialog)
+
+        accounts_group.set_description(_("For GNOME Online Accounts, add the account in GNOME Settings."))
+        login.connect("activated", connect)
+        rebuild()
 
     sync_group = Adw.PreferencesGroup(title=_("Synchronization"))
     page.add(sync_group)
