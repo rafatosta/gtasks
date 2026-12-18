@@ -7,7 +7,7 @@ from gi.repository import Adw, Gio, GLib, Gtk
 
 from gtasks.i18n import _
 from gtasks.controllers.task_controller import TaskController
-from gtasks.presentation import move_destinations, operation_error
+from gtasks.presentation import move_destinations, operation_error, task_clipboard_text
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.views.list_sidebar import ListSidebar
@@ -405,7 +405,9 @@ class MainWindow(Adw.ApplicationWindow):
         selected = self._controller.selected_list
         if selected is None or selected.id != task.list_id:
             return
-        if action == "edit":
+        if action == "copy":
+            self.get_clipboard().set(task_clipboard_text(task.title, task.notes))
+        elif action == "edit":
             def save(title, notes, due, success, error):
                 def saved(updated):
                     self._refresh_tasks()

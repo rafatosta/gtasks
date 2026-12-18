@@ -52,6 +52,8 @@ class SelectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"XDG_DATA_HOME": folder}):
             backend = Backend()
             errors = []
+            backend.copyTask("Reference", "https://example.org/docs")
+            self.assertEqual(app.clipboard().text(), "Reference\n\nhttps://example.org/docs")
             backend.message.connect(errors.append)
             def apply(action, **fields):
                 backend.apply(action, fields)

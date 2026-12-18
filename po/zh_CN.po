@@ -754,3 +754,7 @@ msgstr "忽略此词"
 
 msgid "Add to Dictionary"
 msgstr "添加到词典"
+
+#: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
+msgid "Copy Task"
+msgstr "复制任务"

@@ -16,7 +16,7 @@ from gtasks.i18n import _
 from gtasks.launcher import ApplicationIdentity, request_restart
 from gtasks.preferences import change_interface
 from gtasks_qt.spelling import Spelling, SpellingHighlighter
-from gtasks.presentation import operation_error, partition_tasks, task_subtitle
+from gtasks.presentation import operation_error, partition_tasks, task_clipboard_text, task_subtitle
 import shiboken6
 
 
@@ -203,6 +203,10 @@ class Backend(QObject):
         self.settings.set_string("last-list-id", list_id)
         self.settings.set_string("last-source", source)
         self.reload()
+
+    @Slot(str, str)
+    def copyTask(self, title, notes):
+        QGuiApplication.clipboard().setText(task_clipboard_text(title, notes))
 
     @Slot(str, "QVariantMap")
     def apply(self, action, data):

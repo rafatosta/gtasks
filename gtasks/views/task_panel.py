@@ -171,6 +171,7 @@ class TaskPanel(Gtk.Box):
             popup = Gtk.Popover()
             actions = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
             for label, action in ((_("Edit Details and Date"), "edit"),
+                                  (_("Copy Task"), "copy"),
                                   (_("Add Subtask"), "subtask"),
                                   (_("Move to Another List"), "move"),
                                   (_("Delete Task"), "delete")):

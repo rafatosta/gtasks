@@ -37,6 +37,7 @@ continuing. The last list in a Google account cannot be deleted.
 - **Add:** type in the field above the list, then press Enter or click **+**.
 - **Complete or reopen:** click the checkbox beside a task.
 - **Show options:** click a task or its **⋮** menu.
+- **Copy:** choose **Copy Task** in the task menu to copy its title and notes as plain text, including URLs.
 - **Edit:** double-click a task or choose the editing option from its menu.
 - **Add details:** change the title and write notes, instructions, or other information.
 - **Set a date:** choose a day from the calendar or use **Today** and **Tomorrow**. You can also remove the date.

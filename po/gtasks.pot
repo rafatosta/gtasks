@@ -720,3 +720,7 @@ msgstr ""
 
 msgid "Add to Dictionary"
 msgstr ""
+
+#: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
+msgid "Copy Task"
+msgstr ""
