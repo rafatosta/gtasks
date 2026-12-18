@@ -46,6 +46,33 @@ class Backend(QObject):
         self.timer.timeout.connect(self.refresh)
         self.setting_changed()
 
+    @Property(bool, notify=changed)
+    def nativeLoginAvailable(self):
+        return self.ctrl.native_login_available()
+
+    @Property(bool, constant=True)
+    def browserLoginAvailable(self):
+        return self.ctrl.browser_login_available()
+
+    @Property("QVariantList", notify=changed)
+    def browserAccounts(self):
+        return [{"id": account.object_path, "email": account.identity}
+                for account in self.ctrl.browser_accounts()]
+
+    @Slot()
+    def connectGoogle(self):
+        self.ctrl.connect_google_async(self._google_changed, self.error)
+        self.changed.emit()
+
+    @Slot(str)
+    def disconnectGoogle(self, subject):
+        self.ctrl.disconnect_google_async(subject, self._google_changed, self.error)
+        self.changed.emit()
+
+    def _google_changed(self, _result):
+        self.changed.emit()
+        self.refresh()
+
     def setting_changed(self, *_args):
         self.spell.configure(self.settings.get_boolean("spell-check-enabled"),
                              self.settings.get_string("spelling-language"))

@@ -81,7 +81,8 @@ class GTasksApplication(Adw.Application):
             create_preferences_dialog(
                 self._settings, has_draft=window.has_draft,
                 has_pending=lambda: self._controller.has_pending_operations,
-                restart=restart,
+                restart=restart, controller=self._controller,
+                on_accounts_changed=lambda: window._refresh_google(force=True),
             ).present(window)
 
     def _quit(self, _action: Gio.SimpleAction, _parameter) -> None:

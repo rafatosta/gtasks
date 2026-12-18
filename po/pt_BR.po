@@ -781,3 +781,54 @@ msgstr "A data da tarefa mudou no Google Tasks. Atualize e tente novamente."
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr "O armazenamento local das regras de repetição está indisponível."
+
+msgid "The system keyring is unavailable."
+msgstr "O chaveiro do sistema está indisponível."
+
+msgid "Choose a valid Google desktop OAuth configuration."
+msgstr "Use uma configuração OAuth válida do Google para desktop."
+
+msgid "Google authorization failed. Connect the account again."
+msgstr "A autorização do Google falhou. Conecte a conta novamente."
+
+msgid "Could not connect to Google."
+msgstr "Não foi possível conectar ao Google."
+
+msgid "Return to GTasks to finish signing in."
+msgstr "Volte ao GTasks para concluir o login."
+
+msgid "This Google sign-in request is invalid."
+msgstr "Esta solicitação de login do Google é inválida."
+
+msgid "Google sign-in was canceled or could not finish."
+msgstr "O login com Google foi cancelado ou não foi concluído."
+
+msgid "Google browser sign-in is not configured."
+msgstr "O login do Google pelo navegador ainda não foi configurado."
+
+msgid "Allow Google Tasks access to connect the account."
+msgstr "Autorize o acesso ao Google Tasks para conectar a conta."
+
+msgid "Google did not return a verified account identity."
+msgstr "O Google não retornou uma identidade de conta verificada."
+
+msgid "Google Accounts"
+msgstr "Contas Google"
+
+msgid "Sign in with Google"
+msgstr "Entrar com Google"
+
+msgid "Disconnect Google Account"
+msgstr "Desconectar conta Google"
+
+msgid "Continue in your browser."
+msgstr "Continue no navegador."
+
+msgid "Remove browser sign-in from this device?"
+msgstr "Remover o login pelo navegador deste dispositivo?"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "For GNOME Online Accounts, add the account in GNOME Settings."
+msgstr "Para usar as Contas Online do GNOME, adicione a conta nas Configurações do GNOME."

@@ -23,6 +23,8 @@ def _value(value):
 class GoaAuthProvider:
     """No credentials are written to disk by GTasks."""
 
+    available = False
+
     def _connection(self):
         return Gio.bus_get_sync(Gio.BusType.SESSION, None)
 
@@ -41,8 +43,10 @@ class GoaAuthProvider:
             )
             objects = reply.unpack()[0]
         except GLib.Error as error:
+            self.available = False
             raise GoaError(_("GNOME Online Accounts could not be accessed.")) from error
 
+        self.available = True
         accounts = []
         for path, interfaces in objects.items():
             info = interfaces.get(_ACCOUNT)

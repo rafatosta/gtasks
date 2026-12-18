@@ -65,10 +65,7 @@ when the dictionary is available on your system. Turn it on or off under
 
 ## Connect to Google Tasks
 
-Google Tasks integration is optional. It requires GNOME Online Accounts (GOA)
-to be installed and running on your host system; GOA is not included in the
-Flatpak. Without GOA, you can still create and manage local lists and tasks
-offline.
+Google Tasks integration is optional. You can use GNOME Online Accounts (GOA) on the host or browser sign-in when a desktop OAuth client is configured. You can always manage local lists and tasks offline.
 
 GTasks uses Google accounts added to GNOME **Online Accounts**. You authorize
 access in your system settings; you do not need to enter your Google password
@@ -87,6 +84,10 @@ to check for changes while it is open.
 If your account needs authorization again, check it in **Settings → Online
 Accounts**, then try refreshing. This integration requires GNOME Online Accounts
 and authorized access to Google Tasks.
+
+### Sign in with Google in your browser
+
+When a desktop OAuth client is configured, open **Preferences → Google Accounts → Sign in with Google**. Complete the consent screen in your default browser and return to GTasks. This option works without GNOME Online Accounts. A compatible system keyring is required. The Google account menu can also remove the locally stored browser credential. [OAuth configuration and testing](docs/google-browser-login.md).
 
 ### Use GTasks offline
 

@@ -772,3 +772,54 @@ msgstr ""
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr ""
+
+msgid "The system keyring is unavailable."
+msgstr ""
+
+msgid "Choose a valid Google desktop OAuth configuration."
+msgstr ""
+
+msgid "Google authorization failed. Connect the account again."
+msgstr ""
+
+msgid "Could not connect to Google."
+msgstr ""
+
+msgid "Return to GTasks to finish signing in."
+msgstr ""
+
+msgid "This Google sign-in request is invalid."
+msgstr ""
+
+msgid "Google sign-in was canceled or could not finish."
+msgstr ""
+
+msgid "Google browser sign-in is not configured."
+msgstr ""
+
+msgid "Allow Google Tasks access to connect the account."
+msgstr ""
+
+msgid "Google did not return a verified account identity."
+msgstr ""
+
+msgid "Google Accounts"
+msgstr ""
+
+msgid "Sign in with Google"
+msgstr ""
+
+msgid "Disconnect Google Account"
+msgstr ""
+
+msgid "Continue in your browser."
+msgstr ""
+
+msgid "Remove browser sign-in from this device?"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "For GNOME Online Accounts, add the account in GNOME Settings."
+msgstr ""

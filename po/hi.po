@@ -845,3 +845,54 @@ msgstr "Google Tasks में तारीख बदल गई है। री
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr "दोहराव के नियमों का स्थानीय भंडारण उपलब्ध नहीं है।"
+
+msgid "The system keyring is unavailable."
+msgstr "सिस्टम कीरिंग उपलब्ध नहीं है।"
+
+msgid "Choose a valid Google desktop OAuth configuration."
+msgstr "मान्य Google डेस्कटॉप OAuth कॉन्फ़िगरेशन इस्तेमाल करें।"
+
+msgid "Google authorization failed. Connect the account again."
+msgstr "Google प्राधिकरण विफल रहा। खाता फिर से जोड़ें।"
+
+msgid "Could not connect to Google."
+msgstr "Google से कनेक्ट नहीं हो सका।"
+
+msgid "Return to GTasks to finish signing in."
+msgstr "साइन इन पूरा करने के लिए GTasks पर लौटें।"
+
+msgid "This Google sign-in request is invalid."
+msgstr "यह Google साइन-इन अनुरोध अमान्य है।"
+
+msgid "Google sign-in was canceled or could not finish."
+msgstr "Google साइन-इन रद्द हुआ या पूरा नहीं हो सका।"
+
+msgid "Google browser sign-in is not configured."
+msgstr "ब्राउज़र से Google साइन-इन कॉन्फ़िगर नहीं है।"
+
+msgid "Allow Google Tasks access to connect the account."
+msgstr "खाता जोड़ने के लिए Google Tasks का ऐक्सेस दें।"
+
+msgid "Google did not return a verified account identity."
+msgstr "Google ने खाते की सत्यापित पहचान नहीं लौटाई।"
+
+msgid "Google Accounts"
+msgstr "Google खाते"
+
+msgid "Sign in with Google"
+msgstr "Google से साइन इन करें"
+
+msgid "Disconnect Google Account"
+msgstr "Google खाता डिस्कनेक्ट करें"
+
+msgid "Continue in your browser."
+msgstr "ब्राउज़र में जारी रखें।"
+
+msgid "Remove browser sign-in from this device?"
+msgstr "इस डिवाइस से ब्राउज़र साइन-इन हटाएँ?"
+
+msgid "Disconnect"
+msgstr "डिस्कनेक्ट करें"
+
+msgid "For GNOME Online Accounts, add the account in GNOME Settings."
+msgstr "GNOME ऑनलाइन खातों के लिए खाता GNOME सेटिंग्स में जोड़ें।"

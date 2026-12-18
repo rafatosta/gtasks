@@ -56,7 +56,7 @@ K.ApplicationWindow {
     Shortcut {
         sequence: "Ctrl+W"
         onActivated: {
-            for (let dialog of [restart, editor, preferences, shortcuts, about]) {
+            for (let dialog of [disconnectGoogle, googleAccounts, restart, editor, preferences, shortcuts, about]) {
                 if (dialog.opened) {
                     dialog.close();
                     return;
@@ -414,12 +414,67 @@ K.ApplicationWindow {
         }
     }
     C.Dialog {
+        id: googleAccounts
+        anchors.centerIn: parent
+        width: Math.min(win.width - 24, 420)
+        modal: true
+        title: backend.text("Google Accounts")
+        standardButtons: C.Dialog.Close
+        contentItem: ColumnLayout {
+            C.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                visible: backend.nativeLoginAvailable
+                text: backend.text("For GNOME Online Accounts, add the account in GNOME Settings.")
+            }
+            C.Button {
+                visible: backend.browserLoginAvailable
+                enabled: !backend.busy
+                text: backend.text("Sign in with Google")
+                onClicked: {
+                    win.showPassiveNotification(backend.text("Continue in your browser."));
+                    backend.connectGoogle();
+                }
+            }
+            C.ComboBox {
+                id: browserAccount
+                Layout.fillWidth: true
+                visible: count > 0
+                model: backend.browserAccounts
+                textRole: "email"
+                valueRole: "id"
+            }
+            C.Button {
+                visible: browserAccount.count > 0
+                enabled: browserAccount.currentIndex >= 0 && !backend.busy
+                text: backend.text("Disconnect Google Account")
+                onClicked: disconnectGoogle.open()
+            }
+        }
+    }
+    C.Dialog {
+        id: disconnectGoogle
+        width: Math.min(win.width - 24, 390)
+        anchors.centerIn: parent
+        modal: true
+        title: backend.text("Disconnect Google Account")
+        standardButtons: C.Dialog.Cancel | C.Dialog.Ok
+        C.Label { text: backend.text("Remove browser sign-in from this device?") }
+        onAccepted: backend.disconnectGoogle(browserAccount.currentValue)
+    }
+
+    C.Dialog {
         id: preferences
         anchors.centerIn: parent
         modal: true
         width: Math.min(win.width - 24, 420)
         title: backend.text("Preferences")
         ColumnLayout {
+            C.Button {
+                visible: backend.nativeLoginAvailable || backend.browserLoginAvailable || backend.browserAccounts.length > 0
+                text: backend.text("Google Accounts")
+                onClicked: googleAccounts.open()
+            }
             Repeater {
                 model: [["sync-on-startup", "Synchronize on Startup"], ["show-completed", "Show Completed Tasks"], ["restore-last-list", "Restore Last List"], ["spell-check-enabled", "Check Spelling"]]
                 C.CheckBox {

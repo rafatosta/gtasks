@@ -9,7 +9,8 @@
     "--socket=fallback-x11",
     "--device=dri",
     "--share=network",
-    "--talk-name=org.gnome.OnlineAccounts"
+    "--talk-name=org.gnome.OnlineAccounts",
+    "--talk-name=org.freedesktop.secrets"
   ],
   "modules": [
     {

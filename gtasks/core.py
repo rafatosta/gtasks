@@ -4,7 +4,8 @@ from pathlib import Path
 
 from gi.repository import Gio
 
-from gtasks.auth.goa import GoaAuthProvider
+from gtasks.auth.browser import BrowserAuthProvider
+from gtasks.auth.goa import GoaAuthProvider, GoaError
 from gtasks.controllers.task_controller import TaskController
 from gtasks.repositories.cache import RemoteTaskCache
 from gtasks.repositories.google import GoogleTasksRepository
@@ -28,11 +29,22 @@ def create_controller(dispatch, database: Path | None = None) -> TaskController:
     cache = RemoteTaskCache(database)
     auth = GoaAuthProvider()
 
+    browser = BrowserAuthProvider(database, lambda uri: Gio.AppInfo.launch_default_for_uri(uri, None))
+
+    def goa_accounts():
+        try:
+            return auth.list_accounts()
+        except GoaError:
+            return []
+
     def discover():
+        accounts = goa_accounts()
         return [
-            (account.source, account.identity, GoogleTasksRepository(account, auth))
-            for account in auth.list_accounts()
+            (account.source, account.identity, GoogleTasksRepository(account, provider))
+            for account, provider in browser.merge(accounts, auth)
         ]
 
-    registry = RepositoryRegistry({"local": storage}, discover_remote=discover, cache=cache)
-    return TaskController(TaskService(registry), dispatch=dispatch)
+    registry = RepositoryRegistry({"local": storage}, discover_remote=discover, cache=cache,
+                                  can_prune_missing=lambda: auth.available)
+    return TaskController(TaskService(registry), dispatch=dispatch, browser_auth=browser,
+                          goa_accounts=goa_accounts, native_auth_available=lambda: auth.available)

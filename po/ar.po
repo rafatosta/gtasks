@@ -837,3 +837,54 @@ msgstr "تغيّر تاريخ المهمة في Google Tasks. حدّث وحاو�
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr "التخزين المحلي لقواعد التكرار غير متاح."
+
+msgid "The system keyring is unavailable."
+msgstr "حلقة مفاتيح النظام غير متاحة."
+
+msgid "Choose a valid Google desktop OAuth configuration."
+msgstr "استخدم إعداد OAuth صالحًا لتطبيق سطح المكتب من Google."
+
+msgid "Google authorization failed. Connect the account again."
+msgstr "تعذّر تفويض Google. أعد ربط الحساب."
+
+msgid "Could not connect to Google."
+msgstr "تعذّر الاتصال بـ Google."
+
+msgid "Return to GTasks to finish signing in."
+msgstr "عُد إلى GTasks لإكمال تسجيل الدخول."
+
+msgid "This Google sign-in request is invalid."
+msgstr "طلب تسجيل الدخول إلى Google غير صالح."
+
+msgid "Google sign-in was canceled or could not finish."
+msgstr "أُلغي تسجيل الدخول إلى Google أو تعذّر إكماله."
+
+msgid "Google browser sign-in is not configured."
+msgstr "تسجيل الدخول إلى Google عبر المتصفح غير مهيّأ."
+
+msgid "Allow Google Tasks access to connect the account."
+msgstr "اسمح بالوصول إلى مهام Google لربط الحساب."
+
+msgid "Google did not return a verified account identity."
+msgstr "لم يُرجع Google هوية حساب مؤكدة."
+
+msgid "Google Accounts"
+msgstr "حسابات Google"
+
+msgid "Sign in with Google"
+msgstr "تسجيل الدخول باستخدام Google"
+
+msgid "Disconnect Google Account"
+msgstr "قطع اتصال حساب Google"
+
+msgid "Continue in your browser."
+msgstr "تابع في المتصفح."
+
+msgid "Remove browser sign-in from this device?"
+msgstr "هل تريد إزالة تسجيل الدخول عبر المتصفح من هذا الجهاز؟"
+
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+msgid "For GNOME Online Accounts, add the account in GNOME Settings."
+msgstr "لاستخدام حسابات GNOME عبر الإنترنت، أضف الحساب في إعدادات GNOME."

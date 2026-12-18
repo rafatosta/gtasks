@@ -145,7 +145,8 @@ class ListSidebar(Gtk.ScrolledWindow):
         local = self._new_group("local", _("On This Device"))
         sidebar.append(local)
 
-        google = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        google = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, visible=False)
+        self._google_section = google
         google_header = Gtk.Label(label="Google Tasks", xalign=0)
         google_header.add_css_class("heading")
         google.append(google_header)
@@ -177,7 +178,8 @@ class ListSidebar(Gtk.ScrolledWindow):
     def set_status(self, message: str) -> None:
         self._status.set_label(message)
 
-    def set_accounts(self, accounts: list[tuple[str, str]]) -> None:
+    def set_accounts(self, accounts: list[tuple[str, str]], *, native_available=False) -> None:
+        self._google_section.set_visible(bool(accounts) or native_available)
         self._updating = True
         for source_id in list(self._groups):
             if source_id != "local":
@@ -185,7 +187,7 @@ class ListSidebar(Gtk.ScrolledWindow):
         while child := self._accounts_box.get_first_child():
             self._accounts_box.remove(child)
 
-        if not accounts:
+        if not accounts and native_available:
             hint = Gtk.Label(
                 label=_("Add a Google account in Settings → Online Accounts."),
                 wrap_mode=Pango.WrapMode.WORD_CHAR,
