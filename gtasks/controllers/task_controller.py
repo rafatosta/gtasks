@@ -226,6 +226,14 @@ class TaskController:
                       task_list, task_id, title, notes, due, recurrence=recurrence),
                   on_success, on_error, source=task_list.source)
 
+    def reparent_draft_async(self, task_list, task_id, parent, on_success, on_error):
+        self._run(lambda: self._service.reparent_draft(task_list, task_id, parent),
+                  on_success, on_error, source=task_list.source)
+
+    def promote_draft_async(self, task_list, task_id, on_success, on_error):
+        self._run(lambda: self._service.promote_draft(task_list, task_id),
+                  on_success, on_error, source=task_list.source)
+
     def delete_task_async(self, task_list, task_id, on_success, on_error):
         self._run(lambda: self._service.delete_task(task_list, task_id),
                   on_success, on_error, source=task_list.source)

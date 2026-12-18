@@ -13,7 +13,9 @@ from gtasks.repositories.base import TaskRepository
 
 
 class GoogleTasksError(RuntimeError):
-    pass
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
 
 
 class GoogleTasksRepository(TaskRepository):
@@ -29,12 +31,16 @@ class GoogleTasksRepository(TaskRepository):
             url += "?" + urlencode(params)
 
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        try:
+            token = self._auth.get_access_token(self._account)
+        except RuntimeError as error:
+            raise GoogleTasksError(str(error), 401) from error
         request = Request(
             url,
             data=data,
             method=method,
             headers={
-                "Authorization": f"Bearer {self._auth.get_access_token(self._account)}",
+                "Authorization": f"Bearer {token}",
                 "Accept": "application/json",
                 "Content-Type": "application/json",
             },
@@ -56,7 +62,7 @@ class GoogleTasksRepository(TaskRepository):
                 message = _("The Google Tasks request limit has been reached. Try again later.")
             else:
                 message = _("Google Tasks error (HTTP {code}).").format(code=error.code)
-            raise GoogleTasksError(message) from None
+            raise GoogleTasksError(message, error.code) from None
         except (URLError, TimeoutError, OSError):
             raise GoogleTasksError(_("Could not connect to Google Tasks.")) from None
         except (ValueError, UnicodeDecodeError):
@@ -152,6 +158,16 @@ class GoogleTasksRepository(TaskRepository):
 
     def delete_task(self, list_id: str, task_id: str) -> None:
         self._request("DELETE", f"/lists/{quote(list_id, safe='')}/tasks/{quote(task_id, safe='')}")
+
+    def send_draft(self, draft: Task) -> Task:
+        payload = {"title": draft.title}
+        if draft.notes:
+            payload["notes"] = draft.notes
+        if draft.due:
+            payload["due"] = draft.due + "T00:00:00.000Z"
+        path = f"/lists/{quote(draft.list_id, safe='')}/tasks"
+        params = {"parent": draft.parent} if draft.parent else None
+        return self._task(self._request("POST", path, payload, params=params), draft.list_id)
 
     def create_subtask(self, list_id: str, parent: str, title: str) -> Task:
         item = self._request("POST", f"/lists/{quote(list_id, safe='')}/tasks",

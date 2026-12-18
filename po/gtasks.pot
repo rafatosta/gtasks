@@ -772,3 +772,33 @@ msgstr ""
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr ""
+
+msgid "Waiting to sync"
+msgstr ""
+
+msgid "Parent unavailable"
+msgstr ""
+
+msgid "Google rejected this draft"
+msgstr ""
+
+msgid "Upload unconfirmed — check Google Tasks"
+msgstr ""
+
+msgid "This draft may already exist in Google Tasks. Check there before making another copy."
+msgstr ""
+
+msgid "Synchronize this draft before completing it."
+msgstr ""
+
+msgid "Choose a synchronized top-level task."
+msgstr ""
+
+msgid "Send as Standalone Task"
+msgstr ""
+
+msgid "List unavailable"
+msgstr ""
+
+msgid "Choose a Parent Task"
+msgstr ""

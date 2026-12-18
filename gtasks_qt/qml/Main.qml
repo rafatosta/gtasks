@@ -212,6 +212,7 @@ K.ApplicationWindow {
                         width: ListView.view.width
                         C.CheckBox {
                             checked: modelData.completed
+                            enabled: !modelData.pending
                             Accessible.name: modelData.title
                             onClicked: backend.apply("complete", {
                                 id: modelData.id,
@@ -240,7 +241,7 @@ K.ApplicationWindow {
                                 menu.popup()
                             TapHandler {
                                 onSingleTapped: menu.popup()
-                                onDoubleTapped: win.edit("edit", modelData)
+                                onDoubleTapped: if (modelData.pending !== "unconfirmed") win.edit("edit", modelData)
                             }
                         }
                         IconButton {
@@ -251,6 +252,7 @@ K.ApplicationWindow {
                                 id: menu
                                 C.MenuItem {
                                     text: backend.text("Edit Task")
+                                    enabled: modelData.pending !== "unconfirmed"
                                     onTriggered: win.edit("edit", modelData)
                                 }
                                 C.MenuItem {
@@ -259,11 +261,24 @@ K.ApplicationWindow {
                                 }
                                 C.MenuItem {
                                     text: backend.text("Add Subtask")
+                                    enabled: !modelData.parent && !modelData.pending && !modelData.assigned
                                     onTriggered: win.edit("subtask", modelData)
                                 }
                                 C.MenuItem {
                                     text: backend.text("Move Task")
+                                    enabled: modelData.pending !== "unconfirmed"
                                     onTriggered: win.edit("move", modelData)
+                                }
+                                C.MenuItem {
+                                    text: backend.text("Choose a Parent Task")
+                                    visible: !!modelData.parent && !!modelData.pending && modelData.pending !== "unconfirmed"
+                                    enabled: backend.tasks.some(task => !task.pending && !task.parent && !task.assigned)
+                                    onTriggered: win.edit("reparent", modelData)
+                                }
+                                C.MenuItem {
+                                    text: backend.text("Send as Standalone Task")
+                                    visible: !!modelData.parent && !!modelData.pending && modelData.pending !== "unconfirmed"
+                                    onTriggered: backend.apply("promote", {id: modelData.id})
                                 }
                                 C.MenuItem {
                                     text: backend.text("Delete Task")
@@ -282,7 +297,7 @@ K.ApplicationWindow {
         anchors.centerIn: parent
         modal: true
         width: Math.min(win.width - 24, 420)
-        title: backend.text(({edit:"Edit Task",createList:"Create List",renameList:"Edit List",deleteList:"Delete List",delete:"Delete Task",subtask:"Add Subtask",move:"Move Task"})[operation] || "Add Task")
+        title: backend.text(({edit:"Edit Task",createList:"Create List",renameList:"Edit List",deleteList:"Delete List",delete:"Delete Task",subtask:"Add Subtask",move:"Move Task",reparent:"Choose a Parent Task"})[operation] || "Add Task")
         contentHeight: editorFields.implicitHeight
         contentItem: ColumnLayout {
             id: editorFields
@@ -298,7 +313,7 @@ K.ApplicationWindow {
                 id: entry
                 objectName: "titleEntry"
                 Layout.fillWidth: true
-                visible: !operation.startsWith("delete") && operation !== "move"
+                visible: !operation.startsWith("delete") && operation !== "move" && operation !== "reparent"
                 placeholderText: backend.text("Title")
             }
             C.Label { visible: notes.visible; text: backend.text("Details") }
@@ -380,16 +395,16 @@ K.ApplicationWindow {
             C.ComboBox {
                 id: repeatRule
                 property var rules: ["", "daily", "weekly", "monthly", "yearly"]
-                visible: operation === "edit" && !record.assigned && !record.parent && !record.completed
+                visible: operation === "edit" && !record.pending && !record.assigned && !record.parent && !record.completed
                 model: backend.repeatLabels()
                 Accessible.name: backend.text("Repeat")
             }
             C.ComboBox {
                 id: destination
-                visible: operation === "move"
-                textRole: "name"
+                visible: operation === "move" || operation === "reparent"
+                textRole: operation === "reparent" ? "title" : "name"
                 valueRole: "id"
-                model: (backend.sources.find(x => x.source === backend.selected.source)?.lists || []).filter(x => x.id !== backend.selected.id)
+                model: operation === "reparent" ? backend.tasks.filter(task => !task.pending && !task.parent && !task.assigned) : (backend.sources.find(x => x.source === backend.selected.source)?.lists || []).filter(x => x.id !== backend.selected.id)
             }
             RowLayout {
                 C.Button {

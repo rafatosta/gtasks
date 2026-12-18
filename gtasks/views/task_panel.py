@@ -156,6 +156,7 @@ class TaskPanel(Gtk.Box):
         row.set_subtitle(task_subtitle(task, by_id))
         row.set_subtitle_lines(2)
         check = Gtk.CheckButton(active=task.completed)
+        check.set_sensitive(not task.pending)
         check.set_valign(Gtk.Align.CENTER)
         check.set_tooltip_text(_("Mark as Incomplete") if task.completed else _("Complete Task"))
         check.update_property([Gtk.AccessibleProperty.LABEL], [task.title])
@@ -174,12 +175,17 @@ class TaskPanel(Gtk.Box):
                                   (_("Copy Task"), "copy"),
                                   (_("Add Subtask"), "subtask"),
                                   (_("Move to Another List"), "move"),
+                                  (_("Choose a Parent Task"), "reparent"),
+                                  (_("Send as Standalone Task"), "promote"),
                                   (_("Delete Task"), "delete")):
+                if action in ("promote", "reparent") and (not task.pending or not task.parent):
+                    continue
                 button = Gtk.Button(label=label)
                 button.add_css_class("flat")
                 if action == "delete":
                     button.add_css_class("destructive-action")
-                if action == "subtask" and (task.assigned or task.parent):
+                if ((action == "subtask" and (task.assigned or task.parent or task.pending))
+                        or (task.pending == "unconfirmed" and action in ("edit", "move", "promote", "reparent"))):
                     button.set_sensitive(False)
                 def activate(_button, item=task, name=action, popover=popup):
                     popover.popdown()
@@ -227,7 +233,8 @@ class TaskPanel(Gtk.Box):
                 return
             if count == 2:
                 menu.popdown()
-                self._on_task_action(task, "edit")
+                if task.pending != "unconfirmed":
+                    self._on_task_action(task, "edit")
             elif count == 1:
                 def open_menu():
                     nonlocal pending

@@ -153,6 +153,10 @@ class Backend(QObject):
         self.changed.emit()
         self.message.emit(operation_error(error))
 
+    def sync_error(self, error):
+        self.reload()
+        self.error(error)
+
     def present_tasks(self, tasks):
         active, completed = partition_tasks(tasks)
         by_id = {item.id: item for item in tasks}
@@ -196,7 +200,7 @@ class Backend(QObject):
             self.accounts = accounts
             self.reload()
             for source, _name in accounts if synchronize else ():
-                self.ctrl.sync_account_async(source, self.reload, self.reload, self.error)
+                self.ctrl.sync_account_async(source, self.reload, self.reload, self.sync_error)
         self.ctrl.discover_remote_async(found, self.error)
 
     @Slot(str, str)
@@ -251,6 +255,8 @@ class Backend(QObject):
             operations = {
                 "create": (self.ctrl.create_task_async, (title,)),
                 "delete": (self.ctrl.delete_task_async, (task_id,)),
+                "reparent": (self.ctrl.reparent_draft_async, (task_id, data.get("destination"))),
+                "promote": (self.ctrl.promote_draft_async, (task_id,)),
                 "complete": (self.ctrl.set_completed_async, (task_id, data.get("completed"))),
                 "subtask": (self.ctrl.create_subtask_async, (task_id, title)),
             }

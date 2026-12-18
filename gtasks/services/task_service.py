@@ -5,6 +5,7 @@ from dataclasses import replace
 from contextlib import ExitStack
 
 from gtasks.i18n import _
+from gtasks.repositories.google import GoogleTasksError, GoogleTasksRepository
 from gtasks.recurrence import edit_recurrence, next_occurrence_due
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
@@ -113,6 +114,7 @@ class TaskService:
                         continue
                     tasks = self.get_tasks(task_list)
                     self._repositories.cache_tasks(task_list, tasks)
+                    self._send_drafts(task_list, tasks)
             except Exception as error:
                 # One unavailable list must not block the others.
                 if first_error is None:
@@ -121,6 +123,30 @@ class TaskService:
                 on_progress(task_list)
         if first_error is not None:
             raise first_error
+
+    def _send_drafts(self, task_list, tasks):
+        outbox = self._repositories.outbox
+        repository = self._repositories.resolve(task_list.source)
+        if outbox is None or not isinstance(repository, GoogleTasksRepository):
+            return
+        parents = {task.id for task in tasks if not task.parent and not task.assigned}
+        for draft in outbox.tasks(task_list):
+            if draft.pending in ("unconfirmed", "rejected"):
+                continue
+            if draft.parent and draft.parent not in parents:
+                outbox.state(task_list, draft.id, "missing-parent")
+                continue
+            if not outbox.state(task_list, draft.id, "unconfirmed"):
+                continue
+            try:
+                sent = repository.send_draft(draft)
+            except GoogleTasksError as error:
+                if error.status in (401, 403, 429):
+                    outbox.rejected(task_list, draft.id, "queued")
+                elif error.status in (400, 404):
+                    outbox.rejected(task_list, draft.id, "rejected")
+                raise
+            self._repositories.confirm_draft(task_list, draft.id, sent)
 
     def get_tasks(self, task_list: TaskList) -> list[Task]:
         return self._repositories.resolve(task_list.source).list_tasks(task_list.id)
@@ -141,6 +167,8 @@ class TaskService:
             return self._repositories.resolve("local").set_completed(
                 task_list.id, task_id, completed
             )
+        if task_id.startswith("offline:"):
+            raise ValueError(_("Synchronize this draft before completing it."))
         with self._list_lock(task_list):
             repository = self._repositories.resolve(task_list.source)
             rule, anchor = self._repositories.recurrence(task_list, task_id)
@@ -179,6 +207,8 @@ class TaskService:
             except (ValueError, TypeError):
                 raise ValueError(_("Choose a valid date.")) from None
         with self._list_lock(task_list):
+            if task_id.startswith("offline:"):
+                return self._repositories.outbox.edit(task_list, task_id, title, notes, due)
             repository = self._repositories.resolve(task_list.source)
             if task_list.source == "local":
                 options = {} if recurrence is None else {"recurrence": recurrence}
@@ -199,6 +229,9 @@ class TaskService:
 
     def delete_task(self, task_list: TaskList, task_id: str) -> None:
         with self._list_lock(task_list):
+            if task_id.startswith("offline:"):
+                self._repositories.outbox.discard(task_list, task_id)
+                return
             self._repositories.resolve(task_list.source).delete_task(task_list.id, task_id)
             if task_list.source != "local":
                 self._repositories.set_recurrence(task_list, task_id, "", None)
@@ -207,12 +240,35 @@ class TaskService:
     def create_subtask(self, task_list: TaskList, parent: str, title: str) -> Task:
         title = self._validate_title(title)
         with self._list_lock(task_list):
-            task = self._repositories.resolve(task_list.source).create_subtask(
-                task_list.id, parent, title
-            )
+            outbox = self._repositories.outbox
+            repository = self._repositories.resolve(task_list.source)
+            if outbox is not None and isinstance(repository, GoogleTasksRepository):
+                if not any(task.id == parent and not task.parent and not task.assigned and not task.pending
+                           for task in self.cached_tasks(task_list) or []):
+                    raise ValueError(_("Choose a synchronized top-level task."))
+                draft = outbox.enqueue(task_list, parent, title)
+                try:
+                    tasks = self.get_tasks(task_list)
+                    self._repositories.cache_tasks(task_list, tasks)
+                    self._send_drafts(task_list, tasks)
+                except GoogleTasksError:
+                    pass
+                return draft
+            task = repository.create_subtask(task_list.id, parent, title)
             if task_list.source != "local":
                 self._repositories.cache_created_task(task_list, task)
             return task
+
+    def reparent_draft(self, task_list, task_id, parent):
+        with self._list_lock(task_list):
+            if not any(task.id == parent and not task.parent and not task.assigned and not task.pending
+                       for task in self.cached_tasks(task_list) or []):
+                raise ValueError(_("Choose a synchronized top-level task."))
+            return self._repositories.outbox.relocate(task_list, task_id, task_list, parent)
+
+    def promote_draft(self, task_list, task_id):
+        with self._list_lock(task_list):
+            return self._repositories.outbox.relocate(task_list, task_id, task_list)
 
     def move_task(self, task_list: TaskList, task_id: str, destination: TaskList) -> Task:
         if destination.source != task_list.source or destination.id == task_list.id:
@@ -220,6 +276,8 @@ class TaskService:
         with self._source_lock(task_list.source), ExitStack() as stack:
             for item in sorted((task_list, destination), key=lambda item: item.id):
                 stack.enter_context(self._list_lock(item))
+            if task_id.startswith("offline:"):
+                return self._repositories.outbox.relocate(task_list, task_id, destination)
             repository = self._repositories.resolve(task_list.source)
             moved = repository.move_task(task_list.id, task_id, destination.id)
             if task_list.source != "local":

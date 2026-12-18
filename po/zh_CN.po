@@ -806,3 +806,33 @@ msgstr "任务日期已在 Google Tasks 中更改。请刷新后重试。"
 
 msgid "Local storage for repeat rules is unavailable."
 msgstr "无法访问本地重复规则存储。"
+
+msgid "Waiting to sync"
+msgstr "等待同步"
+
+msgid "Parent unavailable"
+msgstr "父任务不可用"
+
+msgid "Google rejected this draft"
+msgstr "Google 拒绝了此草稿"
+
+msgid "Upload unconfirmed — check Google Tasks"
+msgstr "上传未确认，请检查 Google Tasks"
+
+msgid "This draft may already exist in Google Tasks. Check there before making another copy."
+msgstr "此草稿可能已存在于 Google Tasks 中，请先检查再创建副本。"
+
+msgid "Synchronize this draft before completing it."
+msgstr "请先同步此草稿再完成它。"
+
+msgid "Choose a synchronized top-level task."
+msgstr "请选择已同步的顶层任务。"
+
+msgid "Send as Standalone Task"
+msgstr "作为独立任务发送"
+
+msgid "List unavailable"
+msgstr "列表不可用"
+
+msgid "Choose a Parent Task"
+msgstr "选择父任务"
