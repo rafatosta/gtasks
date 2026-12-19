@@ -197,8 +197,9 @@ def launch(argv):
     from gtasks.core import create_settings
 
     settings = create_settings()
-    wanted = preferred_interface(settings.get_string("interface"),
-                                 os.environ.get("XDG_CURRENT_DESKTOP", ""))
+    # Development runs choose the interface without touching the saved preference.
+    preference = os.environ.get("GTASKS_INTERFACE") or settings.get_string("interface")
+    wanted = preferred_interface(preference, os.environ.get("XDG_CURRENT_DESKTOP", ""))
     if wanted == "qt":
         extension, reason = discover_extension()
         if extension is None:
@@ -222,4 +223,6 @@ def launch(argv):
 def _restart():
     # Replace this process only after the former GUI has fully shut down.
     # orig_argv preserves interpreter flags and both script and -m entry points.
+    # A switch made in the preferences wins over the interface forced at launch.
+    os.environ.pop("GTASKS_INTERFACE", None)
     os.execv(sys.executable, [sys.executable, *sys.orig_argv[1:]])

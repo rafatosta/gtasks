@@ -52,6 +52,37 @@ is not installed`, use **Rebuild Project** e execute novamente. A instalação
 Meson compila os esquemas GSettings no prefixo do aplicativo (`/app` no Flatpak).
 Não é necessário apagar preferências ou dados.
 
+No Builder, **Run Project** abre sempre o GTK, mesmo no Plasma, e registra
+`Using GTK: /app/extensions/kde/frontend-api.json is missing`. O Builder executa
+só o aplicativo principal, e a interface KDE é uma extensão Flatpak separada que
+ele não compila nem monta. Para testar a interface do Plasma, use o VS Code ou o
+script abaixo.
+
+## Executar pelo VS Code (F5) ou pelo terminal
+
+`.vscode/launch.json` oferece quatro configurações em **Run and Debug**, todas
+por meio de `scripts/dev-run.sh`. Cada uma pergunta a interface: automática
+(segue a sessão), GNOME (GTK) ou Plasma (Kirigami). A interface escolhida vale até
+uma troca feita nas Preferências e não altera a preferência salva.
+
+| Configuração | Comando | Uso |
+| --- | --- | --- |
+| Executar a cópia local (sem Flatpak) | `./scripts/dev-run.sh native qt` | O mais rápido para mexer no QML. Usa o Python, o GTK e o Kirigami do sistema. |
+| Pré-visualizar o Flatpak sem instalar | `./scripts/dev-run.sh preview qt` | Compila a cópia local no sandbox e usa a interface KDE já instalada. |
+| Executar o Flatpak instalado | `./scripts/dev-run.sh run qt` | Abre o ramo `master` instalado pelo script. |
+| Instalar o Flatpak | `./scripts/dev-run.sh install all` | Instala o aplicativo local e depois a extensão KDE, que depende dele. |
+
+No Fedora, o modo `native` precisa de:
+
+```sh
+sudo dnf install python3-gobject gtk4 libadwaita gtksourceview5 libspelling python3-enchant \
+    python3-pyside6 kf6-kirigami kf6-kirigami-addons kf6-qqc2-desktop-style
+```
+
+O GTasks mantém uma única instância. Feche a janela aberta antes de usar o script.
+Os modos Flatpak guardam os dados em `~/.var/app/io.github.rafatosta.gtasks`.
+O modo `native` usa `~/.local/share/gtasks` e as preferências do dconf.
+
 ## Construir e executar o Flatpak
 
 ```sh
