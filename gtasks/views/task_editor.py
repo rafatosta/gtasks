@@ -21,7 +21,7 @@ def create_task_editor(
     toolbar = Adw.ToolbarView()
     header = Adw.HeaderBar(show_start_title_buttons=False, show_end_title_buttons=False)
     cancel = Gtk.Button(label=_("Cancel"))
-    cancel.connect("clicked", lambda _button: dialog.close())
+    cancel.connect("clicked", lambda btn: (d := btn.get_ancestor(Adw.Dialog)) and d.close())
     header.pack_start(cancel)
     save = Gtk.Button(label=_("Save"))
     save.add_css_class("suggested-action")
@@ -64,21 +64,35 @@ def create_task_editor(
     date_button = Gtk.MenuButton(popover=popover, hexpand=True)
     date_button.set_sensitive(enabled.get_active())
 
+    calendar_ref = calendar.weak_ref()
+    date_button_ref = date_button.weak_ref()
+    enabled_ref = enabled.weak_ref()
+
     def update_date(*_args):
-        date_button.set_label(calendar.get_date().format("%x"))
+        cal = calendar_ref()
+        btn = date_button_ref()
+        if cal is not None and btn is not None:
+            btn.set_label(cal.get_date().format("%x"))
 
     calendar.connect("day-selected", update_date)
     update_date()
-    enabled.connect("notify::active", lambda *_: date_button.set_sensitive(enabled.get_active()))
+    def toggle_date(switch, _param):
+        btn = date_button_ref()
+        if btn is not None:
+            btn.set_sensitive(switch.get_active())
+    enabled.connect("notify::active", toggle_date)
     dates = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
     dates.set_margin_top(8)
     dates.append(date_button)
     for label, offset in ((_("Today"), 0), (_("Tomorrow"), 1)):
         button = Gtk.Button(label=label)
         def choose(_button, days=offset):
-            day = date.today() + timedelta(days=days)
-            calendar.select_day(GLib.DateTime.new_from_iso8601(day.isoformat() + "T12:00:00Z", None))
-            enabled.set_active(True)
+            cal = calendar_ref()
+            sw = enabled_ref()
+            if cal is not None and sw is not None:
+                day = date.today() + timedelta(days=days)
+                cal.select_day(GLib.DateTime.new_from_iso8601(day.isoformat() + "T12:00:00Z", None))
+                sw.set_active(True)
         button.connect("clicked", choose)
         dates.append(button)
     date_group.add(dates)
@@ -98,14 +112,29 @@ def create_task_editor(
     toolbar.set_content(scroll)
     dialog.set_child(toolbar)
 
+    dialog_ref = dialog.weak_ref()
+    toolbar_ref = toolbar.weak_ref()
+    title_ref = title.weak_ref()
+    notes_ref = notes.weak_ref()
+    save_ref = save.weak_ref()
+    error_ref = error_label.weak_ref()
+    repeat_ref = repeat.weak_ref() if repeat is not None else None
+
     def validate(*_args):
-        needs_date = repeat is not None and repeat.get_selected() > 0
-        save.set_sensitive(bool(title.get_text().strip()) and (not needs_date or enabled.get_active()))
-        if needs_date and not enabled.get_active():
-            error_label.set_text(_("Set a date before repeating a task."))
-            error_label.set_visible(True)
+        title_row = title_ref()
+        save_btn = save_ref()
+        sw = enabled_ref()
+        err = error_ref()
+        rep = repeat_ref() if repeat_ref is not None else None
+        if None in (title_row, save_btn, sw, err):
+            return
+        needs_date = rep is not None and rep.get_selected() > 0
+        save_btn.set_sensitive(bool(title_row.get_text().strip()) and (not needs_date or sw.get_active()))
+        if needs_date and not sw.get_active():
+            err.set_text(_("Set a date before repeating a task."))
+            err.set_visible(True)
         else:
-            error_label.set_visible(False)
+            err.set_visible(False)
     title.connect("changed", validate)
     enabled.connect("notify::active", validate)
     if repeat is not None:
@@ -113,21 +142,38 @@ def create_task_editor(
     validate()
 
     def submit(_button):
-        buffer = notes.get_buffer()
+        dlg = dialog_ref()
+        tb = toolbar_ref()
+        title_row = title_ref()
+        notes_view = notes_ref()
+        cal = calendar_ref()
+        sw = enabled_ref()
+        if None in (dlg, tb, title_row, notes_view, cal, sw):
+            return
+        rep = repeat_ref() if repeat_ref is not None else None
+        buffer = notes_view.get_buffer()
         text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
-        due = calendar.get_date().format("%Y-%m-%d") if enabled.get_active() else None
-        toolbar.set_sensitive(False)
-        dialog.set_can_close(False)
+        due = cal.get_date().format("%Y-%m-%d") if sw.get_active() else None
+        tb.set_sensitive(False)
+        dlg.set_can_close(False)
         def succeeded(_result):
-            dialog.set_can_close(True)
-            dialog.close()
+            target_dlg = dialog_ref()
+            if target_dlg is not None:
+                target_dlg.set_can_close(True)
+                target_dlg.close()
         def failed(error):
-            dialog.set_can_close(True)
-            toolbar.set_sensitive(True)
-            error_label.set_label(str(error) if isinstance(error, (ValueError, RuntimeError))
-                                  else _("The task could not be saved. Try again."))
-            error_label.set_visible(True)
-        rule = RULES[repeat.get_selected()] if repeat is not None else None
-        on_save(title.get_text(), None if task.assigned else text, due, rule, succeeded, failed)
+            target_dlg = dialog_ref()
+            target_tb = toolbar_ref()
+            target_err = error_ref()
+            if target_dlg is not None:
+                target_dlg.set_can_close(True)
+            if target_tb is not None:
+                target_tb.set_sensitive(True)
+            if target_err is not None:
+                target_err.set_label(str(error) if isinstance(error, (ValueError, RuntimeError))
+                                     else _("The task could not be saved. Try again."))
+                target_err.set_visible(True)
+        rule = RULES[rep.get_selected()] if rep is not None else None
+        on_save(title_row.get_text(), None if task.assigned else text, due, rule, succeeded, failed)
     save.connect("clicked", submit)
     return dialog

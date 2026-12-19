@@ -278,10 +278,16 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.set_response_appearance("create", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("create")
         dialog.set_close_response("cancel")
-        entry.connect("changed", lambda widget: dialog.set_response_enabled(
+        dialog_ref = dialog.weak_ref()
+        entry_ref = entry.weak_ref()
+        entry.connect("changed", lambda widget: (d := dialog_ref()) and d.set_response_enabled(
             "create", bool(widget.get_text().strip())
         ))
-        dialog.connect("response", self._create_list, entry, source)
+        def responded(dlg, response):
+            widget = entry_ref()
+            if widget is not None:
+                self._create_list(dlg, response, widget, source)
+        dialog.connect("response", responded)
         dialog.present(self)
 
     def _create_list(
@@ -310,15 +316,18 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.set_default_response("save")
         dialog.set_close_response("cancel")
         dialog.set_response_enabled("save", bool(entry.get_text().strip()))
-        entry.connect("changed", lambda widget: dialog.set_response_enabled(
+        dialog_ref = dialog.weak_ref()
+        entry_ref = entry.weak_ref()
+        entry.connect("changed", lambda widget: (d := dialog_ref()) and d.set_response_enabled(
             "save", bool(widget.get_text().strip())
         ))
 
         def responded(_dialog, response):
-            if response == "save":
+            widget = entry_ref()
+            if response == "save" and widget is not None:
                 self._request(
                     lambda success, error: self._controller.rename_list_async(
-                        task_list, entry.get_text(), success, error
+                        task_list, widget.get_text(), success, error
                     ),
                     lambda _updated: self._refresh_lists(),
                     _("Saving list…"),
@@ -449,14 +458,17 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.set_default_response("create")
             dialog.set_close_response("cancel")
             dialog.set_response_enabled("create", False)
-            entry.connect("changed", lambda widget: dialog.set_response_enabled(
+            dialog_ref = dialog.weak_ref()
+            entry_ref = entry.weak_ref()
+            entry.connect("changed", lambda widget: (d := dialog_ref()) and d.set_response_enabled(
                 "create", bool(widget.get_text().strip())
             ))
             def create(_dialog, response):
-                if response == "create":
+                widget = entry_ref()
+                if response == "create" and widget is not None:
                     self._request(
                         lambda success, error: self._controller.create_subtask_async(
-                            selected, task.id, entry.get_text(), success, error
+                            selected, task.id, widget.get_text(), success, error
                         ), lambda _result: self._refresh_tasks(), _("Creating subtask…"),
                     )
             dialog.connect("response", create)
@@ -476,11 +488,14 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.add_response("save", _("Save"))
             dialog.set_close_response("cancel")
 
+            choice_ref = choice.weak_ref()
+
             def reparent(_dialog, response):
-                if response == "save":
+                combo = choice_ref()
+                if response == "save" and combo is not None:
                     self._request(
                         lambda success, error: self._controller.reparent_draft_async(
-                            selected, task.id, parents[choice.get_selected()].id, success, error
+                            selected, task.id, parents[combo.get_selected()].id, success, error
                         ), lambda _result: self._refresh_tasks(), _("Updating task…"),
                     )
             dialog.connect("response", reparent)
@@ -506,11 +521,13 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.set_response_appearance("move", Adw.ResponseAppearance.SUGGESTED)
             dialog.set_default_response("move")
             dialog.set_close_response("cancel")
+            choice_ref = choice.weak_ref()
             def move(_dialog, response):
-                if response == "move":
+                combo = choice_ref()
+                if response == "move" and combo is not None:
                     self._request(
                         lambda success, error: self._controller.move_task_async(
-                            selected, task.id, lists[choice.get_selected()], success, error
+                            selected, task.id, lists[combo.get_selected()], success, error
                         ), lambda _result: self._refresh_tasks(), _("Moving task…"),
                     )
             dialog.connect("response", move)
