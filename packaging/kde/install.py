@@ -45,6 +45,39 @@ for catalog in ("kirigami-addons6.mo", "libkirigami6_qt.qm"):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
 
+# The GNOME runtime's Adwaita theme lacks KDE icon names such as configure or
+# help-about, so ship the Breeze icons used by our QML and by Kirigami itself.
+# The application uses Breeze outside Plasma (gtasks_qt.application).
+KIRIGAMI_ICONS = {
+    "application-menu", "applications-development", "arrow-down", "arrow-left", "arrow-right", "arrow-up",
+    "checkmark", "clock", "computer", "dialog-close", "donate", "edit-clear", "edit-copy", "emblem-error",
+    "emblem-information", "emblem-warning", "get-hot-new-stuff", "globe", "go-down", "go-next", "go-previous",
+    "go-up", "help-contents", "im", "internet-services", "l10n", "license", "mail-sent", "open-link",
+    "search", "tools-report-bug", "unknown", "user", "view-calendar", "window-close",
+}
+names = set(KIRIGAMI_ICONS)
+for qml_file in Path("gtasks_qt/qml").glob("*.qml"):
+    for line in qml_file.read_text().splitlines():
+        if re.search(r"\bicon(\.name|Name)?\s*:|\bsource\s*:", line):
+            names.update(re.findall(r'"([a-z0-9-]+)"', line))
+names |= {f"{name}-symbolic" for name in names}
+icons = Path("/usr/share/icons")
+for theme in ("breeze", "breeze-dark"):
+    if not (icons / theme / "index.theme").is_file():
+        raise RuntimeError(f"The SDK has no {theme} icon theme")
+    target = root / "share/icons" / theme
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(icons / theme / "index.theme", target / "index.theme")
+    for path in (icons / theme).rglob("*"):
+        if path.suffix in (".svg", ".png") and path.stem in names and path.exists():
+            destination = target / path.relative_to(icons / theme)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, destination)
+for notice in Path("/usr/share/licenses").glob("breeze-icons*/*"):
+    destination = root / "share/licenses/breeze-icons" / notice.name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(notice, destination)
+
 # ldd resolves the transitive graph against the same SDK as the QML plugins.
 # The GNOME runtime provides glibc, the graphics stack and the Freedesktop base.
 for obj in list(root.rglob("*.so*")):

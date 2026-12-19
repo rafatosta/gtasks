@@ -34,6 +34,20 @@ class SelectionTests(unittest.TestCase):
             settings.sync.assert_called_once()
 
     @unittest.skipUnless(os.getenv("GTASKS_TEST_QT"), "Requires Qt and Kirigami")
+    def test_breeze_icons_outside_plasma(self):
+        from gtasks_qt import application
+        for theme, desktop, dark, expected in [("Adwaita", "GNOME", False, "breeze"),
+                                               ("", "KDE", True, "breeze-dark"),
+                                               ("Papirus", "KDE", False, None)]:
+            with patch.object(application, "QIcon") as icon:
+                application.use_breeze_icons(theme, desktop, dark)
+                icon.setFallbackThemeName.assert_called_once_with("breeze-dark" if dark else "breeze")
+                if expected:
+                    icon.setThemeName.assert_called_once_with(expected)
+                else:
+                    icon.setThemeName.assert_not_called()
+
+    @unittest.skipUnless(os.getenv("GTASKS_TEST_QT"), "Requires Qt and Kirigami")
     def test_qml_startup_and_exit(self):
         subprocess.run([sys.executable, "-c",
                         "import runpy; runpy.run_path('tests/qt_window_session.py', run_name='__main__')"],

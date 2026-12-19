@@ -322,6 +322,19 @@ class Backend(QObject):
         return outcome
 
 
+def use_breeze_icons(theme, desktop, dark):
+    """Use Breeze for the KDE icon names outside Plasma.
+
+    Outside Plasma the theme is usually Adwaita, which lacks names such as
+    configure or help-about. The KDE extension ships the Breeze icons the
+    interface uses, so they also show on GNOME and in the Flatpak sandbox.
+    """
+    breeze = "breeze-dark" if dark else "breeze"
+    QIcon.setFallbackThemeName(breeze)
+    if not theme or "KDE" not in desktop.upper().split(":"):
+        QIcon.setThemeName(breeze)
+
+
 def run(argv, ready):
     qml_dirs = [Path(path) for path in os.environ.get("QML_IMPORT_PATH", "").split(os.pathsep) if path]
     qml_dirs.append(Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.QmlImportsPath)))
@@ -338,9 +351,8 @@ def run(argv, ready):
         if icons.is_dir() and str(icons) not in icon_paths:
             icon_paths.append(str(icons))
     QIcon.setThemeSearchPaths(icon_paths)
-    QIcon.setFallbackThemeName("Adwaita")
-    if not QIcon.themeName():
-        QIcon.setThemeName("breeze")
+    use_breeze_icons(QIcon.themeName(), os.environ.get("XDG_CURRENT_DESKTOP", ""),
+                     app.styleHints().colorScheme() == Qt.ColorScheme.Dark)
     app.setApplicationName("GTasks")
     app.setDesktopFileName(APP_ID)
     app.setWindowIcon(QIcon.fromTheme(APP_ID))
