@@ -24,8 +24,8 @@ def _create_adapter(buffer, settings):
         settings.bind("spelling-language", adapter, "language", Gio.SettingsBindFlags.GET)
         if language and not supported(adapter.get_language()):
             adapter.set_language(language)
-        def remember_language(*_args):
-            code = adapter.get_language()
+        def remember_language(adapter_obj, _param):
+            code = adapter_obj.get_language()
             if supported(code):
                 settings.set_string("spelling-language", code)
         adapter.connect("notify::language", remember_language)
@@ -55,11 +55,17 @@ def create_details_view(text: str, settings: Gio.Settings | None = None) -> Gtk.
         event = controller.get_current_event()
         if count != 1 or event is None or not event.triggers_context_menu():
             return
-        if not buffer.get_has_selection():
-            bx, by = view.window_to_buffer_coords(Gtk.TextWindowType.WIDGET, int(x), int(y))
-            _found, iterator = view.get_iter_at_location(bx, by)
-            buffer.place_cursor(iterator)
-        adapter.update_corrections()
+        target = controller.get_widget()
+        if target is None:
+            return
+        buf = target.get_buffer()
+        if not buf.get_has_selection():
+            bx, by = target.window_to_buffer_coords(Gtk.TextWindowType.WIDGET, int(x), int(y))
+            _found, iterator = target.get_iter_at_location(bx, by)
+            buf.place_cursor(iterator)
+        spelling_adapter = getattr(target, "_spelling_adapter", None)
+        if spelling_adapter is not None:
+            spelling_adapter.update_corrections()
     gesture.connect("pressed", context_pressed)
     view.add_controller(gesture)
     # Retain the adapter for the buffer's lifetime, including asynchronous checks.
@@ -95,20 +101,30 @@ def attach_entry_spellcheck(editable, settings: Gio.Settings | None = None) -> N
     updating = False
     action_depth = 0
     paint_pending = None
+    editable_ref = editable.weak_ref()
+    text_ref = text_widget.weak_ref()
+    buffer_ref = buffer.weak_ref()
+    adapter_ref = adapter.weak_ref()
 
     def paint():
         nonlocal paint_pending
         paint_pending = None
+        ed = editable_ref()
+        tw = text_ref()
+        buf = buffer_ref()
+        adp = adapter_ref()
+        if ed is None or tw is None or buf is None or adp is None:
+            return GLib.SOURCE_REMOVE
         attributes = original_attributes.copy() if original_attributes else Pango.AttrList()
-        value = editable.get_text()
-        if adapter.get_enabled():
-            iterator = buffer.get_start_iter()
-            tag = adapter.get_tag()
+        value = ed.get_text()
+        if adp.get_enabled():
+            iterator = buf.get_start_iter()
+            tag = adp.get_tag()
             while not iterator.is_end():
                 start = iterator.get_offset()
                 marked = iterator.has_tag(tag)
                 if not iterator.forward_to_tag_toggle(tag):
-                    iterator = buffer.get_end_iter()
+                    iterator = buf.get_end_iter()
                 if marked:
                     underline = Pango.attr_underline_new(Pango.Underline.ERROR)
                     first = len(value[:start].encode("utf-8"))
@@ -124,7 +140,7 @@ def attach_entry_spellcheck(editable, settings: Gio.Settings | None = None) -> N
                         ink.start_index, ink.end_index = first, last
                         attributes.insert(ink)
         # EntryRow also styles its title; only decorate the Gtk.Text delegate.
-        text_widget.set_attributes(attributes)
+        tw.set_attributes(attributes)
         return GLib.SOURCE_REMOVE
 
     def queue_paint(*_args):
@@ -135,21 +151,29 @@ def attach_entry_spellcheck(editable, settings: Gio.Settings | None = None) -> N
     def sync_cursor(*_args):
         if updating:
             return
-        position = max(0, editable.get_position())
-        bounds = editable.get_selection_bounds()
+        ed = editable_ref()
+        buf = buffer_ref()
+        if ed is None or buf is None:
+            return
+        position = max(0, ed.get_position())
+        bounds = ed.get_selection_bounds()
         selected = bool(bounds)
         start, end = bounds if selected else (position, position)
         bound = start if position == end else end
-        buffer.select_range(buffer.get_iter_at_offset(position),
-                            buffer.get_iter_at_offset(bound if selected else position))
+        buf.select_range(buf.get_iter_at_offset(position),
+                         buf.get_iter_at_offset(bound if selected else position))
 
     def from_entry(*_args):
         nonlocal updating
         if updating:
             return
+        ed = editable_ref()
+        buf = buffer_ref()
+        if ed is None or buf is None:
+            return
         updating = True
-        buffer.delete(*buffer.get_bounds())
-        buffer.insert(buffer.get_start_iter(), editable.get_text())
+        buf.delete(*buf.get_bounds())
+        buf.insert(buf.get_start_iter(), ed.get_text())
         updating = False
         sync_cursor()
         queue_paint()
@@ -158,8 +182,12 @@ def attach_entry_spellcheck(editable, settings: Gio.Settings | None = None) -> N
         nonlocal updating
         if updating or action_depth:
             return
-        new = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
-        old = editable.get_text()
+        ed = editable_ref()
+        buf = buffer_ref()
+        if ed is None or buf is None:
+            return
+        new = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
+        old = ed.get_text()
         if new == old:
             return
         # Replace only the affected range, preserving the native editable and
@@ -170,15 +198,15 @@ def attach_entry_spellcheck(editable, settings: Gio.Settings | None = None) -> N
         end = 0
         while end < min(len(old), len(new)) - start and old[-end - 1] == new[-end - 1]:
             end += 1
-        cursor = buffer.get_iter_at_mark(buffer.get_insert()).get_offset()
+        cursor = buf.get_iter_at_mark(buf.get_insert()).get_offset()
         updating = True
-        editable.delete_text(start, len(old) - end)
-        editable.insert_text(new[start:len(new) - end if end else None], start)
-        editable.set_position(cursor)
+        ed.delete_text(start, len(old) - end)
+        ed.insert_text(new[start:len(new) - end if end else None], start)
+        ed.set_position(cursor)
         updating = False
         # Entry max-length can reject an expanded suggestion. Keep both texts
         # identical so later corrections never use stale character offsets.
-        if editable.get_text() != new:
+        if ed.get_text() != new:
             from_entry()
         queue_paint()
 
@@ -207,12 +235,17 @@ def attach_entry_spellcheck(editable, settings: Gio.Settings | None = None) -> N
         event = controller.get_current_event()
         if count != 1 or event is None or not event.triggers_context_menu():
             return
-        if not editable.get_selection_bounds():
-            position = min(range(len(editable.get_text()) + 1), key=lambda offset:
-                           abs(text_widget.compute_cursor_extents(offset).strong.get_x() - x))
-            editable.set_position(position)
+        ed = editable_ref()
+        tw = text_ref()
+        adp = adapter_ref()
+        if ed is None or tw is None or adp is None:
+            return
+        if not ed.get_selection_bounds():
+            position = min(range(len(ed.get_text()) + 1), key=lambda offset:
+                           abs(tw.compute_cursor_extents(offset).strong.get_x() - x))
+            ed.set_position(position)
         sync_cursor()
-        adapter.update_corrections()
+        adp.update_corrections()
     gesture.connect("pressed", context_pressed)
     text_widget.add_controller(gesture)
     def unmapped(*_args):
