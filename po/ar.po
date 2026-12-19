@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GTasks 0.1.0\n"
+"Project-Id-Version: GTasks 0.1.2\n"
 "Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
 "POT-Creation-Date: 2026-10-19 16:15-0300\n"
 "PO-Revision-Date: 2026-11-30 00:00-0300\n"
@@ -918,3 +918,51 @@ msgstr "القائمة غير متاحة"
 
 msgid "Choose a Parent Task"
 msgstr "اختيار مهمة رئيسية"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Organize local and Google tasks"
+msgstr "نظّم المهام المحلية ومهام Google"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME and KDE Plasma. Start with lists on your computer without needing a Google account."
+msgstr "خطّط ليومك، ونظّم مشاريعك، وتابع ما أنجزته. يجمع GTasks القوائم المحلية و Google Tasks في تطبيق متكيّف لـ GNOME و KDE Plasma. ابدأ بقوائم على حاسوبك دون الحاجة إلى حساب Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "GTasks chooses its interface automatically: it opens with a native GNOME interface (GTK and Libadwaita) on GNOME and other desktops, and with a native KDE Plasma interface (Qt and Kirigami) on Plasma, where Flatpak downloads the Plasma add-on automatically. You can also choose the interface in Preferences."
+msgstr "يختار GTasks واجهته تلقائيًا: يفتح بواجهة GNOME أصلية (GTK و Libadwaita) على GNOME وأسطح المكتب الأخرى، وبواجهة KDE Plasma أصلية (Qt و Kirigami) على Plasma، حيث ينزّل Flatpak إضافة Plasma تلقائيًا. يمكنك أيضًا اختيار الواجهة من التفضيلات."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks."
+msgstr "أضف ملاحظات وتواريخ إلى المهام، وكرّرها يوميًا أو أسبوعيًا أو شهريًا أو سنويًا، وقسّمها إلى خطوات أصغر باستخدام المهام الفرعية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Complete or reopen tasks, undo a completion, keep finished items in a collapsible section, and move tasks between lists in the same account or between local lists."
+msgstr "أكمل المهام أو أعد فتحها، وتراجع عن الإكمال، واحتفظ بالعناصر المكتملة في قسم قابل للطي، وانقل المهام بين قوائم الحساب نفسه أو بين القوائم المحلية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Copy a task's title and notes to the clipboard from the task menu."
+msgstr "انسخ عنوان المهمة وملاحظاتها إلى الحافظة من قائمة المهمة."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh."
+msgstr "استخدم عدة حسابات Google عبر حسابات GNOME على الإنترنت أو بتسجيل الدخول من متصفح الويب، مع تحديث يدوي أو تلقائي."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
+msgstr "تعمل القوائم المحلية دون اتصال بالكامل وتبقى على حاسوبك. يمكن عرض قوائم Google ومهامها التي تمت مزامنتها سابقًا دون اتصال، وتُحفظ المهام الفرعية الجديدة على الجهاز حتى يعود الاتصال؛ أما التغييرات الأخرى على عناصر Google فتتطلب اتصالًا بالإنترنت. لا تُرفع القوائم المحلية إلى Google تلقائيًا."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline."
+msgstr "التكامل مع Google Tasks اختياري. يعمل عبر حسابات GNOME على الإنترنت (GOA) العاملة على نظامك، وهي غير مضمّنة في حزمة Flatpak هذه، أو بتسجيل الدخول من متصفح الويب الذي يحفظ التفويض في سلسلة مفاتيح النظام. بدون حساب Google، يمكنك مع ذلك إنشاء القوائم والمهام المحلية وإدارتها دون اتصال."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Organize tasks with the KDE Plasma interface"
+msgstr "نظّم المهام باستخدام واجهة KDE Plasma"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Edit tasks with the KDE Plasma interface"
+msgstr "حرّر المهام باستخدام واجهة KDE Plasma"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Use the KDE Plasma interface in a narrow window"
+msgstr "استخدم واجهة KDE Plasma في نافذة ضيقة"

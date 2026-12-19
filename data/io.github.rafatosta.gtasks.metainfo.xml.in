@@ -7,17 +7,19 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <description>
-    <p>Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME. Start with lists on your computer without needing a Google account.</p>
+    <p>Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME and KDE Plasma. Start with lists on your computer without needing a Google account.</p>
+    <p>GTasks chooses its interface automatically: it opens with a native GNOME interface (GTK and Libadwaita) on GNOME and other desktops, and with a native KDE Plasma interface (Qt and Kirigami) on Plasma, where Flatpak downloads the Plasma add-on automatically. You can also choose the interface in Preferences.</p>
     <ul>
       <li>Create and organize lists for work, studies, shopping, and personal projects.</li>
-      <li>Add notes and dates to tasks, and break them into smaller steps with subtasks.</li>
-      <li>Complete or reopen tasks, show or hide completed items, and move tasks between lists in the same account or between local lists.</li>
-      <li>Access multiple Google accounts configured in GNOME Online Accounts, with manual or automatic refresh.</li>
+      <li>Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks.</li>
+      <li>Complete or reopen tasks, undo a completion, keep finished items in a collapsible section, and move tasks between lists in the same account or between local lists.</li>
+      <li>Copy a task's title and notes to the clipboard from the task menu.</li>
+      <li>Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh.</li>
       <li>Check spelling in task titles, notes, and list names using dictionaries available on your system.</li>
       <li>Use a layout that adapts to narrow windows, with keyboard shortcuts for common actions.</li>
     </ul>
-    <p>Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline; creating or changing Google items requires an internet connection. Local lists are not automatically uploaded to Google.</p>
-    <p>Google Tasks integration is optional and requires GNOME Online Accounts (GOA) to be installed and running on your host system, with a Google account authorized for Google Tasks. GOA is not included in this Flatpak. Without GOA, you can still create and manage local lists and tasks offline.</p>
+    <p>Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google.</p>
+    <p>Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline.</p>
   </description>
   <launchable type="desktop-id">io.github.rafatosta.gtasks.desktop</launchable>
   <developer id="io.github.rafatosta">
@@ -54,8 +56,37 @@
       <image type="source" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/compact-en_US.png</image>
       <image type="source" xml:lang="pt-BR" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/compact-pt_BR.png</image>
     </screenshot>
+    <screenshot>
+      <caption>Organize tasks with the KDE Plasma interface</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-tasks-en_US.png</image>
+      <image type="source" xml:lang="pt-BR" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-tasks-pt_BR.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Edit tasks with the KDE Plasma interface</caption>
+      <image type="source" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-editor-en_US.png</image>
+      <image type="source" xml:lang="pt-BR" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-editor-pt_BR.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Use the KDE Plasma interface in a narrow window</caption>
+      <image type="source" width="420" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-compact-en_US.png</image>
+      <image type="source" xml:lang="pt-BR" width="420" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-compact-pt_BR.png</image>
+    </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.2" date="2026-12-19" type="stable">
+      <description>
+        <p>A native KDE Plasma interface, repeating tasks, and Google sign-in with the web browser.</p>
+        <ul>
+          <li>Use a native KDE Plasma interface built with Kirigami, chosen automatically on Plasma or selected in Preferences.</li>
+          <li>Repeat tasks daily, weekly, monthly, or yearly in local and Google lists.</li>
+          <li>Sign in to Google with your web browser as an alternative to GNOME Online Accounts.</li>
+          <li>Add subtasks to Google lists while offline; they are sent when the connection returns.</li>
+          <li>Copy a task's title and notes from the task menu.</li>
+          <li>Keep completed tasks in a collapsible section at the bottom of the list.</li>
+          <li>Fix memory leaks in the GNOME interface.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-11-30" type="stable">
       <description>
         <p>Improved task management and Google account discovery.</p>
