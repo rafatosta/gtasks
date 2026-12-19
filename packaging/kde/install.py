@@ -29,7 +29,7 @@ for wheel in wheels:
 shutil.copytree("gtasks_qt", python / "gtasks_qt", ignore=shutil.ignore_patterns("__pycache__"))
 qml = location("QT_INSTALL_QML")
 plugins = location("QT_INSTALL_PLUGINS")
-for folder in ("QtQml", "QtQuick", "QtCore", "Qt5Compat", "org/kde/kirigami", "org/kde/kirigamiaddons", "org/kde/coreaddons", "org/kde/kitemmodels", "org/kde/desktop", "org/kde/qqc2desktopstyle", "org/kde/sonnet"):
+for folder in ("QtQml", "QtQuick", "QtCore", "Qt5Compat", "Qt/labs/qmlmodels", "org/kde/kirigami", "org/kde/kirigamiaddons", "org/kde/coreaddons", "org/kde/kitemmodels", "org/kde/desktop", "org/kde/qqc2desktopstyle", "org/kde/sonnet"):
     if (qml / folder).exists():
         shutil.copytree(qml / folder, lib / "qt6/qml" / folder, dirs_exist_ok=True)
 for folder in ("platforms", "imageformats", "iconengines", "platforminputcontexts", "wayland-shell-integration", "wayland-decoration-client", "wayland-graphics-integration-client", "styles", "kf6"):
