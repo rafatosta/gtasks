@@ -56,7 +56,6 @@ def capture(language, folder):
             save("editor")
             window.findChild(QObject, "taskEditor").close()
             window.resize(420, 640)
-            window.findChild(QObject, "tasksPage").setProperty("showingTasks", True)
             QTimer.singleShot(450, compact)
         def compact():
             save("compact")

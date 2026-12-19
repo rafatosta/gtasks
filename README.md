@@ -16,7 +16,7 @@ The screenshots use fictional tasks and a demonstration account. [See the editor
 
 The main Flatpak includes the GNOME interface. To use the KDE interface, install the optional **io.github.rafatosta.gtasks.UI.Kde** extension from the same test repository as GTasks, then close and reopen the app. [Flatpak installation instructions](docs/multi-gui-fedora.md#construção-e-instalação-local).
 
-1. Open **Preferences** with **Ctrl+,**. In GNOME, look under **Appearance → Graphical Interface**. In Plasma, look for **Graphical Interface** in the preferences dialog. The selector appears when both interfaces are available.
+1. Open **Preferences** with **Ctrl+,**. In GNOME, look under **Appearance → Graphical Interface**. In Plasma, open **Preferences** at the bottom of the lists and look under **Appearance → Graphical Interface**. The selector appears when both interfaces are available.
 2. Choose **Automatic**, **GNOME (GTK/Libadwaita)** or **KDE Plasma (Qt/Kirigami)**. Automatic uses Kirigami on Plasma when available and GTK on other desktops. A manual choice works on either desktop.
 3. If the active interface will change, finish any unsaved edits, wait for pending operations, and choose **Restart**. Choose **Cancel** to keep the current interface. Both interfaces open the same lists, tasks, accounts and settings.
 

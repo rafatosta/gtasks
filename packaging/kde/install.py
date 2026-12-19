@@ -29,12 +29,21 @@ for wheel in wheels:
 shutil.copytree("gtasks_qt", python / "gtasks_qt", ignore=shutil.ignore_patterns("__pycache__"))
 qml = location("QT_INSTALL_QML")
 plugins = location("QT_INSTALL_PLUGINS")
-for folder in ("QtQml", "QtQuick", "QtCore", "Qt5Compat", "org/kde/kirigami", "org/kde/kirigamiaddons", "org/kde/desktop", "org/kde/qqc2desktopstyle", "org/kde/sonnet"):
+for folder in ("QtQml", "QtQuick", "QtCore", "Qt5Compat", "org/kde/kirigami", "org/kde/kirigamiaddons", "org/kde/coreaddons", "org/kde/kitemmodels", "org/kde/desktop", "org/kde/qqc2desktopstyle", "org/kde/sonnet"):
     if (qml / folder).exists():
         shutil.copytree(qml / folder, lib / "qt6/qml" / folder, dirs_exist_ok=True)
 for folder in ("platforms", "imageformats", "iconengines", "platforminputcontexts", "wayland-shell-integration", "wayland-decoration-client", "wayland-graphics-integration-client", "styles", "kf6"):
     if (plugins / folder).exists():
         shutil.copytree(plugins / folder, lib / "qt6/plugins" / folder, dirs_exist_ok=True)
+
+# Kirigami and Kirigami Addons translate their own labels from these catalogs.
+# The launcher puts share/ in XDG_DATA_DIRS, where both loaders look for them.
+locales = Path("/usr/share/locale")
+for catalog in ("kirigami-addons6.mo", "libkirigami6_qt.qm"):
+    for path in locales.glob(f"*/LC_MESSAGES/{catalog}"):
+        target = root / "share/locale" / path.relative_to(locales)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
 
 # ldd resolves the transitive graph against the same SDK as the QML plugins.
 # The GNOME runtime provides glibc, the graphics stack and the Freedesktop base.

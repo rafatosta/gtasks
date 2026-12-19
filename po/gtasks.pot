@@ -606,39 +606,62 @@ msgid "Organize your tasks, locally and with Google"
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME. Start with lists on your computer without needing a Google account."
+msgid ""
+"Plan your day, organize projects, and keep track of what you have finished. "
+"GTasks brings local lists and Google Tasks together in an adaptive "
+"application for GNOME. Start with lists on your computer without needing a "
+"Google account."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Create and organize lists for work, studies, shopping, and personal projects."
+msgid ""
+"Create and organize lists for work, studies, shopping, and personal projects."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Add notes and dates to tasks, and break them into smaller steps with subtasks."
+msgid ""
+"Add notes and dates to tasks, and break them into smaller steps with "
+"subtasks."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Complete or reopen tasks, show or hide completed items, and move tasks between lists in the same account or between local lists."
+msgid ""
+"Complete or reopen tasks, show or hide completed items, and move tasks "
+"between lists in the same account or between local lists."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Access multiple Google accounts configured in GNOME Online Accounts, with manual or automatic refresh."
+msgid ""
+"Access multiple Google accounts configured in GNOME Online Accounts, with "
+"manual or automatic refresh."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Check spelling in task titles, notes, and list names using dictionaries available on your system."
+msgid ""
+"Check spelling in task titles, notes, and list names using dictionaries "
+"available on your system."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Use a layout that adapts to narrow windows, with keyboard shortcuts for common actions."
+msgid ""
+"Use a layout that adapts to narrow windows, with keyboard shortcuts for "
+"common actions."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline; creating or changing Google items requires an internet connection. Local lists are not automatically uploaded to Google."
+msgid ""
+"Local lists work fully offline and stay on your computer. Previously "
+"synchronized Google lists and tasks can be viewed offline; creating or "
+"changing Google items requires an internet connection. Local lists are not "
+"automatically uploaded to Google."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Google Tasks integration is optional and requires GNOME Online Accounts (GOA) to be installed and running on your host system, with a Google account authorized for Google Tasks. GOA is not included in this Flatpak. Without GOA, you can still create and manage local lists and tasks offline."
+msgid ""
+"Google Tasks integration is optional and requires GNOME Online Accounts "
+"(GOA) to be installed and running on your host system, with a Google account "
+"authorized for Google Tasks. GOA is not included in this Flatpak. Without "
+"GOA, you can still create and manage local lists and tasks offline."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.desktop.in
@@ -650,15 +673,20 @@ msgid "First release of GTasks."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Organize local lists and tasks offline, with notes, dates, and subtasks."
+msgid ""
+"Organize local lists and tasks offline, with notes, dates, and subtasks."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Connect Google Tasks accounts through GNOME Online Accounts, with manual or automatic refresh."
+msgid ""
+"Connect Google Tasks accounts through GNOME Online Accounts, with manual or "
+"automatic refresh."
 msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Use an adaptive interface with spell checking, keyboard shortcuts, and Brazilian Portuguese translations."
+msgid ""
+"Use an adaptive interface with spell checking, keyboard shortcuts, and "
+"Brazilian Portuguese translations."
 msgstr ""
 
 msgid "Graphical Interface"
@@ -673,10 +701,14 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
-msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
+msgid ""
+"Choose the graphical interface used by the application. In automatic mode, "
+"the interface follows the desktop environment."
 msgstr ""
 
-msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
+msgid ""
+"The graphical interface will change after restarting GTasks. Your tasks and "
+"settings will be preserved."
 msgstr ""
 
 msgid "Finish editing and wait for pending operations before restarting."
@@ -685,10 +717,12 @@ msgstr ""
 msgid "The preference could not be saved."
 msgstr ""
 
-msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
+msgid ""
+"The KDE interface is unavailable. GTasks opened with the GNOME interface."
 msgstr ""
 
-msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
+msgid ""
+"The KDE interface could not start. GTasks opened with the GNOME interface."
 msgstr ""
 
 msgid "GNOME (GTK/Libadwaita)"
@@ -836,7 +870,9 @@ msgstr ""
 msgid "Upload unconfirmed — check Google Tasks"
 msgstr ""
 
-msgid "This draft may already exist in Google Tasks. Check there before making another copy."
+msgid ""
+"This draft may already exist in Google Tasks. Check there before making "
+"another copy."
 msgstr ""
 
 msgid "Synchronize this draft before completing it."

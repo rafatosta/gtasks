@@ -11,10 +11,11 @@ from PySide6.QtQuickControls2 import QQuickStyle
 from PySide6.QtCore import QLibraryInfo, QStandardPaths
 from PySide6.QtQml import QQmlApplicationEngine
 
-from gtasks.core import APP_ID, create_controller, create_settings
+from gtasks.core import APP_ID, VERSION, create_controller, create_settings
 from gtasks.i18n import _
 from gtasks.launcher import ApplicationIdentity, request_restart
 from gtasks.preferences import change_interface
+from gtasks_qt.localization import Localizer
 from gtasks_qt.spelling import Spelling, SpellingHighlighter
 from gtasks.recurrence import labels
 from gtasks.presentation import operation_error, partition_tasks, task_clipboard_text, task_subtitle
@@ -45,6 +46,14 @@ class Backend(QObject):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.setting_changed()
+
+    @Property(str, constant=True)
+    def appId(self):
+        return APP_ID
+
+    @Property(str, constant=True)
+    def version(self):
+        return VERSION
 
     @Property(bool, notify=changed)
     def nativeLoginAvailable(self):
@@ -345,7 +354,10 @@ def run(argv, ready):
         ready()
         return 0
     backend = Backend()
+    localizer = Localizer(engine)
     try:
+        # Kirigami Addons translate their own labels with the KI18n functions.
+        engine.rootContext().setContextObject(localizer)
         engine.rootContext().setContextProperty("backend", backend)
         engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("qml") / "Main.qml")))
         if not engine.rootObjects():
