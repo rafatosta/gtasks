@@ -951,17 +951,11 @@ msgstr "कार्य पूरे करें या फिर से खो
 msgid "Copy a task's title and notes to the clipboard from the task menu."
 msgstr "कार्य मेनू से किसी कार्य का शीर्षक और नोट्स क्लिपबोर्ड पर कॉपी करें।"
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh."
-msgstr "GNOME ऑनलाइन खातों से या अपने वेब ब्राउज़र से साइन इन करके कई Google खातों तक पहुँचें, मैन्युअल या स्वचालित रीफ़्रेश के साथ।"
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "स्थानीय सूचियाँ पूरी तरह ऑफ़लाइन काम करती हैं और आपके कंप्यूटर पर रहती हैं। पहले से सिंक की गई Google सूचियाँ और कार्य ऑफ़लाइन देखे जा सकते हैं, और नए उपकार्य कनेक्शन लौटने तक डिवाइस पर रखे जाते हैं; Google आइटम में अन्य बदलावों के लिए इंटरनेट कनेक्शन आवश्यक है। स्थानीय सूचियाँ Google पर स्वचालित रूप से अपलोड नहीं होतीं।"
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline."
-msgstr "Google Tasks एकीकरण वैकल्पिक है। यह आपके सिस्टम पर चल रहे GNOME ऑनलाइन खाते (GOA) के ज़रिए काम करता है, जो इस Flatpak में शामिल नहीं है, या अपने वेब ब्राउज़र से साइन इन करके, जो प्राधिकरण को सिस्टम कीरिंग में रखता है। Google खाते के बिना भी आप स्थानीय सूचियाँ और कार्य ऑफ़लाइन बना और प्रबंधित कर सकते हैं।"
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Organize tasks with the KDE Plasma interface"

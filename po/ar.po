@@ -943,17 +943,11 @@ msgstr "أكمل المهام أو أعد فتحها، وتراجع عن الإ�
 msgid "Copy a task's title and notes to the clipboard from the task menu."
 msgstr "انسخ عنوان المهمة وملاحظاتها إلى الحافظة من قائمة المهمة."
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh."
-msgstr "استخدم عدة حسابات Google عبر حسابات GNOME على الإنترنت أو بتسجيل الدخول من متصفح الويب، مع تحديث يدوي أو تلقائي."
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "تعمل القوائم المحلية دون اتصال بالكامل وتبقى على حاسوبك. يمكن عرض قوائم Google ومهامها التي تمت مزامنتها سابقًا دون اتصال، وتُحفظ المهام الفرعية الجديدة على الجهاز حتى يعود الاتصال؛ أما التغييرات الأخرى على عناصر Google فتتطلب اتصالًا بالإنترنت. لا تُرفع القوائم المحلية إلى Google تلقائيًا."
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline."
-msgstr "التكامل مع Google Tasks اختياري. يعمل عبر حسابات GNOME على الإنترنت (GOA) العاملة على نظامك، وهي غير مضمّنة في حزمة Flatpak هذه، أو بتسجيل الدخول من متصفح الويب الذي يحفظ التفويض في سلسلة مفاتيح النظام. بدون حساب Google، يمكنك مع ذلك إنشاء القوائم والمهام المحلية وإدارتها دون اتصال."
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Organize tasks with the KDE Plasma interface"

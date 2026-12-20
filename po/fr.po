@@ -963,17 +963,11 @@ msgstr "Terminez ou rouvrez des tâches, annulez une validation, gardez les él�
 msgid "Copy a task's title and notes to the clipboard from the task menu."
 msgstr "Copiez le titre et les notes d’une tâche dans le presse-papiers depuis le menu de la tâche."
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh."
-msgstr "Accédez à plusieurs comptes Google via les Comptes en ligne de GNOME ou en vous connectant avec votre navigateur web, avec actualisation manuelle ou automatique."
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "Les listes locales fonctionnent entièrement hors ligne et restent sur votre ordinateur. Les listes et tâches Google déjà synchronisées peuvent être consultées hors ligne, et les nouvelles sous-tâches sont conservées sur l’appareil jusqu’au retour de la connexion ; les autres modifications d’éléments Google nécessitent une connexion à Internet. Les listes locales ne sont pas envoyées automatiquement vers Google."
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline."
-msgstr "L’intégration de Google Tasks est facultative. Elle fonctionne via les Comptes en ligne de GNOME (GOA) exécutés sur votre système, qui ne sont pas inclus dans ce Flatpak, ou en vous connectant avec votre navigateur web, qui conserve l’autorisation dans le trousseau du système. Sans compte Google, vous pouvez toujours créer et gérer des listes et des tâches locales hors ligne."
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Organize tasks with the KDE Plasma interface"

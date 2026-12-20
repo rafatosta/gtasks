@@ -914,17 +914,11 @@ msgstr ""
 msgid "Copy a task's title and notes to the clipboard from the task menu."
 msgstr ""
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh."
-msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr ""
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline."
-msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Organize tasks with the KDE Plasma interface"

@@ -887,17 +887,11 @@ msgstr "Conclua ou reabra tarefas, desfaça uma conclusão, mantenha os itens co
 msgid "Copy a task's title and notes to the clipboard from the task menu."
 msgstr "Copie o título e as notas de uma tarefa para a área de transferência pelo menu da tarefa."
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Access multiple Google accounts through GNOME Online Accounts or by signing in with your web browser, with manual or automatic refresh."
-msgstr "Acesse várias contas Google pelas Contas Online do GNOME ou entrando pelo navegador, com atualização manual ou automática."
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "As listas locais funcionam totalmente offline e ficam no seu computador. Listas e tarefas do Google sincronizadas anteriormente podem ser vistas offline, e novas subtarefas ficam guardadas no dispositivo até a conexão voltar; outras alterações em itens do Google exigem conexão com a internet. As listas locais não são enviadas automaticamente ao Google."
 
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Google Tasks integration is optional. It works through GNOME Online Accounts (GOA) running on your host system, which is not included in this Flatpak, or by signing in with your web browser, which keeps the authorization in the system keyring. Without a Google account, you can still create and manage local lists and tasks offline."
-msgstr "A integração com o Google Tasks é opcional. Ela funciona pelas Contas Online do GNOME (GOA) em execução no sistema, que não estão incluídas neste Flatpak, ou entrando pelo navegador, que guarda a autorização no chaveiro do sistema. Sem uma conta Google, você ainda pode criar e gerenciar listas e tarefas locais offline."
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Organize tasks with the KDE Plasma interface"
