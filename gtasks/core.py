@@ -14,7 +14,7 @@ from gtasks.repositories.sqlite import SQLiteTaskRepository
 from gtasks.services.task_service import TaskService
 
 APP_ID = "io.github.rafatosta.gtasks"
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 
 def create_settings() -> Gio.Settings:
