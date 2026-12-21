@@ -108,7 +108,7 @@ Delegates.RoundedItemDelegate {
             icon.name: "go-up"
             visible: !!row.modelData.parent && !!row.modelData.pending && row.confirmed
             height: visible ? implicitHeight : 0
-            enabled: backend.tasks.some(task => !task.pending && !task.parent && !task.assigned)
+            enabled: backend.canChooseParent
             onTriggered: row.window.edit("reparent", row.modelData)
         }
         QQC2.MenuItem {

@@ -1,5 +1,7 @@
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
+import queue
+import threading
 from typing import TypeVar
 
 from gtasks.i18n import _
@@ -8,6 +10,60 @@ from gtasks.models.task_list import TaskList
 from gtasks.services.task_service import TaskService
 
 T = TypeVar("T")
+
+
+class _BackgroundExecutor:
+    """A small thread pool whose daemon threads never delay the end of the process.
+
+    ThreadPoolExecutor threads are joined when Python exits, so a closed window
+    stayed in memory while a sync waited for Google or GNOME Online Accounts.
+    Only work that can be dropped safely (reads and synchronization) runs here.
+    """
+
+    def __init__(self, max_workers: int, name: str) -> None:
+        self._max_workers = max_workers
+        self._name = name
+        self._queue: queue.SimpleQueue = queue.SimpleQueue()
+        self._lock = threading.Lock()
+        self._threads = 0
+        self._shutdown = False
+
+    def submit(self, action: Callable[[], T]) -> Future[T]:
+        future: Future[T] = Future()
+        with self._lock:
+            if self._shutdown:
+                raise RuntimeError("cannot schedule new futures after shutdown")
+            self._queue.put((future, action))
+            if self._threads < self._max_workers:
+                self._threads += 1
+                threading.Thread(target=self._work, name=f"{self._name}_{self._threads}",
+                                 daemon=True).start()
+        return future
+
+    def _work(self) -> None:
+        while (item := self._queue.get()) is not None:
+            future, action = item
+            if not future.set_running_or_notify_cancel():
+                continue
+            try:
+                result = action()
+            except BaseException as error:
+                future.set_exception(error)
+            else:
+                future.set_result(result)
+
+    def shutdown(self) -> None:
+        with self._lock:
+            self._shutdown = True
+            while True:
+                try:
+                    item = self._queue.get_nowait()
+                except queue.Empty:
+                    break
+                if item is not None:
+                    item[0].cancel()
+            for _ in range(self._threads):
+                self._queue.put(None)
 
 
 class TaskController:
@@ -27,8 +83,11 @@ class TaskController:
         self._selected_list_id: str | None = None
         self._selected_source: str | None = None
         self._dispatch = dispatch or (lambda callback: callback())
-        self._executor = ThreadPoolExecutor(max_workers=3)
+        # Remote edits still finish before the process exits; reads and syncs do not.
+        self._executor = ThreadPoolExecutor(max_workers=3, thread_name_prefix="gtasks-remote")
+        self._background = _BackgroundExecutor(3, "gtasks-sync")
         self._local_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gtasks-local")
+        self._dispatch_lock = threading.Lock()
         self._pending = 0
         self._closed = False
         self._syncing: set[str] = set()
@@ -40,10 +99,13 @@ class TaskController:
     def close(self) -> None:
         if self._closed:
             return
-        self._closed = True
+        # Once this returns, no worker can call back into a frontend being destroyed.
+        with self._dispatch_lock:
+            self._closed = True
         # An accepted local edit must reach SQLite even if the window closes.
         self._local_executor.shutdown(wait=False)
         self._executor.shutdown(wait=False, cancel_futures=True)
+        self._background.shutdown()
 
     def _run(
         self,
@@ -51,6 +113,7 @@ class TaskController:
         on_success: Callable[[T], None],
         on_error: Callable[[Exception], None],
         source: str | None = None,
+        *, background: bool = False,
     ) -> None:
         if self._closed:
             return
@@ -66,13 +129,17 @@ class TaskController:
             else:
                 on_success(result)
 
-        executor = self._local_executor if source == "local" else self._executor
+        if source == "local":
+            executor = self._local_executor
+        else:
+            executor = self._background if background else self._executor
         self._pending += 1
         future = executor.submit(action)
 
         def completed(done):
-            if not self._closed:
-                self._dispatch(lambda: finish(done))
+            with self._dispatch_lock:
+                if not self._closed:
+                    self._dispatch(lambda: finish(done))
 
         future.add_done_callback(completed)
 
@@ -142,7 +209,8 @@ class TaskController:
             callback(result)
 
         self._run(lambda: self._browser_auth.sign_in(self._goa_accounts(), lambda: self._closed),
-                  lambda result: finish(on_success, result), lambda error: finish(on_error, error))
+                  lambda result: finish(on_success, result), lambda error: finish(on_error, error),
+                  background=True)
 
     def disconnect_google_async(self, subject, on_success, on_error):
         if self._browser_auth is None:
@@ -154,7 +222,7 @@ class TaskController:
             self._service.register_remote(sources)
             on_success(self._service.remote_accounts())
 
-        self._run(self._service.discover_remote, found, on_error)
+        self._run(self._service.discover_remote, found, on_error, background=True)
 
     def load_remote_lists_async(self, source: str, on_success, on_error) -> None:
         def loaded(lists) -> None:
@@ -163,7 +231,7 @@ class TaskController:
 
         self._run(
             lambda: self._service.load_remote_lists(source),
-            loaded, on_error, source=source,
+            loaded, on_error, source=source, background=True,
         )
 
     def create_list_async(self, name: str, source: str, on_success, on_error) -> None:
@@ -198,6 +266,11 @@ class TaskController:
     def cached_tasks(self, task_list: TaskList) -> list[Task] | None:
         return self._service.cached_tasks(task_list)
 
+    def _dispatch_progress(self, callback) -> None:
+        with self._dispatch_lock:
+            if not self._closed:
+                self._dispatch(lambda: callback() if not self._closed else None)
+
     def is_syncing(self, source: str) -> bool:
         return source in self._syncing
 
@@ -212,9 +285,7 @@ class TaskController:
         def action() -> None:
             self._service.sync_source(
                 source,
-                lambda item: self._dispatch(
-                    lambda item=item: on_progress(item) if not self._closed else None
-                ),
+                lambda item: self._dispatch_progress(lambda: on_progress(item)),
                 should_stop=lambda: self._closed,
             )
 
@@ -226,12 +297,12 @@ class TaskController:
             self._syncing.discard(source)
             on_error(error)
 
-        self._run(action, succeeded, failed, source=source)
+        self._run(action, succeeded, failed, source=source, background=True)
 
     def get_tasks_async(self, task_list: TaskList, on_success, on_error) -> None:
         self._run(
             lambda: self._service.get_tasks(task_list),
-            on_success, on_error, source=task_list.source,
+            on_success, on_error, source=task_list.source, background=True,
         )
 
     def create_task_async(

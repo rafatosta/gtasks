@@ -54,6 +54,7 @@ class Spelling:
         self._lib = _load_library()
         self._broker = self._lib.enchant_broker_init()
         self._dict = None
+        self._loaded = False
         self.language = ""
         self.enabled = False
         languages = set()
@@ -78,31 +79,41 @@ class Spelling:
         language = next((lang for lang in (preferred, QLocale.system().name(),
                                             *self.languages) if lang in self.languages), "")
         if language != self.language:
+            # The dictionary (about 25 MB for pt_BR) loads when text is first checked.
             self._release_dict()
+            self._loaded = False
+            self.language = language
+        if not enabled:
+            self._release_dict()
+            self._loaded = False
+
+    def _dictionary(self):
+        if self.enabled and not self._loaded:
+            self._loaded = True
             self._dict = self._lib.enchant_broker_request_dict(
-                self._broker, language.encode()
-            ) if language else None
-            self.language = language if self._dict else ""
+                self._broker, self.language.encode()
+            ) if self.language else None
+        return self._dict if self.enabled else None
 
     def _misspelled(self, word):
         data = word.encode()
         return self._lib.enchant_dict_check(self._dict, data, len(data)) > 0
 
     def accept(self, word, personal):
-        if self.enabled and self._dict and word:
+        if self._dictionary() and word:
             data = word.encode()
             add = self._lib.enchant_dict_add if personal else self._lib.enchant_dict_add_to_session
             add(self._dict, data, len(data))
             self._check.cache_clear()
 
     def ranges(self, text):
-        if self.enabled and self._dict:
+        if self._dictionary():
             for start, end, word in _words(text):
                 if self._check(word):
                     yield start, end
 
     def at(self, text, position):
-        if self.enabled and self._dict:
+        if self._dictionary():
             for start, end, word in _words(text):
                 if start <= position <= end and self._check(word):
                     data = word.encode()

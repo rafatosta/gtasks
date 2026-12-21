@@ -15,12 +15,11 @@ Kirigami.ScrollablePage {
     readonly property alias draft: quickTitle.text
     property bool expanded: false
     readonly property string selectedKey: backend.selected.source + "/" + backend.selected.id
-    readonly property var pendingTasks: backend.tasks.filter(task => !task.completedGroup)
-    readonly property var completedTasks: backend.tasks.filter(task => task.completedGroup)
 
     objectName: "tasksPage"
     title: backend.selected.name || backend.text("Tasks")
     onSelectedKeyChanged: expanded = false
+    onExpandedChanged: backend.setExpanded(expanded)
 
     function openMenu() {
         mainMenu.popup(page, page.width - mainMenu.implicitWidth, 0);
@@ -104,7 +103,7 @@ Kirigami.ScrollablePage {
     ListView {
         id: taskList
         objectName: "taskList"
-        model: page.pendingTasks.concat(page.expanded ? page.completedTasks : [])
+        model: backend.taskModel
         currentIndex: -1
         reuseItems: false
 
@@ -114,10 +113,10 @@ Kirigami.ScrollablePage {
 
         footer: Delegates.RoundedItemDelegate {
             width: ListView.view.width
-            visible: page.completedTasks.length > 0
+            visible: backend.completedCount > 0
             height: visible ? implicitHeight : 0
             icon.name: page.expanded ? "arrow-down" : "arrow-right"
-            text: backend.text("Completed ({count})").replace("{count}", page.completedTasks.length)
+            text: backend.text("Completed ({count})").replace("{count}", backend.completedCount)
             Accessible.role: Accessible.Button
             onClicked: page.expanded = !page.expanded
         }
@@ -125,7 +124,7 @@ Kirigami.ScrollablePage {
         Kirigami.PlaceholderMessage {
             anchors.centerIn: parent
             width: parent.width - Kirigami.Units.gridUnit * 4
-            visible: taskList.count === 0 && page.completedTasks.length === 0 && !backend.busy
+            visible: taskList.count === 0 && backend.completedCount === 0 && !backend.busy
             icon.name: backend.selected.id ? "checkmark" : "view-list-details"
             text: backend.emptyMessage
             helpfulAction: Kirigami.Action {

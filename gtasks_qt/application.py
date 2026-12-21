@@ -3,7 +3,8 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Property, Signal, Slot, Qt, QUrl, QTimer
+from PySide6.QtCore import (QAbstractListModel, QModelIndex, QObject, Property, Signal, Slot, Qt,
+                            QUrl, QTimer)
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQuick import QQuickTextDocument
 from PySide6.QtWidgets import QApplication, QStyleFactory
@@ -22,8 +23,62 @@ from gtasks.presentation import operation_error, partition_tasks, task_clipboard
 import shiboken6
 
 
+class TaskModel(QAbstractListModel):
+    """Visible task rows. Updates touch only the rows that changed.
+
+    A JavaScript array as the ListView model rebuilt every delegate on each refresh,
+    and QML kept the discarded copies, so memory kept growing while syncing.
+    """
+    ROLE = Qt.ItemDataRole.UserRole + 1
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.rows = []
+
+    def roleNames(self):
+        # The delegates keep reading "modelData", as they did with the array.
+        return {self.ROLE: b"modelData"}
+
+    def rowCount(self, parent=QModelIndex()):
+        return 0 if parent.isValid() else len(self.rows)
+
+    def data(self, index, role=Qt.ItemDataRole.DisplayRole):
+        if role == self.ROLE and index.isValid() and index.row() < len(self.rows):
+            return self.rows[index.row()]
+        return None
+
+    def update(self, rows):
+        old = self.rows
+        start = 0
+        while start < min(len(old), len(rows)) and old[start]["id"] == rows[start]["id"]:
+            start += 1
+        end_old, end_new = len(old), len(rows)
+        while end_old > start and end_new > start and old[end_old - 1]["id"] == rows[end_new - 1]["id"]:
+            end_old -= 1
+            end_new -= 1
+        if end_old > start:
+            self.beginRemoveRows(QModelIndex(), start, end_old - 1)
+            self.rows = old[:start] + old[end_old:]
+            self.endRemoveRows()
+        if end_new > start:
+            self.beginInsertRows(QModelIndex(), start, end_new - 1)
+            self.rows = self.rows[:start] + rows[start:end_new] + self.rows[start:]
+            self.endInsertRows()
+        for row, value in enumerate(rows):
+            if self.rows[row] != value:
+                self.rows[row] = value
+                index = self.index(row)
+                self.dataChanged.emit(index, index, [self.ROLE])
+
+
 class Backend(QObject):
+    # Each group has its own signal and is only announced when its value really
+    # changed. A single catch-all signal made every sync rebuild the whole window
+    # (task delegates, drawer, toolbar), and QML kept the discarded copies around.
     changed = Signal()
+    listsChanged = Signal()
+    tasksChanged = Signal()
+    stateChanged = Signal()
     dispatch = Signal(object)
     message = Signal(str)
     saved = Signal()
@@ -43,6 +98,9 @@ class Backend(QObject):
         self.rows = []
         self.last_completion = None
         self.cache_missing = False
+        self.published = {}
+        self.expanded = False
+        self.model = TaskModel(self)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.refresh)
         self.setting_changed()
@@ -72,14 +130,17 @@ class Backend(QObject):
     def connectGoogle(self):
         self.ctrl.connect_google_async(self._google_changed, self.error)
         self.changed.emit()
+        self.publish()
 
     @Slot(str)
     def disconnectGoogle(self, subject):
         self.ctrl.disconnect_google_async(subject, self._google_changed, self.error)
         self.changed.emit()
+        self.publish()
 
     def _google_changed(self, _result):
         self.changed.emit()
+        self.publish()
         self.refresh()
 
     def setting_changed(self, *_args):
@@ -88,6 +149,7 @@ class Backend(QObject):
         self.configure_timer()
         self.preferencesChanged.emit()
         self.changed.emit()
+        self.publish()
 
     @Property("QVariantMap", notify=preferencesChanged)
     def preferences(self):
@@ -147,8 +209,7 @@ class Backend(QObject):
     def text(self, value):
         return _(value)
 
-    @Property("QVariantList", notify=changed)
-    def sources(self):
+    def _sources(self):
         groups = []
         for source, name in [("local", _("On This Device")), *self.accounts]:
             lists = [asdict(x) for x in self.ctrl.get_lists() if x.source == source]
@@ -157,25 +218,17 @@ class Backend(QObject):
             groups.append(dict(source=source, name=name, lists=lists))
         return groups
 
-    @Property("QVariantMap", notify=changed)
-    def selected(self):
+    def _selected(self):
         item = self.ctrl.selected_list
         return asdict(item) if item else {"id":"", "source":"", "name":""}
 
-    @Property("QVariantList", notify=changed)
-    def tasks(self):
+    def _tasks(self):
         return [row for row in self.rows if self.settings.get_boolean("show-completed") or not row["completed"]]
 
-    @Property(bool, notify=changed)
-    def busy(self):
-        return self.ctrl.has_pending_operations
-
-    @Property(str, notify=changed)
-    def status(self):
+    def _status(self):
         return _("Synchronizing tasks…") if any(self.ctrl.is_syncing(source) for source, _name in self.accounts) else ""
 
-    @Property(str, notify=changed)
-    def emptyMessage(self):
+    def _empty_message(self):
         item = self.ctrl.selected_list
         if item is None:
             return _("Select a List to View Tasks") if self.ctrl.get_lists() else _("Create a List to Get Started")
@@ -185,8 +238,79 @@ class Backend(QObject):
             return _("No local copy is available. Refresh to synchronize.")
         return _("This List Has No Tasks") if self.settings.get_boolean("show-completed") else _("No Pending Tasks")
 
+    def publish(self):
+        """Announce only the groups whose values differ from what QML already has."""
+        groups = {
+            self.listsChanged: dict(sources=self._sources(), selected=self._selected()),
+            self.tasksChanged: self._task_summary(),
+            self.stateChanged: dict(busy=self.ctrl.has_pending_operations, status=self._status(),
+                                    emptyMessage=self._empty_message()),
+        }
+        for signal, values in groups.items():
+            changed = any(self.published.get(key, self) != value for key, value in values.items())
+            self.published.update(values)
+            if changed:
+                signal.emit()
+
+    def _task_summary(self):
+        tasks = self._tasks()
+        pending = [row for row in tasks if not row["completedGroup"]]
+        completed = [row for row in tasks if row["completedGroup"]]
+        self.model.update(pending + completed if self.expanded else pending)
+        return dict(tasks=tasks, completedCount=len(completed),
+                    canChooseParent=any(not row["pending"] and not row["parent"] and not row["assigned"]
+                                        for row in tasks))
+
+    @Property(QObject, constant=True)
+    def taskModel(self):
+        return self.model
+
+    @Slot(bool)
+    def setExpanded(self, expanded):
+        if expanded != self.expanded:
+            self.expanded = expanded
+            self.publish()
+
+    @Property(int, notify=tasksChanged)
+    def completedCount(self):
+        return self._value("completedCount")
+
+    @Property(bool, notify=tasksChanged)
+    def canChooseParent(self):
+        return self._value("canChooseParent")
+
+    def _value(self, key):
+        if key not in self.published:
+            self.publish()
+        return self.published[key]
+
+    @Property("QVariantList", notify=listsChanged)
+    def sources(self):
+        return self._value("sources")
+
+    @Property("QVariantMap", notify=listsChanged)
+    def selected(self):
+        return self._value("selected")
+
+    @Property("QVariantList", notify=tasksChanged)
+    def tasks(self):
+        return self._value("tasks")
+
+    @Property(bool, notify=stateChanged)
+    def busy(self):
+        # Read live: tests and dialogs poll it while operations start and finish.
+        return self.ctrl.has_pending_operations
+
+    @Property(str, notify=stateChanged)
+    def status(self):
+        return self._value("status")
+
+    @Property(str, notify=stateChanged)
+    def emptyMessage(self):
+        return self._value("emptyMessage")
+
     def error(self, error):
-        self.changed.emit()
+        self.publish()
         self.message.emit(operation_error(error))
 
     def sync_error(self, error):
@@ -212,23 +336,24 @@ class Backend(QObject):
     def reload(self, *_args):
         self.restore()
         item = self.ctrl.selected_list
-        self.changed.emit()
+        self.publish()
         if item is None:
             self.rows = []
-            self.changed.emit()
+            self.publish()
             return
         self.cache_missing = False
         if item.source != "local":
             snapshot = self.ctrl.cached_tasks(item)
             self.cache_missing = snapshot is None
             self.rows = self.present_tasks(snapshot or [])
-            self.changed.emit()
+            self.publish()
             return
         def loaded(tasks):
             if item == self.ctrl.selected_list:
                 self.rows = self.present_tasks(tasks)
-                self.changed.emit()
+                self.publish()
         self.ctrl.get_tasks_async(item, loaded, self.error)
+        self.publish()
 
     @Slot()
     def refresh(self, synchronize=True):
@@ -238,6 +363,7 @@ class Backend(QObject):
             for source, _name in accounts if synchronize else ():
                 self.ctrl.sync_account_async(source, self.reload, self.reload, self.sync_error)
         self.ctrl.discover_remote_async(found, self.error)
+        self.publish()
 
     @Slot(str, str)
     def select(self, source, list_id):
@@ -303,7 +429,7 @@ class Backend(QObject):
             elif action in operations:
                 method, args = operations[action]
                 method(selected, *args, *callbacks)
-        self.changed.emit()
+        self.publish()
 
     @Slot()
     def undoCompletion(self):
