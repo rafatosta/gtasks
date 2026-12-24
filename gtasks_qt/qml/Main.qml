@@ -28,6 +28,7 @@ Kirigami.ApplicationWindow {
 
     globalDrawer: ListsDrawer {
         id: drawer
+        objectName: "listsDrawer"
         window: win
         onSelected: (source, listId) => {
             // Settings and About cover the tasks; leave them to show the chosen list.

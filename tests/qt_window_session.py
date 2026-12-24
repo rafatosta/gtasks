@@ -41,19 +41,21 @@ def exercise():
 
 def check_saved():
     storage = SQLiteTaskRepository(Path(os.environ["XDG_DATA_HOME"]) / "gtasks/tasks.db")
-    if any(item.name == "QML test list" for item in storage.list_lists()):
-        QTimer.singleShot(100, check_choosing_leaves_preferences)
+    saved = next((item for item in storage.list_lists() if item.name == "QML test list"), None)
+    if saved:
+        QTimer.singleShot(100, lambda: check_choosing_leaves_preferences(saved.id))
     else:
         QTimer.singleShot(30, check_saved)
 
 
-def check_choosing_leaves_preferences():
+def check_choosing_leaves_preferences(list_id):
     try:
         window = next(w for w in QGuiApplication.topLevelWindows() if w.objectName() == "mainWindow")
         window.showPreferences()
         assert window.title() != "QML test list"
-        entry = find_item(window.contentItem(), "selectListButton")
-        assert QMetaObject.invokeMethod(entry, "clicked")
+        # Walking the item tree here crashes older PySide6: opening a page discards
+        # items whose Python wrappers are still alive. Emit what a click emits.
+        window.findChild(QObject, "listsDrawer").selected.emit("local", list_id)
         assert window.title() == "QML test list", window.title()
         QGuiApplication.exit(0)
     except Exception:
