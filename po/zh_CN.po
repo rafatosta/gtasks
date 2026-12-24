@@ -893,14 +893,6 @@ msgid "Organize local and Google tasks"
 msgstr "整理本地任务和 Google 任务"
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME and KDE Plasma. Start with lists on your computer without needing a Google account."
-msgstr "规划您的一天、整理项目，并跟踪已完成的事项。GTasks 将本地列表和 Google Tasks 汇集在一个适用于 GNOME 和 KDE Plasma 的自适应应用中。无需 Google 账户，即可从电脑上的列表开始使用。"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "GTasks chooses its interface automatically: it opens with a native GNOME interface (GTK and Libadwaita) on GNOME and other desktops, and with a native KDE Plasma interface (Qt and Kirigami) on Plasma, where Flatpak downloads the Plasma add-on automatically. You can also choose the interface in Preferences."
-msgstr "GTasks 会自动选择界面：在 GNOME 和其他桌面上使用原生 GNOME 界面（GTK 和 Libadwaita），在 Plasma 上使用原生 KDE Plasma 界面（Qt 和 Kirigami），Flatpak 会在 Plasma 上自动下载 Plasma 附加组件。您也可以在首选项中选择界面。"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks."
 msgstr "为任务添加备注和日期，按天、周、月或年重复，并通过子任务将其拆分为更小的步骤。"
 
@@ -916,16 +908,3 @@ msgstr "从任务菜单将任务的标题和备注复制到剪贴板。"
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "本地列表完全离线工作，并保存在您的电脑上。之前同步的 Google 列表和任务可以离线查看，新的子任务会保存在设备上，直到连接恢复；对 Google 项目的其他更改需要互联网连接。本地列表不会自动上传到 Google。"
-
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Organize tasks with the KDE Plasma interface"
-msgstr "使用 KDE Plasma 界面整理任务"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Edit tasks with the KDE Plasma interface"
-msgstr "使用 KDE Plasma 界面编辑任务"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Use the KDE Plasma interface in a narrow window"
-msgstr "在窄窗口中使用 KDE Plasma 界面"

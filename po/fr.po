@@ -944,14 +944,6 @@ msgid "Organize local and Google tasks"
 msgstr "Organisez vos tâches locales et Google"
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME and KDE Plasma. Start with lists on your computer without needing a Google account."
-msgstr "Planifiez votre journée, organisez vos projets et suivez ce que vous avez terminé. GTasks réunit des listes locales et Google Tasks dans une application adaptative pour GNOME et KDE Plasma. Commencez avec des listes sur votre ordinateur, sans avoir besoin d’un compte Google."
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "GTasks chooses its interface automatically: it opens with a native GNOME interface (GTK and Libadwaita) on GNOME and other desktops, and with a native KDE Plasma interface (Qt and Kirigami) on Plasma, where Flatpak downloads the Plasma add-on automatically. You can also choose the interface in Preferences."
-msgstr "GTasks choisit son interface automatiquement : il s’ouvre avec une interface GNOME native (GTK et Libadwaita) sous GNOME et les autres bureaux, et avec une interface KDE Plasma native (Qt et Kirigami) sous Plasma, où Flatpak télécharge automatiquement le module Plasma. Vous pouvez aussi choisir l’interface dans les Préférences."
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks."
 msgstr "Ajoutez des notes et des dates aux tâches, répétez-les chaque jour, semaine, mois ou année, et divisez-les en étapes plus petites avec des sous-tâches."
 
@@ -967,16 +959,3 @@ msgstr "Copiez le titre et les notes d’une tâche dans le presse-papiers depui
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "Les listes locales fonctionnent entièrement hors ligne et restent sur votre ordinateur. Les listes et tâches Google déjà synchronisées peuvent être consultées hors ligne, et les nouvelles sous-tâches sont conservées sur l’appareil jusqu’au retour de la connexion ; les autres modifications d’éléments Google nécessitent une connexion à Internet. Les listes locales ne sont pas envoyées automatiquement vers Google."
-
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Organize tasks with the KDE Plasma interface"
-msgstr "Organisez vos tâches avec l’interface KDE Plasma"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Edit tasks with the KDE Plasma interface"
-msgstr "Modifiez des tâches avec l’interface KDE Plasma"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Use the KDE Plasma interface in a narrow window"
-msgstr "Utilisez l’interface KDE Plasma dans une fenêtre étroite"

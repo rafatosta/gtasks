@@ -924,14 +924,6 @@ msgid "Organize local and Google tasks"
 msgstr "نظّم المهام المحلية ومهام Google"
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME and KDE Plasma. Start with lists on your computer without needing a Google account."
-msgstr "خطّط ليومك، ونظّم مشاريعك، وتابع ما أنجزته. يجمع GTasks القوائم المحلية و Google Tasks في تطبيق متكيّف لـ GNOME و KDE Plasma. ابدأ بقوائم على حاسوبك دون الحاجة إلى حساب Google."
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "GTasks chooses its interface automatically: it opens with a native GNOME interface (GTK and Libadwaita) on GNOME and other desktops, and with a native KDE Plasma interface (Qt and Kirigami) on Plasma, where Flatpak downloads the Plasma add-on automatically. You can also choose the interface in Preferences."
-msgstr "يختار GTasks واجهته تلقائيًا: يفتح بواجهة GNOME أصلية (GTK و Libadwaita) على GNOME وأسطح المكتب الأخرى، وبواجهة KDE Plasma أصلية (Qt و Kirigami) على Plasma، حيث ينزّل Flatpak إضافة Plasma تلقائيًا. يمكنك أيضًا اختيار الواجهة من التفضيلات."
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks."
 msgstr "أضف ملاحظات وتواريخ إلى المهام، وكرّرها يوميًا أو أسبوعيًا أو شهريًا أو سنويًا، وقسّمها إلى خطوات أصغر باستخدام المهام الفرعية."
 
@@ -947,16 +939,3 @@ msgstr "انسخ عنوان المهمة وملاحظاتها إلى الحاف�
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "تعمل القوائم المحلية دون اتصال بالكامل وتبقى على حاسوبك. يمكن عرض قوائم Google ومهامها التي تمت مزامنتها سابقًا دون اتصال، وتُحفظ المهام الفرعية الجديدة على الجهاز حتى يعود الاتصال؛ أما التغييرات الأخرى على عناصر Google فتتطلب اتصالًا بالإنترنت. لا تُرفع القوائم المحلية إلى Google تلقائيًا."
-
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Organize tasks with the KDE Plasma interface"
-msgstr "نظّم المهام باستخدام واجهة KDE Plasma"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Edit tasks with the KDE Plasma interface"
-msgstr "حرّر المهام باستخدام واجهة KDE Plasma"
-
-#: data/io.github.rafatosta.gtasks.metainfo.xml.in
-msgid "Use the KDE Plasma interface in a narrow window"
-msgstr "استخدم واجهة KDE Plasma في نافذة ضيقة"

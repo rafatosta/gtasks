@@ -26,7 +26,7 @@ class AboutMetadataTest(unittest.TestCase):
     def test_screenshots_reference_localized_pngs_at_immutable_urls(self):
         xml = ET.parse(ROOT / "data/io.github.rafatosta.gtasks.metainfo.xml.in")
         scenes = xml.findall("screenshots/screenshot")
-        self.assertEqual(len(scenes), 6)
+        self.assertEqual(len(scenes), 3)
         self.assertEqual(scenes[0].get("type"), "default")
         for scene in scenes:
             self.assertTrue(scene.findtext("caption"))

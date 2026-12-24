@@ -7,8 +7,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <description>
-    <p>Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME and KDE Plasma. Start with lists on your computer without needing a Google account.</p>
-    <p>GTasks chooses its interface automatically: it opens with a native GNOME interface (GTK and Libadwaita) on GNOME and other desktops, and with a native KDE Plasma interface (Qt and Kirigami) on Plasma, where Flatpak downloads the Plasma add-on automatically. You can also choose the interface in Preferences.</p>
+    <p>Plan your day, organize projects, and keep track of what you have finished. GTasks brings local lists and Google Tasks together in an adaptive application for GNOME. Start with lists on your computer without needing a Google account.</p>
     <ul>
       <li>Create and organize lists for work, studies, shopping, and personal projects.</li>
       <li>Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks.</li>
@@ -56,28 +55,12 @@
       <image type="source" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/compact-en_US.png</image>
       <image type="source" xml:lang="pt-BR" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/compact-pt_BR.png</image>
     </screenshot>
-    <screenshot>
-      <caption>Organize tasks with the KDE Plasma interface</caption>
-      <image type="source" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-tasks-en_US.png</image>
-      <image type="source" xml:lang="pt-BR" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-tasks-pt_BR.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Edit tasks with the KDE Plasma interface</caption>
-      <image type="source" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-editor-en_US.png</image>
-      <image type="source" xml:lang="pt-BR" width="900" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-editor-pt_BR.png</image>
-    </screenshot>
-    <screenshot>
-      <caption>Use the KDE Plasma interface in a narrow window</caption>
-      <image type="source" width="420" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-compact-en_US.png</image>
-      <image type="source" xml:lang="pt-BR" width="420" height="640">https://raw.githubusercontent.com/rafatosta/gtasks/827180347176baa924b36cd82b8cd8531627705e/data/screenshots/plasma-compact-pt_BR.png</image>
-    </screenshot>
   </screenshots>
   <releases>
     <release version="0.1.3" date="2026-12-21" type="stable">
       <description>
         <p>Performance and stability improvements.</p>
         <ul>
-          <li>Reduce memory usage in the KDE Plasma interface by updating only changed task rows.</li>
           <li>Allow the application to close while background synchronization is running.</li>
           <li>Load the spelling dictionary only when needed.</li>
         </ul>
@@ -85,9 +68,8 @@
     </release>
     <release version="0.1.2" date="2026-12-19" type="stable">
       <description>
-        <p>A native KDE Plasma interface and repeating tasks.</p>
+        <p>Repeating tasks and other task improvements.</p>
         <ul>
-          <li>Use a native KDE Plasma interface built with Kirigami, chosen automatically on Plasma or selected in Preferences.</li>
           <li>Repeat tasks daily, weekly, monthly, or yearly in local and Google lists.</li>
           <li>Add subtasks to Google lists while offline; they are sent when the connection returns.</li>
           <li>Copy a task's title and notes from the task menu.</li>
