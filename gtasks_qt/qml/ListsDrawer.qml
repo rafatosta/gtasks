@@ -57,11 +57,37 @@ Kirigami.GlobalDrawer {
                 id: lists
                 clip: true
                 model: backend.sources
+                // The arrows move between the lists, not between the accounts.
+                keyNavigationEnabled: false
+
+                function entries() {
+                    const found = [];
+                    for (let group = 0; group < count; group++) {
+                        const item = itemAtIndex(group);
+                        for (let row = 0; item && row < item.entries.count; row++)
+                            found.push(item.entries.itemAt(row));
+                    }
+                    return found;
+                }
+
+                function focusNear(entry, offset) {
+                    const all = entries();
+                    all[all.indexOf(entry) + offset]?.forceActiveFocus(Qt.TabFocusReason);
+                }
+
+                function reveal(entry) {
+                    const top = entry.mapToItem(contentItem, 0, 0).y;
+                    if (top < contentY)
+                        contentY = top;
+                    else if (top + entry.height > contentY + height)
+                        contentY = top + entry.height - height;
+                }
 
                 delegate: ColumnLayout {
                     id: sourceGroup
                     required property var modelData
                     required property int index
+                    readonly property alias entries: listEntries
 
                     width: ListView.view.width
                     spacing: 0
@@ -110,6 +136,7 @@ Kirigami.GlobalDrawer {
                     }
 
                     Repeater {
+                        id: listEntries
                         model: sourceGroup.modelData.lists
 
                         delegate: Delegates.RoundedItemDelegate {
@@ -118,10 +145,15 @@ Kirigami.GlobalDrawer {
 
                             objectName: "selectListButton"
                             Layout.fillWidth: true
-                            icon.name: "view-list-details"
                             text: modelData.name
                             highlighted: backend.selected.id === modelData.id && backend.selected.source === modelData.source
                             Accessible.name: modelData.name
+                            activeFocusOnTab: true
+                            onActiveFocusChanged: if (activeFocus) lists.reveal(listEntry)
+                            Keys.onUpPressed: lists.focusNear(listEntry, -1)
+                            Keys.onDownPressed: lists.focusNear(listEntry, 1)
+                            Keys.onReturnPressed: clicked()
+                            Keys.onEnterPressed: clicked()
 
                             contentItem: RowLayout {
                                 spacing: Kirigami.Units.smallSpacing
@@ -143,7 +175,7 @@ Kirigami.GlobalDrawer {
                                     QQC2.Menu {
                                         id: listMenu
                                         QQC2.MenuItem {
-                                            text: backend.text("Edit List")
+                                            text: backend.text("Edit List…")
                                             icon.name: "edit-rename"
                                             enabled: !backend.busy
                                             onTriggered: drawer.renameRequested(listEntry.modelData)

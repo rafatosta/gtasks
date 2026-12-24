@@ -12,7 +12,7 @@ FormCard.AboutPage {
         programLogo: "",
         desktopFileName: backend.appId,
         version: backend.version,
-        shortDescription: backend.text("A task manager for GNOME with local lists and Google Tasks."),
+        shortDescription: backend.text("A task manager with local lists and Google Tasks."),
         homepage: "https://github.com/rafatosta/gtasks",
         bugAddress: "https://github.com/rafatosta/gtasks/issues",
         copyrightStatement: "© 2026 Rafael Tosta",

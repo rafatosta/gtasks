@@ -939,3 +939,27 @@ msgstr "انسخ عنوان المهمة وملاحظاتها إلى الحاف�
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "تعمل القوائم المحلية دون اتصال بالكامل وتبقى على حاسوبك. يمكن عرض قوائم Google ومهامها التي تمت مزامنتها سابقًا دون اتصال، وتُحفظ المهام الفرعية الجديدة على الجهاز حتى يعود الاتصال؛ أما التغييرات الأخرى على عناصر Google فتتطلب اتصالًا بالإنترنت. لا تُرفع القوائم المحلية إلى Google تلقائيًا."
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Add Subtask…"
+msgstr "إضافة مهمة فرعية…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Choose a Parent Task…"
+msgstr "اختيار مهمة رئيسية…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Edit Details and Date…"
+msgstr "تحرير التفاصيل والتاريخ…"
+
+#: gtasks_qt/qml/ListsDrawer.qml
+msgid "Edit List…"
+msgstr "تحرير القائمة…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Move to Another List…"
+msgstr "الانتقال إلى قائمة أخرى…"
+
+#: gtasks_qt/qml/AboutPage.qml
+msgid "A task manager with local lists and Google Tasks."
+msgstr "مدير مهام مع القوائم المحلية ومهام جوجل."

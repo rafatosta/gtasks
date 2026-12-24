@@ -23,6 +23,11 @@ from gtasks.presentation import operation_error, partition_tasks, task_clipboard
 import shiboken6
 
 
+# Row that heads the completed tasks. It has the fields that every delegate reads.
+COMPLETED_HEADER = dict(id="completed-header", header=True, title="", subtitle="", description="",
+                        depth=0, completed=False, pending="", recurrence="", parent="", assigned=False)
+
+
 class TaskModel(QAbstractListModel):
     """Visible task rows. Updates touch only the rows that changed.
 
@@ -77,6 +82,7 @@ class Backend(QObject):
     # (task delegates, drawer, toolbar), and QML kept the discarded copies around.
     changed = Signal()
     listsChanged = Signal()
+    selectedChanged = Signal()
     tasksChanged = Signal()
     stateChanged = Signal()
     dispatch = Signal(object)
@@ -241,7 +247,9 @@ class Backend(QObject):
     def publish(self):
         """Announce only the groups whose values differ from what QML already has."""
         groups = {
-            self.listsChanged: dict(sources=self._sources(), selected=self._selected()),
+            # Apart from the lists: choosing one must not rebuild the drawer and drop its focus.
+            self.listsChanged: dict(sources=self._sources()),
+            self.selectedChanged: dict(selected=self._selected()),
             self.tasksChanged: self._task_summary(),
             self.stateChanged: dict(busy=self.ctrl.has_pending_operations, status=self._status(),
                                     emptyMessage=self._empty_message()),
@@ -256,7 +264,10 @@ class Backend(QObject):
         tasks = self._tasks()
         pending = [row for row in tasks if not row["completedGroup"]]
         completed = [row for row in tasks if row["completedGroup"]]
-        self.model.update(pending + completed if self.expanded else pending)
+        rows = pending
+        if completed:
+            rows = pending + [COMPLETED_HEADER] + (completed if self.expanded else [])
+        self.model.update(rows)
         return dict(tasks=tasks, completedCount=len(completed),
                     canChooseParent=any(not row["pending"] and not row["parent"] and not row["assigned"]
                                         for row in tasks))
@@ -288,7 +299,7 @@ class Backend(QObject):
     def sources(self):
         return self._value("sources")
 
-    @Property("QVariantMap", notify=listsChanged)
+    @Property("QVariantMap", notify=selectedChanged)
     def selected(self):
         return self._value("selected")
 
@@ -320,7 +331,9 @@ class Backend(QObject):
     def present_tasks(self, tasks):
         active, completed = partition_tasks(tasks)
         by_id = {item.id: item for item in tasks}
-        return [dict(asdict(item), depth=depth, subtitle=task_subtitle(item, by_id),
+        # The indentation already shows the parent; screen readers get it in words.
+        return [dict(asdict(item), depth=depth, subtitle=task_subtitle(item, by_id, show_parent=not depth),
+                     description=task_subtitle(item, by_id),
                      completedGroup=is_completed)
                 for group, is_completed in ((active, False), (completed, True))
                 for item, depth in group]

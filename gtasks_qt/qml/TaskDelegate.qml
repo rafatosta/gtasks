@@ -5,26 +5,41 @@ import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.delegates as Delegates
 
 /// One task. Only the check box changes its completion. Clicking the row opens its
-/// options and double-clicking it opens the editor, as in the GNOME interface.
+/// options and double-clicking it opens the editor, as in the GNOME interface. The
+/// model also has one row that heads the completed tasks and expands them.
 Delegates.RoundedItemDelegate {
     id: row
 
     required property var modelData
     required property Kirigami.ApplicationWindow window
 
+    property bool expanded: false
+    readonly property bool header: !!modelData.header
+
+    signal toggleCompleted
+
     readonly property bool confirmed: modelData.pending !== "unconfirmed"
 
     width: ListView.view.width
     leftPadding: Kirigami.Units.largeSpacing + modelData.depth * Kirigami.Units.gridUnit * 1.5
-    text: modelData.title
+    text: header ? backend.text("Completed ({count})").replace("{count}", backend.completedCount) : modelData.title
     highlighted: false
-    Accessible.name: modelData.title
-    Accessible.description: modelData.subtitle
+    Accessible.role: header ? Accessible.Button : Accessible.ListItem
+    Accessible.name: text
+    Accessible.description: modelData.description
 
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing
 
+        Kirigami.Icon {
+            visible: row.header
+            source: row.expanded ? "arrow-down" : "arrow-right"
+            implicitWidth: Kirigami.Units.iconSizes.small
+            implicitHeight: implicitWidth
+        }
+
         QQC2.CheckBox {
+            visible: !row.header
             checked: row.modelData.completed
             enabled: !row.modelData.pending
             Accessible.name: row.modelData.title
@@ -54,6 +69,7 @@ Delegates.RoundedItemDelegate {
         }
 
         QQC2.ToolButton {
+            visible: !row.header
             icon.name: "overflow-menu"
             text: backend.text("Options for {name}").replace("{name}", () => row.modelData.title)
             display: QQC2.AbstractButton.IconOnly
@@ -65,8 +81,10 @@ Delegates.RoundedItemDelegate {
     }
 
     // A single click waits for the double-click interval before opening the menu.
-    onClicked: menuDelay.restart()
+    onClicked: header ? toggleCompleted() : menuDelay.restart()
     onDoubleClicked: {
+        if (header)
+            return;
         menuDelay.stop();
         if (confirmed)
             window.edit("edit", modelData);
@@ -81,7 +99,7 @@ Delegates.RoundedItemDelegate {
     QQC2.Menu {
         id: menu
         QQC2.MenuItem {
-            text: backend.text("Edit Details and Date")
+            text: backend.text("Edit Details and Date…")
             icon.name: "document-edit"
             enabled: row.confirmed
             onTriggered: row.window.edit("edit", row.modelData)
@@ -92,19 +110,19 @@ Delegates.RoundedItemDelegate {
             onTriggered: backend.copyTask(row.modelData.title, row.modelData.notes)
         }
         QQC2.MenuItem {
-            text: backend.text("Add Subtask")
+            text: backend.text("Add Subtask…")
             icon.name: "list-add"
             enabled: !row.modelData.parent && !row.modelData.pending && !row.modelData.assigned
             onTriggered: row.window.edit("subtask", row.modelData)
         }
         QQC2.MenuItem {
-            text: backend.text("Move to Another List")
+            text: backend.text("Move to Another List…")
             icon.name: "go-jump"
             enabled: row.confirmed
             onTriggered: row.window.edit("move", row.modelData)
         }
         QQC2.MenuItem {
-            text: backend.text("Choose a Parent Task")
+            text: backend.text("Choose a Parent Task…")
             icon.name: "go-up"
             visible: !!row.modelData.parent && !!row.modelData.pending && row.confirmed
             height: visible ? implicitHeight : 0

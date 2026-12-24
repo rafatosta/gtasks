@@ -908,3 +908,27 @@ msgstr "从任务菜单将任务的标题和备注复制到剪贴板。"
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "本地列表完全离线工作，并保存在您的电脑上。之前同步的 Google 列表和任务可以离线查看，新的子任务会保存在设备上，直到连接恢复；对 Google 项目的其他更改需要互联网连接。本地列表不会自动上传到 Google。"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Add Subtask…"
+msgstr "添加子任务…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Choose a Parent Task…"
+msgstr "选择父任务…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Edit Details and Date…"
+msgstr "编辑详细信息和日期…"
+
+#: gtasks_qt/qml/ListsDrawer.qml
+msgid "Edit List…"
+msgstr "编辑列表…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Move to Another List…"
+msgstr "移至另一个列表…"
+
+#: gtasks_qt/qml/AboutPage.qml
+msgid "A task manager with local lists and Google Tasks."
+msgstr "具有本地列表和 Google 任务的任务管理器。"

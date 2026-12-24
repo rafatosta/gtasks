@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.delegates as Delegates
 
 /// Tasks of the selected list: an entry to add one, the pending tasks with their
 /// subtasks, and the completed ones in a section that can be expanded.
@@ -109,16 +108,8 @@ Kirigami.ScrollablePage {
 
         delegate: TaskDelegate {
             window: page.window
-        }
-
-        footer: Delegates.RoundedItemDelegate {
-            width: ListView.view.width
-            visible: backend.completedCount > 0
-            height: visible ? implicitHeight : 0
-            icon.name: page.expanded ? "arrow-down" : "arrow-right"
-            text: backend.text("Completed ({count})").replace("{count}", backend.completedCount)
-            Accessible.role: Accessible.Button
-            onClicked: page.expanded = !page.expanded
+            expanded: page.expanded
+            onToggleCompleted: page.expanded = !page.expanded
         }
 
         Kirigami.PlaceholderMessage {

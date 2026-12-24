@@ -41,7 +41,8 @@ QQC.TextField {
                 x: Math.min(startRect.x, endRect.x) - field.leftPadding
                 width: Math.abs(endRect.x - startRect.x)
                 height: 1
-                y: startRect.y + startRect.height - 1
+                // positionToRectangle leaves out the vertical padding; the cursor has it.
+                y: field.cursorRectangle.y + field.cursorRectangle.height - 1
                 color: Kirigami.Theme.negativeTextColor
             }
         }

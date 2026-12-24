@@ -18,6 +18,7 @@ FormCard.FormCardDialog {
     objectName: "taskEditor"
     title: backend.text("Edit Task")
     width: Math.min(parent.width - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 26)
+    height: Math.min(implicitHeight, parent.height - Kirigami.Units.gridUnit * 2)
     standardButtons: QQC2.Dialog.NoButton
 
     function load(row) {
@@ -30,6 +31,27 @@ FormCard.FormCardDialog {
         repeat.currentIndex = Math.max(0, rules.indexOf(row.recurrence || ""));
         open();
         title.forceActiveFocus();
+    }
+
+    /// Keeps the field reached with the keyboard in sight.
+    function reveal(item) {
+        for (let parent = item; parent !== fields; parent = parent.parent) {
+            if (!parent)
+                return;
+        }
+        const flickable = scroll.contentItem;
+        const top = item.mapToItem(fields, 0, 0).y;
+        if (top < flickable.contentY)
+            flickable.contentY = top;
+        else if (top + item.height > flickable.contentY + flickable.height)
+            flickable.contentY = Math.min(top, top + item.height - flickable.height);
+    }
+
+    Connections {
+        target: dialog.opened ? applicationWindow() : null
+        function onActiveFocusItemChanged() {
+            dialog.reveal(applicationWindow().activeFocusItem);
+        }
     }
 
     function parseDay(text) {
@@ -63,119 +85,137 @@ FormCard.FormCardDialog {
         }
     }
 
-    FormCard.AbstractFormDelegate {
-        Layout.fillWidth: true
-        background: null
-        contentItem: ColumnLayout {
-            spacing: Kirigami.Units.smallSpacing
-            QQC2.Label {
-                text: backend.text("Title")
-                Layout.fillWidth: true
-            }
-            SpellField {
-                id: title
-                objectName: "titleEntry"
-                Layout.fillWidth: true
-                Accessible.name: backend.text("Title")
-                onAccepted: if (saveButton.enabled) dialog.save()
-            }
-        }
-    }
+    // Large fonts and low windows leave less room than the fields need, so they
+    // scroll above the buttons.
+    contentItem: QQC2.ScrollView {
+        id: scroll
+        contentWidth: availableWidth
+        QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
-    FormCard.FormDelegateSeparator {}
+        ColumnLayout {
+            id: fields
+            width: scroll.availableWidth
+            spacing: 0
 
-    FormCard.AbstractFormDelegate {
-        Layout.fillWidth: true
-        background: null
-        contentItem: ColumnLayout {
-            spacing: Kirigami.Units.smallSpacing
-            QQC2.Label {
-                text: backend.text("Details")
+            FormCard.AbstractFormDelegate {
                 Layout.fillWidth: true
-            }
-            QQC2.ScrollView {
-                Layout.fillWidth: true
-                Layout.preferredHeight: Kirigami.Units.gridUnit * 6
-                QQC2.TextArea {
-                    id: notes
-                    readOnly: !!dialog.record.assigned
-                    wrapMode: TextEdit.Wrap
-                    placeholderText: backend.text("Details")
-                    Accessible.name: backend.text("Task Details")
-                    Component.onCompleted: backend.highlight(textDocument)
-                    SpellingMenu {
-                        id: notesMenu
-                        editor: notes
+                background: null
+                contentItem: ColumnLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    QQC2.Label {
+                        text: backend.text("Title")
+                        Layout.fillWidth: true
                     }
-                    TapHandler {
-                        acceptedButtons: Qt.RightButton
-                        onTapped: point => notesMenu.openAt(notes.positionAt(point.position.x, point.position.y), point.position.x, point.position.y)
+                    SpellField {
+                        id: title
+                        objectName: "titleEntry"
+                        Layout.fillWidth: true
+                        Accessible.name: backend.text("Title")
+                        onAccepted: if (saveButton.enabled) dialog.save()
                     }
                 }
             }
-            QQC2.Label {
+
+            FormCard.FormDelegateSeparator {}
+
+            FormCard.AbstractFormDelegate {
                 Layout.fillWidth: true
-                text: dialog.record.assigned ? backend.text("The details of this task are managed by Google.")
-                                             : backend.text("Right-click to see suggestions and choose a language.")
-                wrapMode: Text.Wrap
-                font: Kirigami.Theme.smallFont
-                opacity: 0.7
+                background: null
+                contentItem: ColumnLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    QQC2.Label {
+                        text: backend.text("Details")
+                        Layout.fillWidth: true
+                    }
+                    QQC2.ScrollView {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: Kirigami.Units.gridUnit * 6
+                        QQC2.TextArea {
+                            id: notes
+                            readOnly: !!dialog.record.assigned
+                            wrapMode: TextEdit.Wrap
+                            placeholderText: backend.text("Details")
+                            Accessible.name: backend.text("Task Details")
+                            // Tab leaves the field instead of typing a tab, so the keyboard reaches the rest.
+                            Keys.priority: Keys.BeforeItem
+                            Keys.onTabPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+                            Keys.onBacktabPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
+                            Component.onCompleted: backend.highlight(textDocument)
+                            SpellingMenu {
+                                id: notesMenu
+                                editor: notes
+                            }
+                            TapHandler {
+                                acceptedButtons: Qt.RightButton
+                                onTapped: point => notesMenu.openAt(notes.positionAt(point.position.x, point.position.y), point.position.x, point.position.y)
+                            }
+                        }
+                    }
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        visible: !!dialog.record.assigned
+                        text: backend.text("The details of this task are managed by Google.")
+                        wrapMode: Text.Wrap
+                        font: Kirigami.Theme.smallFont
+                        opacity: 0.7
+                    }
+                }
+            }
+
+            FormCard.FormDelegateSeparator {}
+
+            FormCard.FormCheckDelegate {
+                id: dated
+                text: backend.text("Set a Date")
+                description: backend.text("The day scheduled for this task.")
+            }
+
+            FormCard.FormDateTimeDelegate {
+                id: date
+                enabled: dated.checked
+                text: backend.text("Date")
+                dateTimeDisplay: FormCard.FormDateTimeDelegate.DateTimeDisplay.Date
+            }
+
+            FormCard.AbstractFormDelegate {
+                Layout.fillWidth: true
+                background: null
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+                    QQC2.Button {
+                        text: backend.text("Today")
+                        icon.name: "go-jump-today"
+                        onClicked: dialog.chooseDay(0)
+                    }
+                    QQC2.Button {
+                        text: backend.text("Tomorrow")
+                        onClicked: dialog.chooseDay(1)
+                    }
+                    Item {
+                        Layout.fillWidth: true
+                    }
+                }
+            }
+
+            FormCard.FormDelegateSeparator {
+                visible: dialog.canRepeat
+            }
+
+            FormCard.FormComboBoxDelegate {
+                id: repeat
+                visible: dialog.canRepeat
+                text: backend.text("Repeat")
+                model: backend.repeatLabels()
+            }
+
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                Layout.margins: Kirigami.Units.largeSpacing
+                type: Kirigami.MessageType.Error
+                visible: text.length > 0
+                text: dialog.needsDate ? backend.text("Set a date before repeating a task.") : dialog.error
             }
         }
-    }
-
-    FormCard.FormDelegateSeparator {}
-
-    FormCard.FormSwitchDelegate {
-        id: dated
-        text: backend.text("Set a Date")
-        description: backend.text("The day scheduled for this task.")
-    }
-
-    FormCard.FormDateTimeDelegate {
-        id: date
-        enabled: dated.checked
-        text: backend.text("Date")
-        dateTimeDisplay: FormCard.FormDateTimeDelegate.DateTimeDisplay.Date
-    }
-
-    FormCard.AbstractFormDelegate {
-        Layout.fillWidth: true
-        background: null
-        contentItem: RowLayout {
-            spacing: Kirigami.Units.smallSpacing
-            QQC2.Button {
-                text: backend.text("Today")
-                icon.name: "go-jump-today"
-                onClicked: dialog.chooseDay(0)
-            }
-            QQC2.Button {
-                text: backend.text("Tomorrow")
-                onClicked: dialog.chooseDay(1)
-            }
-            Item {
-                Layout.fillWidth: true
-            }
-        }
-    }
-
-    FormCard.FormDelegateSeparator {
-        visible: dialog.canRepeat
-    }
-
-    FormCard.FormComboBoxDelegate {
-        id: repeat
-        visible: dialog.canRepeat
-        text: backend.text("Repeat")
-        model: backend.repeatLabels()
-    }
-
-    Kirigami.InlineMessage {
-        Layout.fillWidth: true
-        Layout.margins: Kirigami.Units.largeSpacing
-        type: Kirigami.MessageType.Error
-        visible: text.length > 0
-        text: dialog.needsDate ? backend.text("Set a date before repeating a task.") : dialog.error
     }
 
     footer: QQC2.DialogButtonBox {

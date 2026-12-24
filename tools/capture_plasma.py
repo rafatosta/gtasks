@@ -39,7 +39,7 @@ def capture(language, folder):
     output = ROOT / "data/screenshots"
 
     def ready():
-        window = next(w for w in QGuiApplication.topLevelWindows() if w.title() == "GTasks")
+        window = next(w for w in QGuiApplication.topLevelWindows() if w.objectName() == "mainWindow")
         window.resize(900, 640)
         backend = qmlContext(window).contextProperty("backend")
         backend.select(source, trip.id)

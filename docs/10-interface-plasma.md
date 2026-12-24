@@ -14,7 +14,7 @@ o comportamento de um aplicativo KDE. O `Backend` em
 | Listas | `AdwNavigationSplitView`, barra lateral | `Kirigami.GlobalDrawer` fixo em janelas largas e gaveta em janelas estreitas, com `Kirigami.ListSectionHeader` e `RoundedItemDelegate` | `ListsDrawer.qml` |
 | Tarefas | `AdwActionRow` em lista | `Kirigami.ScrollablePage`, `RoundedItemDelegate` com `SubtitleContentItem` | `TasksPage.qml`, `TaskDelegate.qml` |
 | Estado vazio | `AdwStatusPage` | `Kirigami.PlaceholderMessage` e `Kirigami.LoadingPlaceholder` | `TasksPage.qml` |
-| Editor de tarefa | `AdwDialog` com linhas de formulário | `FormCard.FormCardDialog`, `FormSwitchDelegate`, `FormDateTimeDelegate`, `FormComboBoxDelegate` | `TaskEditorDialog.qml` |
+| Editor de tarefa | `AdwDialog` com linhas de formulário | `FormCard.FormCardDialog` com conteúdo rolável, `FormCheckDelegate`, `FormDateTimeDelegate`, `FormComboBoxDelegate` | `TaskEditorDialog.qml` |
 | Nome de lista e subtarefa | `AdwAlertDialog` com campo | `FormCard.FormCardDialog` | `NameDialog.qml` |
 | Mover e escolher tarefa-mãe | `AdwAlertDialog` com `AdwComboRow` | `FormCard.FormCardDialog` com `FormComboBoxDelegate` | `ChoiceDialog.qml` |
 | Exclusão e reinício | `AdwAlertDialog` | `Kirigami.PromptDialog` | `DeleteDialog.qml`, `Main.qml` |
@@ -26,7 +26,12 @@ o comportamento de um aplicativo KDE. O `Backend` em
 Preferências, Atalhos de teclado, Sobre e Sair ficam no rodapé da gaveta, como no
 DriveSync. O menu da página (F10) repete essas ações. Em janelas estreitas, a
 gaveta abre sozinha enquanto nenhuma lista estiver escolhida e fecha ao escolher
-uma.
+uma. Escolher uma lista também sai de Preferências e Sobre.
+
+Na gaveta, o Tab e as setas passam pelas listas, e Enter ou Espaço abre a lista em
+foco. O título "Concluídas" é uma linha do `TaskModel`, logo antes das tarefas
+concluídas. O Kirigami já registra Alt+Left para voltar. Não registre o mesmo
+atalho de novo, porque o Qt ignora os dois quando há ambiguidade.
 
 Os campos de texto continuam em `SpellField.qml` e `SpellingMenu.qml`, com a
 correção ortográfica do Backend. O editor só fecha quando o Core confirma o

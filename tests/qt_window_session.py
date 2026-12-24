@@ -23,7 +23,7 @@ def find_item(item, name):
 def exercise():
     try:
         assert "gi.repository.Gtk" not in sys.modules
-        window = next(w for w in QGuiApplication.topLevelWindows() if w.title() == "GTasks")
+        window = next(w for w in QGuiApplication.topLevelWindows() if w.objectName() == "mainWindow")
         create = find_item(window.contentItem(), "createListButton")
         assert create is not None and create.isVisible()
         assert QMetaObject.invokeMethod(create, "clicked")
@@ -42,9 +42,23 @@ def exercise():
 def check_saved():
     storage = SQLiteTaskRepository(Path(os.environ["XDG_DATA_HOME"]) / "gtasks/tasks.db")
     if any(item.name == "QML test list" for item in storage.list_lists()):
-        QGuiApplication.exit(0)
+        QTimer.singleShot(100, check_choosing_leaves_preferences)
     else:
         QTimer.singleShot(30, check_saved)
+
+
+def check_choosing_leaves_preferences():
+    try:
+        window = next(w for w in QGuiApplication.topLevelWindows() if w.objectName() == "mainWindow")
+        window.showPreferences()
+        assert window.title() != "QML test list"
+        entry = find_item(window.contentItem(), "selectListButton")
+        assert QMetaObject.invokeMethod(entry, "clicked")
+        assert window.title() == "QML test list", window.title()
+        QGuiApplication.exit(0)
+    except Exception:
+        traceback.print_exc()
+        QGuiApplication.exit(1)
 
 
 if __name__ == "__main__":

@@ -7,8 +7,10 @@ import org.kde.kirigami as Kirigami
 /// short questions open as dialogs.
 Kirigami.ApplicationWindow {
     id: win
+    objectName: "mainWindow"
 
-    title: "GTasks"
+    // The page on screen, so windows can be told apart in the task manager.
+    title: (pageStack.layers.depth > 1 ? pageStack.layers.currentItem?.title : backend.selected.name) || "GTasks"
     width: Kirigami.Units.gridUnit * 50
     height: Kirigami.Units.gridUnit * 36
     minimumWidth: Kirigami.Units.gridUnit * 20
@@ -27,7 +29,11 @@ Kirigami.ApplicationWindow {
     globalDrawer: ListsDrawer {
         id: drawer
         window: win
-        onSelected: (source, listId) => backend.select(source, listId)
+        onSelected: (source, listId) => {
+            // Settings and About cover the tasks; leave them to show the chosen list.
+            win.pageStack.layers.clear();
+            backend.select(source, listId);
+        }
         onCreateRequested: source => win.edit("createList", { source: source })
         onRenameRequested: list => win.edit("renameList", list)
         onDeleteRequested: list => win.edit("deleteList", list)
@@ -149,22 +155,12 @@ Kirigami.ApplicationWindow {
         onActivated: backend.refresh()
     }
     Shortcut {
-        sequences: ["Ctrl+?", "Ctrl+Shift+/"]
+        sequence: "Ctrl+?"
         onActivated: shortcutsDialog.open()
     }
     Shortcut {
         sequence: "Ctrl+,"
         onActivated: win.showPreferences()
-    }
-    Shortcut {
-        sequence: "Alt+Left"
-        onActivated: {
-            if (win.pageStack.layers.depth > 1) {
-                win.pageStack.layers.pop();
-            } else if (drawer.modal) {
-                drawer.open();
-            }
-        }
     }
     Shortcut {
         sequence: "F10"

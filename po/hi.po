@@ -947,3 +947,27 @@ msgstr "कार्य मेनू से किसी कार्य का 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "स्थानीय सूचियाँ पूरी तरह ऑफ़लाइन काम करती हैं और आपके कंप्यूटर पर रहती हैं। पहले से सिंक की गई Google सूचियाँ और कार्य ऑफ़लाइन देखे जा सकते हैं, और नए उपकार्य कनेक्शन लौटने तक डिवाइस पर रखे जाते हैं; Google आइटम में अन्य बदलावों के लिए इंटरनेट कनेक्शन आवश्यक है। स्थानीय सूचियाँ Google पर स्वचालित रूप से अपलोड नहीं होतीं।"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Add Subtask…"
+msgstr "उपकार्य जोड़ें…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Choose a Parent Task…"
+msgstr "मुख्य कार्य चुनें…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Edit Details and Date…"
+msgstr "विवरण और दिनांक संपादित करें…"
+
+#: gtasks_qt/qml/ListsDrawer.qml
+msgid "Edit List…"
+msgstr "सूची संपादित करें…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Move to Another List…"
+msgstr "दूसरी सूची पर जाएँ…"
+
+#: gtasks_qt/qml/AboutPage.qml
+msgid "A task manager with local lists and Google Tasks."
+msgstr "स्थानीय सूचियों और Google कार्यों के साथ एक कार्य प्रबंधक।"

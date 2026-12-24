@@ -883,3 +883,27 @@ msgstr "Copie o título e as notas de uma tarefa para a área de transferência 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "As listas locais funcionam totalmente offline e ficam no seu computador. Listas e tarefas do Google sincronizadas anteriormente podem ser vistas offline, e novas subtarefas ficam guardadas no dispositivo até a conexão voltar; outras alterações em itens do Google exigem conexão com a internet. As listas locais não são enviadas automaticamente ao Google."
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Add Subtask…"
+msgstr "Adicionar subtarefa…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Choose a Parent Task…"
+msgstr "Escolher tarefa principal…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Edit Details and Date…"
+msgstr "Editar detalhes e data…"
+
+#: gtasks_qt/qml/ListsDrawer.qml
+msgid "Edit List…"
+msgstr "Editar lista…"
+
+#: gtasks_qt/qml/TaskDelegate.qml
+msgid "Move to Another List…"
+msgstr "Mover para outra lista…"
+
+#: gtasks_qt/qml/AboutPage.qml
+msgid "A task manager with local lists and Google Tasks."
+msgstr "Gerenciador de tarefas com listas locais e Google Tasks."
