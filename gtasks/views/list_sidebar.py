@@ -139,8 +139,10 @@ class ListSidebar(Gtk.ScrolledWindow):
         on_edit_list: Callable[[TaskList], None],
         on_delete_list: Callable[[TaskList], None],
         on_export_list: Callable[[TaskList], None],
+        on_select_all: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(vexpand=True)
+        self._on_select_all = on_select_all
         self._on_edit_list = on_edit_list
         self._on_delete_list = on_delete_list
         self._on_export_list = on_export_list
@@ -154,6 +156,21 @@ class ListSidebar(Gtk.ScrolledWindow):
         sidebar.set_margin_start(12)
         sidebar.set_margin_end(12)
         sidebar.set_margin_bottom(12)
+
+        # All tasks of every source, above the lists they come from.
+        self._all_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE, visible=False)
+        self._all_box.add_css_class("navigation-sidebar")
+        content = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        for side, margin in (("top", 10), ("bottom", 10), ("start", 12), ("end", 12)):
+            getattr(content, f"set_margin_{side}")(margin)
+        content.append(Gtk.Image.new_from_icon_name("view-list-symbolic"))
+        content.append(Gtk.Label(label=_("All Tasks"), xalign=0, ellipsize=Pango.EllipsizeMode.END))
+        self._all_active = False
+        self._all_row = Gtk.ListBoxRow(child=content)
+        self._all_box.append(self._all_row)
+        self._all_box.connect("row-selected", self._all_focused)
+        self._all_box.connect("row-activated", self._all_activated)
+        sidebar.append(self._all_box)
 
         local = self._new_group("local", _("On This Device"))
         sidebar.append(local)
@@ -215,7 +232,9 @@ class ListSidebar(Gtk.ScrolledWindow):
             self._accounts_box.append(self._new_group(source_id, identity))
         self._updating = False
 
-    def set_lists(self, lists: list[TaskList], selected: TaskList | None) -> None:
+    def set_lists(
+        self, lists: list[TaskList], selected: TaskList | None, *, all_selected: bool = False
+    ) -> None:
         grouped: dict[str, list[TaskList]] = {
             source_id: [] for source_id in self._groups
         }
@@ -229,12 +248,35 @@ class ListSidebar(Gtk.ScrolledWindow):
                 grouped[source_id],
                 selected if selected is not None and selected.source == source_id else None,
             )
+        self._all_box.set_visible(self._on_select_all is not None and bool(lists))
+        self._set_all_active(all_selected)
         self._updating = False
+
+    def _set_all_active(self, active: bool) -> None:
+        self._all_active = active
+        if active:
+            self._all_box.select_row(self._all_row)
+        else:
+            self._all_box.unselect_all()
+
+    def _all_focused(self, box: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
+        # GTK selects a row that only receives focus, as when the window opens.
+        if row is not None and not self._all_active:
+            box.unselect_all()
+
+    def _all_activated(self, _box: Gtk.ListBox, _row: Gtk.ListBoxRow) -> None:
+        self._set_all_active(True)
+        self._updating = True
+        for group in self._groups.values():
+            group.unselect()
+        self._updating = False
+        self._on_select_all()
 
     def _selected(self, source_id: str, list_id: str) -> None:
         if self._updating:
             return
         self._updating = True
+        self._set_all_active(False)
         for other_id, group in self._groups.items():
             if other_id != source_id:
                 group.unselect()

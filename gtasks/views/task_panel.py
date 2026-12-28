@@ -5,30 +5,63 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, Gio, GLib, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk, Pango
 
 from gtasks.i18n import _
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.views.spellcheck import attach_entry_spellcheck
-from gtasks.presentation import partition_tasks, task_subtitle
+from gtasks.presentation import TaskSection, partition_tasks, task_subtitle
+
+
+def _task_menu(task: Task, on_task_action: Callable[[Task, str], None]) -> Gtk.Popover:
+    popup = Gtk.Popover()
+    actions = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    for label, action in ((_("Edit Details and Date"), "edit"),
+                          (_("Copy Task"), "copy"),
+                          (_("Add Subtask"), "subtask"),
+                          (_("Move to Another List"), "move"),
+                          (_("Choose a Parent Task"), "reparent"),
+                          (_("Send as Standalone Task"), "promote"),
+                          (_("Delete Task"), "delete")):
+        if action in ("promote", "reparent") and (not task.pending or not task.parent):
+            continue
+        button = Gtk.Button(label=label)
+        button.add_css_class("flat")
+        if action == "delete":
+            button.add_css_class("destructive-action")
+        if ((action == "subtask" and (task.assigned or task.parent or task.pending))
+                or (task.pending == "unconfirmed" and action in ("edit", "move", "promote", "reparent"))):
+            button.set_sensitive(False)
+        def activate(btn, item=task, name=action, callback=on_task_action):
+            popover = btn.get_ancestor(Gtk.Popover)
+            if popover is not None:
+                popover.popdown()
+            callback(item, name)
+        button.connect("clicked", activate)
+        actions.append(button)
+    popup.set_child(actions)
+    return popup
 
 
 class TaskPanel(Gtk.Box):
-    """Displays the selected list and emits user actions."""
+    """Displays the selected list, or sections of several lists, and emits user actions."""
 
     def __init__(
         self,
         on_add_task: Callable[[str], None],
-        on_toggle_task: Callable[[str, bool], None],
-        on_task_action: Callable[[Task, str], None] | None = None,
+        on_toggle_task: Callable[[str, bool, TaskList | None], None],
+        on_task_action: Callable[[Task, str, TaskList | None], None] | None = None,
         settings: Gio.Settings | None = None,
     ) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         self._on_task_action = on_task_action
         self._on_add_task = on_add_task
         self._on_toggle_task = on_toggle_task
+        self._task_list: TaskList | None = None
         self._tasks: list[Task] = []
+        self._sections: list[TaskSection] | None = None
+        self._sections_note = ""
         self._empty_message: str | None = None
         self._current_list_key: tuple[str, str] | None = None
         self._completed_expanded = False
@@ -54,6 +87,7 @@ class TaskPanel(Gtk.Box):
         self._add_button.set_tooltip_text(_("Add Task"))
         self._add_button.connect("clicked", self._submit_task)
         add_row.append(self._add_button)
+        self._add_row = add_row
         self.append(add_row)
 
         self._list_box = Gtk.ListBox()
@@ -79,6 +113,8 @@ class TaskPanel(Gtk.Box):
             getattr(list_content, f"set_margin_{side}")(6)
         list_content.append(self._list_box)
         list_content.append(self._completed_list_box)
+        self._sections_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24, visible=False)
+        list_content.append(self._sections_box)
         scroll = Gtk.ScrolledWindow(vexpand=True)
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroll.set_child(list_content)
@@ -99,6 +135,8 @@ class TaskPanel(Gtk.Box):
         if key != self._current_list_key:
             self._current_list_key = key
             self._set_completed_expanded(False)
+        self._task_list = task_list
+        self._add_row.set_visible(True)
         self.set_input_enabled(task_list is not None)
 
     def set_input_enabled(self, enabled: bool) -> None:
@@ -111,6 +149,7 @@ class TaskPanel(Gtk.Box):
     def show_message(self, message: str) -> None:
         self._tasks = []
         self._empty_message = None
+        self._sections = None
         self._clear_rows()
         self._list_box.set_visible(False)
         self._completed_list_box.set_visible(False)
@@ -121,6 +160,7 @@ class TaskPanel(Gtk.Box):
         self, tasks: list[Task], empty_message: str | None = None
     ) -> None:
         self._tasks = list(tasks)
+        self._sections = None
         self._empty_message = empty_message
         expanded = self._completed_expanded
         self._clear_rows()
@@ -129,14 +169,16 @@ class TaskPanel(Gtk.Box):
         by_id = {task.id: task for task in tasks}
         active_ordered, completed_ordered = partition_tasks(tasks)
         for task, depth in active_ordered:
-            self._list_box.append(self._build_task_row(task, depth, by_id))
+            self._list_box.append(self._build_task_row(
+                task, depth, self._task_list, task_subtitle(task, by_id)))
         self._list_box.set_visible(bool(active_ordered))
         if completed_ordered:
             self._completed_expander.set_title(
                 _("Completed ({count})").format(count=len(completed_ordered))
             )
             for task, depth in completed_ordered:
-                row = self._build_task_row(task, depth, by_id)
+                row = self._build_task_row(
+                    task, depth, self._task_list, task_subtitle(task, by_id))
                 self._completed_expander.add_row(row)
                 self._completed_rows.append(row)
             self._set_completed_expanded(expanded)
@@ -145,55 +187,78 @@ class TaskPanel(Gtk.Box):
             self._set_completed_expanded(False)
             self._completed_list_box.set_visible(False)
 
+    def hide_input(self) -> None:
+        """Several lists are shown, so a new task would have no destination."""
+        self._add_row.set_visible(False)
+        self.set_input_enabled(False)
+
+    def show_sections(
+        self, sections: list[TaskSection], note: str = "", *, force: bool = True
+    ) -> None:
+        """Show tasks of several lists; without force, identical content is kept."""
+        if not force and sections == self._sections and note == self._sections_note:
+            return
+        self._tasks = []
+        self._sections = list(sections)
+        self._sections_note = note
+        self._clear_rows()
+        self._list_box.set_visible(False)
+        self._completed_list_box.set_visible(False)
+        for section in sections:
+            self._sections_box.append(self._build_section(section))
+        if note:
+            label = Gtk.Label(label=note, xalign=0, wrap=True)
+            label.add_css_class("dim-label")
+            self._sections_box.append(label)
+        self._sections_box.set_visible(True)
+        self._content_stack.set_visible_child_name("tasks")
+
+    def _build_section(self, section: TaskSection) -> Gtk.Box:
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        title = Gtk.Label(label=section.title, xalign=0, wrap=True,
+                          wrap_mode=Pango.WrapMode.WORD_CHAR,
+                          accessible_role=Gtk.AccessibleRole.HEADING)
+        title.add_css_class("heading")
+        box.append(title)
+        if section.subtitle:
+            subtitle = Gtk.Label(label=section.subtitle, xalign=0, ellipsize=Pango.EllipsizeMode.END)
+            subtitle.add_css_class("dim-label")
+            subtitle.add_css_class("caption")
+            box.append(subtitle)
+        rows = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        rows.add_css_class("boxed-list")
+        rows.update_property([Gtk.AccessibleProperty.LABEL], [section.title])
+        for item in section.rows:
+            rows.append(self._build_task_row(item.task, item.depth, item.task_list, item.subtitle))
+        box.append(rows)
+        return box
+
     def _build_task_row(
-        self, task: Task, depth: int, by_id: dict[str, Task]
+        self, task: Task, depth: int, task_list: TaskList | None, subtitle: str
     ) -> Adw.ActionRow:
         row = Adw.ActionRow(use_markup=False, title_lines=0)
         row.set_title(task.title)
-        row.set_subtitle(task_subtitle(task, by_id))
+        row.set_subtitle(subtitle)
         row.set_subtitle_lines(2)
         check = Gtk.CheckButton(active=task.completed)
         check.set_sensitive(not task.pending)
         check.set_valign(Gtk.Align.CENTER)
         check.set_tooltip_text(_("Mark as Incomplete") if task.completed else _("Complete Task"))
         check.update_property([Gtk.AccessibleProperty.LABEL], [task.title])
-        check.connect("toggled", self._task_toggled, task.id)
+        check.connect("toggled", self._task_toggled, task.id, task_list)
         check.set_margin_start(min(depth, 2) * 12)
         row.add_prefix(check)
         if task.completed:
             row.add_css_class("dim-label")
         if self._on_task_action is not None:
-            on_task_action = self._on_task_action
+            def on_task_action(item, action, callback=self._on_task_action):
+                callback(item, action, task_list)
             menu = Gtk.MenuButton(icon_name="view-more-symbolic", valign=Gtk.Align.CENTER)
             menu.add_css_class("flat")
             menu.set_tooltip_text(_("Options for {name}").format(name=task.title))
-            popup = Gtk.Popover()
-            actions = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            for label, action in ((_("Edit Details and Date"), "edit"),
-                                  (_("Copy Task"), "copy"),
-                                  (_("Add Subtask"), "subtask"),
-                                  (_("Move to Another List"), "move"),
-                                  (_("Choose a Parent Task"), "reparent"),
-                                  (_("Send as Standalone Task"), "promote"),
-                                  (_("Delete Task"), "delete")):
-                if action in ("promote", "reparent") and (not task.pending or not task.parent):
-                    continue
-                button = Gtk.Button(label=label)
-                button.add_css_class("flat")
-                if action == "delete":
-                    button.add_css_class("destructive-action")
-                if ((action == "subtask" and (task.assigned or task.parent or task.pending))
-                        or (task.pending == "unconfirmed" and action in ("edit", "move", "promote", "reparent"))):
-                    button.set_sensitive(False)
-                def activate(btn, item=task, name=action, callback=on_task_action):
-                    popover = btn.get_ancestor(Gtk.Popover)
-                    if popover is not None:
-                        popover.popdown()
-                    callback(item, name)
-                button.connect("clicked", activate)
-                actions.append(button)
-            popup.set_child(actions)
-            menu.set_popover(popup)
+            # Built on first use: menus for every row made long lists slow to show.
+            menu.set_create_popup_func(
+                lambda button: button.get_popover() or button.set_popover(_task_menu(task, on_task_action)))
             row.add_suffix(menu)
             row.set_activatable(True)
             menu_ref = menu.weak_ref()
@@ -202,16 +267,15 @@ class TaskPanel(Gtk.Box):
                 if button is not None:
                     button.popup()
             row.connect("activated", open_row_menu)
-            self._connect_row_clicks(row, check, menu, task)
+            self._connect_row_clicks(row, check, menu, task, on_task_action)
         return row
 
-    def _connect_row_clicks(self, row, check, menu, task: Task) -> None:
+    def _connect_row_clicks(self, row, check, menu, task: Task, on_task_action) -> None:
         # Wait for the desktop double-click interval before opening the popover,
         # otherwise it grabs the pointer before the second click reaches the row.
         pending: int | None = None
         check_ref = check.weak_ref()
         menu_ref = menu.weak_ref()
-        on_task_action = self._on_task_action
         gesture = Gtk.GestureClick(button=1)
         gesture.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
 
@@ -268,6 +332,9 @@ class TaskPanel(Gtk.Box):
         row.connect("unrealize", cancel_pending)
 
     def restore_tasks(self) -> None:
+        if self._sections is not None:
+            self.show_sections(self._sections, self._sections_note)
+            return
         self.show_tasks(self._tasks, empty_message=self._empty_message)
 
     def _set_completed_expanded(self, expanded: bool) -> None:
@@ -286,12 +353,15 @@ class TaskPanel(Gtk.Box):
         for row in self._completed_rows:
             self._completed_expander.remove(row)
         self._completed_rows.clear()
+        while section := self._sections_box.get_first_child():
+            self._sections_box.remove(section)
+        self._sections_box.set_visible(False)
 
     def _submit_task(self, _widget: Gtk.Widget) -> None:
         title = self._entry.get_text().strip()
         if title:
             self._on_add_task(title)
 
-    def _task_toggled(self, check: Gtk.CheckButton, task_id: str) -> None:
+    def _task_toggled(self, check: Gtk.CheckButton, task_id: str, task_list: TaskList | None) -> None:
         check.set_sensitive(False)
-        self._on_toggle_task(task_id, check.get_active())
+        self._on_toggle_task(task_id, check.get_active(), task_list)

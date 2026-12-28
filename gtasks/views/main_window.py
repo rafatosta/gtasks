@@ -1,3 +1,5 @@
+from datetime import date
+
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -7,7 +9,9 @@ from gi.repository import Adw, Gio, GLib, Gtk
 
 from gtasks.i18n import _
 from gtasks.controllers.task_controller import TaskController
-from gtasks.presentation import move_destinations, operation_error, task_clipboard_text
+from gtasks.presentation import (
+    move_destinations, operation_error, sections_by_date, sections_by_list, task_clipboard_text,
+)
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.views.list_sidebar import ListSidebar
@@ -54,6 +58,15 @@ class MainWindow(Adw.ApplicationWindow):
         import_action.connect("activate", lambda *_: self._choose_import_file())
         self.add_action(import_action)
 
+        self._show_all = (settings.get_boolean("restore-last-list")
+                          and settings.get_boolean("show-all-tasks"))
+        self._accounts: dict[str, str] = {}
+        self._view_action = Gio.SimpleAction.new_stateful(
+            "task-view", GLib.VariantType.new("s"), GLib.Variant("s", self._view_name())
+        )
+        self._view_action.connect("activate", self._on_view_activated)
+        self.add_action(self._view_action)
+
         # Breakpoints require an explicit minimum size; support phone-sized widths.
         self.set_size_request(360, 294)
         sidebar_toolbar = Adw.ToolbarView()
@@ -82,6 +95,7 @@ class MainWindow(Adw.ApplicationWindow):
             on_edit_list=self._show_edit_list_dialog,
             on_delete_list=self._show_delete_list_dialog,
             on_export_list=self._choose_export_file,
+            on_select_all=self._select_all_tasks,
         )
         self._task_panel = TaskPanel(
             on_add_task=self._add_task,
@@ -98,6 +112,14 @@ class MainWindow(Adw.ApplicationWindow):
         content_header = Adw.HeaderBar()
         self._content_title = Adw.WindowTitle(title="GTasks")
         content_header.set_title_widget(self._content_title)
+        view_menu = Gio.Menu()
+        for label, view in ((_("One List"), "one-list"),
+                            (_("All Tasks by List"), "by-list"),
+                            (_("All Tasks by Date"), "by-date")):
+            view_menu.append(label, f"win.task-view::{view}")
+        view_button = Gtk.MenuButton(icon_name="view-sort-descending-symbolic", menu_model=view_menu)
+        view_button.set_tooltip_text(_("Choose Which Tasks to Show"))
+        content_header.pack_end(view_button)
         content_toolbar.add_top_bar(content_header)
         clamp = Adw.Clamp(maximum_size=720, tightening_threshold=480)
         clamp.set_child(self._task_panel)
@@ -118,6 +140,8 @@ class MainWindow(Adw.ApplicationWindow):
         self._toast_overlay.set_child(self._split_view)
         self.set_content(self._toast_overlay)
 
+        if self._show_all:
+            self._split_view.set_show_content(True)
         self._refresh_lists()
         self._refresh_google()
         self._configure_auto_sync()
@@ -221,6 +245,7 @@ class MainWindow(Adw.ApplicationWindow):
                 return
             force_sync = self._auto_sync_run
             self._auto_sync_run = False
+            self._accounts = dict(accounts)
             self._sidebar.set_accounts(accounts, native_available=self._controller.native_login_available())
             self._refresh_lists()
             if self._settings.get_boolean("sync-on-startup") or force_sync:
@@ -238,11 +263,15 @@ class MainWindow(Adw.ApplicationWindow):
             if updated_list is None:
                 # Refresh the index as soon as it arrives; tasks follow in the background.
                 self._refresh_lists()
-            elif self._controller.selected_list == updated_list:
+            elif not self._show_all and self._controller.selected_list == updated_list:
                 self._refresh_tasks()
 
         def completed() -> None:
             self._sidebar.set_status("")
+            if self._show_all:
+                # Every list at once: refresh when the account is done, not list by list.
+                self._refresh_tasks(force=False)
+                return
             selected = self._controller.selected_list
             if selected is not None and selected.source == source:
                 self._refresh_tasks()
@@ -252,6 +281,9 @@ class MainWindow(Adw.ApplicationWindow):
                 str(error) if isinstance(error, RuntimeError)
                 else _("The account could not be synchronized.")
             )
+            if self._show_all:
+                self._refresh_tasks(force=False)
+                return
             selected = self._controller.selected_list
             if selected is not None and selected.source == source:
                 if self._controller.cached_tasks(selected) is None:
@@ -395,11 +427,41 @@ class MainWindow(Adw.ApplicationWindow):
         )
 
     def _after_create_list(self) -> None:
+        self._set_show_all(False)
         self._remember_selection()
         self._refresh_lists()
         self._split_view.set_show_content(True)
 
+    def _view_name(self) -> str:
+        return self._settings.get_string("all-tasks-order") if self._show_all else "one-list"
+
+    def _set_show_all(self, show_all: bool) -> None:
+        self._show_all = show_all
+        self._settings.set_boolean("show-all-tasks", show_all)
+        self._view_action.set_state(GLib.Variant("s", self._view_name()))
+
+    def _select_all_tasks(self) -> None:
+        if not self._show_all:
+            self._set_show_all(True)
+            self._refresh_tasks()
+        self._split_view.set_show_content(True)
+
+    def _on_view_activated(self, _action: Gio.SimpleAction, parameter: GLib.Variant) -> None:
+        view = parameter.get_string()
+        if view == self._view_name():
+            return
+        if view == "one-list":
+            lists = self._controller.get_lists()
+            if self._controller.selected_list is None and lists:
+                self._controller.select_list(lists[0].id, lists[0].source)
+            self._remember_selection()
+        else:
+            self._settings.set_string("all-tasks-order", view)
+        self._set_show_all(view != "one-list")
+        self._refresh_lists()
+
     def _select_list(self, source: str, list_id: str) -> None:
+        self._set_show_all(False)
         self._controller.select_list(list_id, source)
         self._remember_selection()
         self._refresh_tasks()
@@ -409,9 +471,10 @@ class MainWindow(Adw.ApplicationWindow):
         self._try_restore_selection()
         self._sidebar.set_lists(
             self._controller.get_lists(),
-            self._controller.selected_list,
+            None if self._show_all else self._controller.selected_list,
+            all_selected=self._show_all,
         )
-        self._refresh_tasks()
+        self._refresh_tasks(force=False)
 
     def _add_task(self, title: str) -> None:
         selected = self._controller.selected_list
@@ -438,8 +501,8 @@ class MainWindow(Adw.ApplicationWindow):
             on_error=failed,
         )
 
-    def _task_action(self, task: Task, action: str) -> None:
-        selected = self._controller.selected_list
+    def _task_action(self, task: Task, action: str, task_list: TaskList | None = None) -> None:
+        selected = task_list or self._controller.selected_list
         if selected is None or selected.id != task.list_id:
             return
         if action == "copy":
@@ -559,13 +622,15 @@ class MainWindow(Adw.ApplicationWindow):
             dialog.connect("response", move)
             dialog.present(self)
 
-    def _toggle_task(self, task_id: str, completed: bool) -> None:
-        selected = self._controller.selected_list
+    def _toggle_task(
+        self, task_id: str, completed: bool, task_list: TaskList | None = None
+    ) -> None:
+        selected = task_list or self._controller.selected_list
         if selected is None:
             return
 
         def failed() -> None:
-            if self._controller.selected_list == selected:
+            if self._show_all or self._controller.selected_list == selected:
                 self._task_panel.restore_tasks()
 
         def succeeded(_task: Task) -> None:
@@ -596,7 +661,37 @@ class MainWindow(Adw.ApplicationWindow):
             on_error=failed,
         )
 
-    def _refresh_tasks(self) -> None:
+    def _refresh_all_tasks(self, force: bool) -> None:
+        title = _("All Tasks")
+        by_date = self._settings.get_string("all-tasks-order") == "by-date"
+        self._content_page.set_title(title)
+        self._content_title.set_title(title)
+        self._content_title.set_subtitle(_("By Date") if by_date else _("By List"))
+        self._task_panel.hide_input()
+        lists = self._controller.get_lists()
+        if not lists:
+            self._task_panel.show_message(_("Create a List to Get Started"))
+            return
+        cached = [(item, self._controller.cached_tasks(item)) for item in lists]
+        snapshots = [(item, tasks) for item, tasks in cached if tasks is not None]
+        missing = [item for item, tasks in cached if tasks is None]
+        origins = {"local": _("On This Device"), **self._accounts}
+        sections = (sections_by_date(snapshots, origins, date.today()) if by_date
+                    else sections_by_list(snapshots, origins))
+        note = ""
+        if any(self._controller.is_syncing(item.source) for item in missing):
+            note = _("Synchronizing tasks…")
+        elif missing:
+            note = _("Some lists have no local copy yet. Refresh to synchronize.")
+        if sections:
+            self._task_panel.show_sections(sections, note, force=force)
+        else:
+            self._task_panel.show_message(note or _("No Pending Tasks"))
+
+    def _refresh_tasks(self, *, force: bool = True) -> None:
+        if self._show_all:
+            self._refresh_all_tasks(force)
+            return
         selected = self._controller.selected_list
         self._task_panel.set_list(selected)
         title = selected.name if selected else _("Tasks")

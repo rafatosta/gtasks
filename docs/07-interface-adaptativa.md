@@ -50,6 +50,19 @@ O estado sem tarefas usa `Adw.StatusPage` em uma página separada, sem uma lista
 vazia com aparência de cartão. O mesmo componente comunica estados de ausência
 de seleção, carregamento ou indisponibilidade de cópia local.
 
+## Todas as tarefas
+
+O item **Todas as tarefas**, no topo da barra lateral, reúne as pendentes de todas
+as listas locais e do Google. O botão no cabeçalho das tarefas alterna entre uma
+lista, todas por lista e todas por data; a escolha fica em `show-all-tasks` e
+`all-tasks-order`. Tarefas concluídas não aparecem e o campo de inclusão é
+ocultado, porque não há lista de destino. Na visão por data, uma subtarefa só se
+separa da principal quando tem data própria diferente.
+
+Cada linha leva a própria `TaskList`: IDs de listas não identificam a conta.
+A sincronização atualiza essa visão uma vez por conta, e só recria as linhas
+quando o conteúdo muda.
+
 ## Opções por tarefa
 
 O menu de cada linha oferece edição de título, detalhes e data, criação de

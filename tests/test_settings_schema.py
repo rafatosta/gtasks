@@ -25,6 +25,8 @@ class SettingsSchemaTest(unittest.TestCase):
         self.assertEqual(keys["spell-check-enabled"], ("b", "true"))
         self.assertEqual(keys["spelling-language"], ("s", "'pt_BR'"))
         self.assertEqual(keys["last-source"], ("s", "''"))
+        self.assertEqual(keys["show-all-tasks"], ("b", "false"))
+        self.assertEqual(keys["all-tasks-order"], ("s", "'by-list'"))
         self.assertEqual(keys["last-list-id"], ("s", "''"))
 
 

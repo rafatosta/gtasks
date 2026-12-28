@@ -939,3 +939,47 @@ msgstr "هذا الملف ليس قائمة GTasks صالحة."
 #: gtasks/services/task_service.py
 msgid "Only lists saved on this device can be exported."
 msgstr "يمكن فقط تصدير القوائم المحفوظة على هذا الجهاز."
+
+#: gtasks/views/main_window.py
+msgid "All Tasks"
+msgstr "كل المهام"
+
+#: gtasks/views/main_window.py
+msgid "One List"
+msgstr "قائمة واحدة"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by List"
+msgstr "كل المهام حسب القائمة"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by Date"
+msgstr "كل المهام حسب التاريخ"
+
+#: gtasks/views/main_window.py
+msgid "By List"
+msgstr "حسب القائمة"
+
+#: gtasks/views/main_window.py
+msgid "By Date"
+msgstr "حسب التاريخ"
+
+#: gtasks/views/main_window.py
+msgid "Choose Which Tasks to Show"
+msgstr "اختيار المهام المعروضة"
+
+#: gtasks/presentation.py
+msgid "Overdue"
+msgstr "متأخرة"
+
+#: gtasks/presentation.py
+msgid "Upcoming"
+msgstr "القادمة"
+
+#: gtasks/presentation.py
+msgid "No Date"
+msgstr "بدون تاريخ"
+
+#: gtasks/views/main_window.py
+msgid "Some lists have no local copy yet. Refresh to synchronize."
+msgstr "بعض القوائم ليس لها نسخة محلية بعد. حدّث للمزامنة."

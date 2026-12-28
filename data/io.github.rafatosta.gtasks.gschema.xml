@@ -33,5 +33,17 @@
       <default>''</default>
       <summary>Identifier of the last selected list</summary>
     </key>
+    <key name="show-all-tasks" type="b">
+      <default>false</default>
+      <summary>Show the tasks of all lists instead of the last selected list</summary>
+    </key>
+    <key name="all-tasks-order" type="s">
+      <choices>
+        <choice value="by-list"/>
+        <choice value="by-date"/>
+      </choices>
+      <default>'by-list'</default>
+      <summary>How the tasks of all lists are grouped</summary>
+    </key>
   </schema>
 </schemalist>

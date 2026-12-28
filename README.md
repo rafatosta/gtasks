@@ -29,6 +29,17 @@ continuing. The last list in a Google account cannot be deleted.
 
 The file is plain JSON and is not encrypted. Google lists cannot be exported.
 
+### See all your tasks together
+
+Select **All Tasks** at the top of the sidebar to see the pending tasks of every
+local and Google list. The button in the task header chooses what to show:
+
+- **One List:** only the selected list.
+- **All Tasks by List:** one section per list.
+- **All Tasks by Date:** overdue, today, tomorrow, upcoming, and tasks with no date.
+
+To add a task, select the list it belongs to.
+
 ### Manage your tasks
 
 - **Add:** type in the field above the list, then press Enter or click **+**.

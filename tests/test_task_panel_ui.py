@@ -30,8 +30,8 @@ class TaskPanelUITest(unittest.TestCase):
         self.toggled: list[tuple[str, bool]] = []
         self.panel = TaskPanel(
             on_add_task=lambda _title: None,
-            on_toggle_task=lambda task_id, completed: self.toggled.append((task_id, completed)),
-            on_task_action=lambda _task, _action: None,
+            on_toggle_task=lambda task_id, completed, _list: self.toggled.append((task_id, completed)),
+            on_task_action=lambda _task, _action, _list: None,
         )
         self.window = self.Adw.Window(default_width=520, default_height=480)
         self.addCleanup(self.window.destroy)
@@ -175,7 +175,7 @@ class TaskPanelUITest(unittest.TestCase):
             _controller=SimpleNamespace(selected_list=task_list),
             get_clipboard=lambda: clipboard,
         )
-        self.panel._on_task_action = lambda item, action: MainWindow._task_action(target, item, action)
+        self.panel._on_task_action = lambda item, action, task_list: MainWindow._task_action(target, item, action, task_list)
         self.panel.set_list(task_list)
         self.panel.show_tasks([task])
 
@@ -192,6 +192,7 @@ class TaskPanelUITest(unittest.TestCase):
                 child = child.get_next_sibling()
         else:
             self.fail("Task options menu is missing")
+        menu.popup()  # The menu is built on first use.
         button = menu.get_popover().get_child().get_first_child()
         while button and button.get_label() != "Copy Task":
             button = button.get_next_sibling()
@@ -202,6 +203,52 @@ class TaskPanelUITest(unittest.TestCase):
         clipboard.read_text_async(None, lambda source, reply: result.append(source.read_text_finish(reply)))
         self.drain()
         self.assertEqual(result, ["Reference\n\nhttps://example.org"])
+
+    def _rows(self):
+        rows, pending = [], [self.panel._sections_box]
+        while pending:
+            widget = pending.pop(0)
+            if isinstance(widget, self.Adw.ActionRow):
+                rows.append(widget)
+                continue
+            child = widget.get_first_child()
+            while child:
+                pending.append(child)
+                child = child.get_next_sibling()
+        return rows
+
+    def test_sections_report_the_list_of_each_task(self):
+        from gtasks.presentation import sections_by_list
+
+        first, second = TaskList("l1", "Home"), TaskList("l1", "Work", "google:1")
+        sections = sections_by_list([
+            (first, [Task("t", "l1", "Clean")]), (second, [Task("t", "l1", "Report")]),
+        ], {})
+        toggled = []
+        self.panel._on_toggle_task = lambda *args: toggled.append(args)
+        self.panel.hide_input()
+        self.panel.show_sections(sections)
+        rows = self._rows()
+        self.assertEqual([row.get_title() for row in rows], ["Clean", "Report"])
+        self.assertFalse(self.panel._add_row.get_visible())
+        self.panel.show_sections(list(sections), force=False)
+        self.assertEqual(self._rows(), rows)  # Unchanged content keeps its rows.
+
+        pending = [rows[1]]
+        while not isinstance(check := pending.pop(0), self.Gtk.CheckButton):
+            child = check.get_first_child()
+            while child:
+                pending.append(child)
+                child = child.get_next_sibling()
+        check.set_active(True)
+        self.assertEqual(toggled, [("t", True, second)])
+        self.panel.restore_tasks()
+        self.assertEqual(len(self._rows()), 2)
+
+        self.panel.set_list(first)
+        self.panel.show_tasks([Task("t", "l1", "Clean")])
+        self.assertEqual(self._rows(), [])
+        self.assertTrue(self.panel._add_row.get_visible())
 
 
 if __name__ == "__main__":

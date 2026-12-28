@@ -78,8 +78,8 @@ class WidgetMemoryLeakUITest(unittest.TestCase):
 
         panel = TaskPanel(
             on_add_task=lambda _title: None,
-            on_toggle_task=lambda _task_id, _done: None,
-            on_task_action=lambda _task, _action: None,
+            on_toggle_task=lambda _task_id, _done, _list: None,
+            on_task_action=lambda _task, _action, _list: None,
             settings=self.settings,
         )
         self.window.set_content(panel)

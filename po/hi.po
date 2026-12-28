@@ -947,3 +947,47 @@ msgstr "यह फ़ाइल मान्य GTasks सूची नहीं 
 #: gtasks/services/task_service.py
 msgid "Only lists saved on this device can be exported."
 msgstr "केवल इस डिवाइस पर सहेजी गई सूचियाँ निर्यात की जा सकती हैं।"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks"
+msgstr "सभी कार्य"
+
+#: gtasks/views/main_window.py
+msgid "One List"
+msgstr "एक सूची"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by List"
+msgstr "सूची के अनुसार सभी कार्य"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by Date"
+msgstr "तारीख के अनुसार सभी कार्य"
+
+#: gtasks/views/main_window.py
+msgid "By List"
+msgstr "सूची के अनुसार"
+
+#: gtasks/views/main_window.py
+msgid "By Date"
+msgstr "तारीख के अनुसार"
+
+#: gtasks/views/main_window.py
+msgid "Choose Which Tasks to Show"
+msgstr "दिखाए जाने वाले कार्य चुनें"
+
+#: gtasks/presentation.py
+msgid "Overdue"
+msgstr "समय-सीमा पार"
+
+#: gtasks/presentation.py
+msgid "Upcoming"
+msgstr "आगामी"
+
+#: gtasks/presentation.py
+msgid "No Date"
+msgstr "कोई तारीख नहीं"
+
+#: gtasks/views/main_window.py
+msgid "Some lists have no local copy yet. Refresh to synchronize."
+msgstr "कुछ सूचियों की स्थानीय प्रति अभी नहीं है। सिंक करने के लिए रीफ़्रेश करें।"

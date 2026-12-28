@@ -883,3 +883,47 @@ msgstr "Este arquivo não é uma lista válida do GTasks."
 #: gtasks/services/task_service.py
 msgid "Only lists saved on this device can be exported."
 msgstr "Somente listas salvas neste dispositivo podem ser exportadas."
+
+#: gtasks/views/main_window.py
+msgid "All Tasks"
+msgstr "Todas as tarefas"
+
+#: gtasks/views/main_window.py
+msgid "One List"
+msgstr "Uma lista"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by List"
+msgstr "Todas as tarefas por lista"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by Date"
+msgstr "Todas as tarefas por data"
+
+#: gtasks/views/main_window.py
+msgid "By List"
+msgstr "Por lista"
+
+#: gtasks/views/main_window.py
+msgid "By Date"
+msgstr "Por data"
+
+#: gtasks/views/main_window.py
+msgid "Choose Which Tasks to Show"
+msgstr "Escolher quais tarefas exibir"
+
+#: gtasks/presentation.py
+msgid "Overdue"
+msgstr "Atrasadas"
+
+#: gtasks/presentation.py
+msgid "Upcoming"
+msgstr "Próximas"
+
+#: gtasks/presentation.py
+msgid "No Date"
+msgstr "Sem data"
+
+#: gtasks/views/main_window.py
+msgid "Some lists have no local copy yet. Refresh to synchronize."
+msgstr "Algumas listas ainda não têm cópia local. Atualize para sincronizar."

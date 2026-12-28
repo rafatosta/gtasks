@@ -908,3 +908,47 @@ msgstr "此文件不是有效的 GTasks 列表。"
 #: gtasks/services/task_service.py
 msgid "Only lists saved on this device can be exported."
 msgstr "只能导出保存在此设备上的列表。"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks"
+msgstr "所有任务"
+
+#: gtasks/views/main_window.py
+msgid "One List"
+msgstr "单个列表"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by List"
+msgstr "所有任务（按列表）"
+
+#: gtasks/views/main_window.py
+msgid "All Tasks by Date"
+msgstr "所有任务（按日期）"
+
+#: gtasks/views/main_window.py
+msgid "By List"
+msgstr "按列表"
+
+#: gtasks/views/main_window.py
+msgid "By Date"
+msgstr "按日期"
+
+#: gtasks/views/main_window.py
+msgid "Choose Which Tasks to Show"
+msgstr "选择要显示的任务"
+
+#: gtasks/presentation.py
+msgid "Overdue"
+msgstr "已逾期"
+
+#: gtasks/presentation.py
+msgid "Upcoming"
+msgstr "即将到期"
+
+#: gtasks/presentation.py
+msgid "No Date"
+msgstr "无日期"
+
+#: gtasks/views/main_window.py
+msgid "Some lists have no local copy yet. Refresh to synchronize."
+msgstr "部分列表尚无本地副本。请刷新以同步。"
