@@ -4,7 +4,6 @@ import unittest
 from pathlib import Path
 
 from gtasks.controllers.task_controller import TaskController
-from gtasks.models.task_list import TaskList
 from gtasks.repositories.memory import InMemoryTaskRepository
 from gtasks.repositories.registry import RepositoryRegistry
 from gtasks.repositories.sqlite import SQLiteTaskRepository
@@ -49,27 +48,29 @@ class ListTransferTest(unittest.TestCase):
         original = snapshot(self.service.get_tasks(item))
         self.assertEqual(len(original), 4)
         other = self.create_service("other.db")
-        restored, = other.import_lists(self.service.export_list(item))
+        restored, = other.import_lists(self.service.export_lists())
         self.assertEqual(restored.name, item.name)
         self.assertEqual(snapshot(other.get_tasks(restored)), original)
 
     def test_import_adds_a_list_and_keeps_the_existing_one(self):
         item = self.create_list()
         before = self.service.get_tasks(item)
-        restored, = self.service.import_lists(self.service.export_list(item))
+        restored, = self.service.import_lists(self.service.export_lists())
         self.assertEqual(self.service.get_lists(), [item, restored])
         self.assertEqual(self.service.get_tasks(item), before)
         self.assertEqual(snapshot(self.service.get_tasks(restored)), snapshot(before))
 
-    def test_remote_lists_cannot_be_exported(self):
-        with self.assertRaises(ValueError):
-            self.service.export_list(TaskList("a", "Google", "google:a"))
-
-    def test_deleted_list_is_not_exported_as_empty(self):
-        item = self.create_list()
-        self.service.delete_list(item)
-        with self.assertRaises(KeyError):
-            self.service.export_list(item)
+    def test_every_local_list_goes_in_one_file_without_remote_lists(self):
+        service = TaskService(RepositoryRegistry({
+            "local": InMemoryTaskRepository(), "google:a": InMemoryTaskRepository("google:a")}))
+        for name in ("Casa", "Vazia", "Compras"):
+            service.create_list(name)
+        service.create_task(service.get_lists()[2], "Pão")
+        service.create_list("Trabalho", "google:a")
+        restored = self.service.import_lists(service.export_lists())
+        self.assertEqual([item.name for item in restored], ["Casa", "Vazia", "Compras"])
+        self.assertEqual([len(self.service.get_tasks(item)) for item in restored], [0, 0, 1])
+        self.assertEqual(self.service.get_lists(), restored)
 
     def test_invalid_files_are_rejected_without_changes(self):
         task = {"id": 1, "title": "Tarefa"}

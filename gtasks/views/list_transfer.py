@@ -1,3 +1,5 @@
+from datetime import date
+
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -27,17 +29,16 @@ def _finish(callback, on_error):
     return finished
 
 
-def choose_export_file(parent, name: str, on_chosen, on_error) -> None:
-    dialog = _create_dialog(_("Export List"))
-    # File names are limited to 255 bytes and cannot contain a slash.
-    dialog.set_initial_name(name.replace("/", "-").lstrip(".")[:60] + ".json")
+def choose_export_file(parent, on_chosen, on_error) -> None:
+    dialog = _create_dialog(_("Export Lists"))
+    dialog.set_initial_name(f"gtasks-{date.today().isoformat()}.json")
     finished = _finish(on_chosen, on_error)
     dialog.save(parent, None, lambda source, result: finished(
         source, result, Gtk.FileDialog.save_finish))
 
 
 def choose_import_file(parent, on_chosen, on_error) -> None:
-    dialog = _create_dialog(_("Import List"))
+    dialog = _create_dialog(_("Import Lists"))
     finished = _finish(on_chosen, on_error)
     dialog.open(parent, None, lambda source, result: finished(
         source, result, Gtk.FileDialog.open_finish))

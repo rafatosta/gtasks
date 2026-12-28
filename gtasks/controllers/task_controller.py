@@ -256,9 +256,8 @@ class TaskController:
             deleted, on_error, source=task_list.source,
         )
 
-    def export_list_async(self, task_list: TaskList, write: Callable[[bytes], None],
-                          on_success, on_error) -> None:
-        self._run(lambda: write(self._service.export_list(task_list)),
+    def export_lists_async(self, write: Callable[[bytes], None], on_success, on_error) -> None:
+        self._run(lambda: write(self._service.export_lists()),
                   on_success, on_error, source="local")
 
     def import_lists_async(self, read: Callable[[], bytes], on_success, on_error) -> None:

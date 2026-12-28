@@ -46,7 +46,7 @@ def decode_lists(content: bytes) -> list[tuple[str, list[Task]]]:
         # Parser messages are technical and not translated.
         raise ValueError(
             _("This file was created by a newer version of GTasks.") if newer
-            else _("This file is not a valid GTasks list.")
+            else _("This file does not contain valid GTasks lists.")
         ) from None
 
 

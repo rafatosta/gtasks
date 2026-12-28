@@ -81,14 +81,11 @@ class TaskService:
                 lists = [item for item in lists if item.id != task_list.id]
                 self.cache_remote_lists(task_list.source, lists)
 
-    def export_list(self, task_list: TaskList) -> bytes:
-        if task_list.source != "local":
-            raise ValueError(_("Only lists saved on this device can be exported."))
+    def export_lists(self) -> bytes:
+        """Every list saved on this device, in one file. Google lists are left out."""
         repository = self._repositories.resolve("local")
-        name = next((item.name for item in repository.list_lists() if item.id == task_list.id), None)
-        if name is None:
-            raise KeyError(task_list.id)
-        return encode_lists([(name, repository.list_tasks(task_list.id))])
+        return encode_lists([(item.name, repository.list_tasks(item.id))
+                             for item in repository.list_lists()])
 
     def import_lists(self, content: bytes) -> list[TaskList]:
         """Add the lists of an exported file to this device without changing existing ones."""

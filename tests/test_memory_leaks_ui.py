@@ -114,7 +114,6 @@ class WidgetMemoryLeakUITest(unittest.TestCase):
             on_select_list=lambda _source, _list_id: None,
             on_edit_list=lambda _task_list: None,
             on_delete_list=lambda _task_list: None,
-            on_export_list=lambda _task_list: None,
         )
         self.window.set_content(sidebar)
         self.window.present()

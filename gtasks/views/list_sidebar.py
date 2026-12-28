@@ -4,7 +4,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 
-from gi.repository import Gtk, Pango
+from gi.repository import Gio, Gtk, Pango
 
 from gtasks.i18n import _
 from gtasks.models.task_list import TaskList
@@ -21,14 +21,12 @@ class SourceListGroup(Gtk.Box):
         on_select: Callable[[str, str], None],
         on_edit: Callable[[TaskList], None],
         on_delete: Callable[[TaskList], None],
-        on_export: Callable[[TaskList], None],
     ) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         self.source_id = source_id
         self._on_select = on_select
         self._on_edit = on_edit
         self._on_delete = on_delete
-        self._on_export = on_export
         self._rows: dict[Gtk.ListBoxRow, str] = {}
         self._updating = False
 
@@ -51,6 +49,15 @@ class SourceListGroup(Gtk.Box):
         create.set_tooltip_text(_("Create List"))
         create.connect("clicked", lambda _button, sid=source_id: on_create(sid))
         header.append(create)
+        if source_id == "local":
+            # Files only hold lists of this device, so both actions belong to its group.
+            transfer = Gio.Menu()
+            transfer.append(_("Import Lists…"), "win.import-lists")
+            transfer.append(_("Export Lists…"), "win.export-lists")
+            menu = Gtk.MenuButton(icon_name="view-more-symbolic", menu_model=transfer)
+            menu.add_css_class("flat")
+            menu.set_tooltip_text(_("Import or Export Lists"))
+            header.append(menu)
         self.append(header)
 
         self._list_box = Gtk.ListBox()
@@ -88,10 +95,8 @@ class SourceListGroup(Gtk.Box):
             menu.set_tooltip_text(_("Options for {name}").format(name=task_list.name))
             popover = Gtk.Popover()
             actions = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            options = [(_("Edit List"), self._on_edit), (_("Delete List"), self._on_delete)]
-            if self.source_id == "local":
-                options.insert(1, (_("Export List…"), self._on_export))
-            for title, callback in options:
+            for title, callback in ((_("Edit List"), self._on_edit),
+                                    (_("Delete List"), self._on_delete)):
                 button = Gtk.Button(label=title)
                 button.add_css_class("flat")
                 if title == _("Delete List") and self.source_id != "local" and len(lists) <= 1:
@@ -138,14 +143,12 @@ class ListSidebar(Gtk.ScrolledWindow):
         on_select_list: Callable[[str, str], None],
         on_edit_list: Callable[[TaskList], None],
         on_delete_list: Callable[[TaskList], None],
-        on_export_list: Callable[[TaskList], None],
         on_select_all: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(vexpand=True)
         self._on_select_all = on_select_all
         self._on_edit_list = on_edit_list
         self._on_delete_list = on_delete_list
-        self._on_export_list = on_export_list
         self._on_create_list = on_create_list
         self._on_select_list = on_select_list
         self._groups: dict[str, SourceListGroup] = {}
@@ -201,7 +204,6 @@ class ListSidebar(Gtk.ScrolledWindow):
             on_select=self._selected,
             on_edit=self._on_edit_list,
             on_delete=self._on_delete_list,
-            on_export=self._on_export_list,
         )
         self._groups[source_id] = group
         return group

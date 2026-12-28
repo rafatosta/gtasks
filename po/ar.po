@@ -881,20 +881,20 @@ msgid "Local lists work fully offline and stay on your computer. Previously sync
 msgstr "تعمل القوائم المحلية دون اتصال بالكامل وتبقى على حاسوبك. يمكن عرض قوائم Google ومهامها التي تمت مزامنتها سابقًا دون اتصال، وتُحفظ المهام الفرعية الجديدة على الجهاز حتى يعود الاتصال؛ أما التغييرات الأخرى على عناصر Google فتتطلب اتصالًا بالإنترنت. لا تُرفع القوائم المحلية إلى Google تلقائيًا."
 
 #: gtasks/views/list_sidebar.py
-msgid "Export List…"
-msgstr "تصدير القائمة…"
+msgid "Export Lists…"
+msgstr "تصدير القوائم…"
 
-#: gtasks/views/main_window.py
-msgid "Import List…"
-msgstr "استيراد قائمة…"
-
-#: gtasks/views/list_transfer.py
-msgid "Export List"
-msgstr "تصدير القائمة"
+#: gtasks/views/list_sidebar.py
+msgid "Import Lists…"
+msgstr "استيراد القوائم…"
 
 #: gtasks/views/list_transfer.py
-msgid "Import List"
-msgstr "استيراد قائمة"
+msgid "Export Lists"
+msgstr "تصدير القوائم"
+
+#: gtasks/views/list_transfer.py
+msgid "Import Lists"
+msgstr "استيراد القوائم"
 
 #: gtasks/views/list_transfer.py
 msgid "GTasks Lists"
@@ -913,32 +913,28 @@ msgid "The file could not be saved."
 msgstr "تعذر حفظ الملف."
 
 #: gtasks/views/main_window.py
-msgid "Exporting list…"
-msgstr "جارٍ تصدير القائمة…"
+msgid "Exporting lists…"
+msgstr "جارٍ تصدير القوائم…"
 
 #: gtasks/views/main_window.py
-msgid "Importing list…"
-msgstr "جارٍ استيراد القائمة…"
+msgid "Importing lists…"
+msgstr "جارٍ استيراد القوائم…"
 
 #: gtasks/views/main_window.py
-msgid "List exported. The file is not encrypted."
-msgstr "تم تصدير القائمة. الملف غير مشفّر."
+msgid "Lists exported. The file is not encrypted."
+msgstr "تم تصدير القوائم. الملف غير مشفّر."
 
 #: gtasks/views/main_window.py
-msgid "List imported"
-msgstr "تم استيراد القائمة"
+msgid "Lists imported"
+msgstr "تم استيراد القوائم"
 
 #: gtasks/transfer.py
 msgid "This file was created by a newer version of GTasks."
 msgstr "أُنشئ هذا الملف بإصدار أحدث من GTasks."
 
 #: gtasks/transfer.py
-msgid "This file is not a valid GTasks list."
-msgstr "هذا الملف ليس قائمة GTasks صالحة."
-
-#: gtasks/services/task_service.py
-msgid "Only lists saved on this device can be exported."
-msgstr "يمكن فقط تصدير القوائم المحفوظة على هذا الجهاز."
+msgid "This file does not contain valid GTasks lists."
+msgstr "لا يحتوي هذا الملف على قوائم GTasks صالحة."
 
 #: gtasks/views/main_window.py
 msgid "All Tasks"
@@ -983,3 +979,7 @@ msgstr "بدون تاريخ"
 #: gtasks/views/main_window.py
 msgid "Some lists have no local copy yet. Refresh to synchronize."
 msgstr "بعض القوائم ليس لها نسخة محلية بعد. حدّث للمزامنة."
+
+#: gtasks/views/list_sidebar.py
+msgid "Import or Export Lists"
+msgstr "استيراد القوائم أو تصديرها"

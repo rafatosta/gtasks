@@ -893,20 +893,20 @@ msgid "Local lists work fully offline and stay on your computer. Previously sync
 msgstr "Las listas locales funcionan totalmente sin conexión y se quedan en tu equipo. Las listas y tareas de Google sincronizadas previamente se pueden ver sin conexión, y las nuevas subtareas se guardan en el dispositivo hasta que vuelva la conexión; otros cambios en elementos de Google requieren conexión a internet. Las listas locales no se suben automáticamente a Google."
 
 #: gtasks/views/list_sidebar.py
-msgid "Export List…"
-msgstr "Exportar lista…"
+msgid "Export Lists…"
+msgstr "Exportar listas…"
 
-#: gtasks/views/main_window.py
-msgid "Import List…"
-msgstr "Importar lista…"
-
-#: gtasks/views/list_transfer.py
-msgid "Export List"
-msgstr "Exportar lista"
+#: gtasks/views/list_sidebar.py
+msgid "Import Lists…"
+msgstr "Importar listas…"
 
 #: gtasks/views/list_transfer.py
-msgid "Import List"
-msgstr "Importar lista"
+msgid "Export Lists"
+msgstr "Exportar listas"
+
+#: gtasks/views/list_transfer.py
+msgid "Import Lists"
+msgstr "Importar listas"
 
 #: gtasks/views/list_transfer.py
 msgid "GTasks Lists"
@@ -925,32 +925,28 @@ msgid "The file could not be saved."
 msgstr "No se pudo guardar el archivo."
 
 #: gtasks/views/main_window.py
-msgid "Exporting list…"
-msgstr "Exportando lista…"
+msgid "Exporting lists…"
+msgstr "Exportando listas…"
 
 #: gtasks/views/main_window.py
-msgid "Importing list…"
-msgstr "Importando lista…"
+msgid "Importing lists…"
+msgstr "Importando listas…"
 
 #: gtasks/views/main_window.py
-msgid "List exported. The file is not encrypted."
-msgstr "Lista exportada. El archivo no está cifrado."
+msgid "Lists exported. The file is not encrypted."
+msgstr "Listas exportadas. El archivo no está cifrado."
 
 #: gtasks/views/main_window.py
-msgid "List imported"
-msgstr "Lista importada"
+msgid "Lists imported"
+msgstr "Listas importadas"
 
 #: gtasks/transfer.py
 msgid "This file was created by a newer version of GTasks."
 msgstr "Este archivo se creó con una versión más reciente de GTasks."
 
 #: gtasks/transfer.py
-msgid "This file is not a valid GTasks list."
-msgstr "Este archivo no es una lista válida de GTasks."
-
-#: gtasks/services/task_service.py
-msgid "Only lists saved on this device can be exported."
-msgstr "Solo se pueden exportar las listas guardadas en este dispositivo."
+msgid "This file does not contain valid GTasks lists."
+msgstr "Este archivo no contiene listas válidas de GTasks."
 
 #: gtasks/views/main_window.py
 msgid "All Tasks"
@@ -995,3 +991,7 @@ msgstr "Sin fecha"
 #: gtasks/views/main_window.py
 msgid "Some lists have no local copy yet. Refresh to synchronize."
 msgstr "Algunas listas aún no tienen una copia local. Actualiza para sincronizar."
+
+#: gtasks/views/list_sidebar.py
+msgid "Import or Export Lists"
+msgstr "Importar o exportar listas"

@@ -889,20 +889,20 @@ msgid "Local lists work fully offline and stay on your computer. Previously sync
 msgstr "स्थानीय सूचियाँ पूरी तरह ऑफ़लाइन काम करती हैं और आपके कंप्यूटर पर रहती हैं। पहले से सिंक की गई Google सूचियाँ और कार्य ऑफ़लाइन देखे जा सकते हैं, और नए उपकार्य कनेक्शन लौटने तक डिवाइस पर रखे जाते हैं; Google आइटम में अन्य बदलावों के लिए इंटरनेट कनेक्शन आवश्यक है। स्थानीय सूचियाँ Google पर स्वचालित रूप से अपलोड नहीं होतीं।"
 
 #: gtasks/views/list_sidebar.py
-msgid "Export List…"
-msgstr "सूची निर्यात करें…"
+msgid "Export Lists…"
+msgstr "सूचियाँ निर्यात करें…"
 
-#: gtasks/views/main_window.py
-msgid "Import List…"
-msgstr "सूची आयात करें…"
-
-#: gtasks/views/list_transfer.py
-msgid "Export List"
-msgstr "सूची निर्यात करें"
+#: gtasks/views/list_sidebar.py
+msgid "Import Lists…"
+msgstr "सूचियाँ आयात करें…"
 
 #: gtasks/views/list_transfer.py
-msgid "Import List"
-msgstr "सूची आयात करें"
+msgid "Export Lists"
+msgstr "सूचियाँ निर्यात करें"
+
+#: gtasks/views/list_transfer.py
+msgid "Import Lists"
+msgstr "सूचियाँ आयात करें"
 
 #: gtasks/views/list_transfer.py
 msgid "GTasks Lists"
@@ -921,32 +921,28 @@ msgid "The file could not be saved."
 msgstr "फ़ाइल सहेजी नहीं जा सकी।"
 
 #: gtasks/views/main_window.py
-msgid "Exporting list…"
-msgstr "सूची निर्यात की जा रही है…"
+msgid "Exporting lists…"
+msgstr "सूचियाँ निर्यात की जा रही हैं…"
 
 #: gtasks/views/main_window.py
-msgid "Importing list…"
-msgstr "सूची आयात की जा रही है…"
+msgid "Importing lists…"
+msgstr "सूचियाँ आयात की जा रही हैं…"
 
 #: gtasks/views/main_window.py
-msgid "List exported. The file is not encrypted."
-msgstr "सूची निर्यात हो गई। फ़ाइल एन्क्रिप्टेड नहीं है।"
+msgid "Lists exported. The file is not encrypted."
+msgstr "सूचियाँ निर्यात हो गईं। फ़ाइल एन्क्रिप्टेड नहीं है।"
 
 #: gtasks/views/main_window.py
-msgid "List imported"
-msgstr "सूची आयात हो गई"
+msgid "Lists imported"
+msgstr "सूचियाँ आयात हो गईं"
 
 #: gtasks/transfer.py
 msgid "This file was created by a newer version of GTasks."
 msgstr "यह फ़ाइल GTasks के नए संस्करण से बनाई गई थी।"
 
 #: gtasks/transfer.py
-msgid "This file is not a valid GTasks list."
-msgstr "यह फ़ाइल मान्य GTasks सूची नहीं है।"
-
-#: gtasks/services/task_service.py
-msgid "Only lists saved on this device can be exported."
-msgstr "केवल इस डिवाइस पर सहेजी गई सूचियाँ निर्यात की जा सकती हैं।"
+msgid "This file does not contain valid GTasks lists."
+msgstr "इस फ़ाइल में मान्य GTasks सूचियाँ नहीं हैं।"
 
 #: gtasks/views/main_window.py
 msgid "All Tasks"
@@ -991,3 +987,7 @@ msgstr "कोई तारीख नहीं"
 #: gtasks/views/main_window.py
 msgid "Some lists have no local copy yet. Refresh to synchronize."
 msgstr "कुछ सूचियों की स्थानीय प्रति अभी नहीं है। सिंक करने के लिए रीफ़्रेश करें।"
+
+#: gtasks/views/list_sidebar.py
+msgid "Import or Export Lists"
+msgstr "सूचियाँ आयात या निर्यात करें"

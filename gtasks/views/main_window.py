@@ -54,7 +54,10 @@ class MainWindow(Adw.ApplicationWindow):
         refresh_action = Gio.SimpleAction.new("refresh", None)
         refresh_action.connect("activate", lambda *_: self._refresh_google(force=True))
         self.add_action(refresh_action)
-        import_action = Gio.SimpleAction.new("import-list", None)
+        self._export_action = Gio.SimpleAction.new("export-lists", None)
+        self._export_action.connect("activate", lambda *_: self._choose_export_file())
+        self.add_action(self._export_action)
+        import_action = Gio.SimpleAction.new("import-lists", None)
         import_action.connect("activate", lambda *_: self._choose_import_file())
         self.add_action(import_action)
 
@@ -73,7 +76,6 @@ class MainWindow(Adw.ApplicationWindow):
         header = Adw.HeaderBar()
 
         main_menu = Gio.Menu()
-        main_menu.append(_("Import List…"), "win.import-list")
         main_menu.append(_("Preferences"), "app.preferences")
         main_menu.append(_("Keyboard Shortcuts"), "app.shortcuts")
         main_menu.append(_("About GTasks"), "app.about")
@@ -94,7 +96,6 @@ class MainWindow(Adw.ApplicationWindow):
             on_select_list=self._select_list,
             on_edit_list=self._show_edit_list_dialog,
             on_delete_list=self._show_delete_list_dialog,
-            on_export_list=self._choose_export_file,
             on_select_all=self._select_all_tasks,
         )
         self._task_panel = TaskPanel(
@@ -394,36 +395,34 @@ class MainWindow(Adw.ApplicationWindow):
         dialog.connect("response", responded)
         dialog.present(self)
 
-    def _choose_export_file(self, task_list: TaskList) -> None:
-        choose_export_file(
-            self, task_list.name, lambda file: self._export_list(task_list, file), self._show_error
-        )
+    def _choose_export_file(self) -> None:
+        choose_export_file(self, self._export_lists, self._show_error)
 
-    def _export_list(self, task_list: TaskList, file: Gio.File) -> None:
+    def _export_lists(self, file: Gio.File) -> None:
         self._request(
-            lambda success, error: self._controller.export_list_async(
-                task_list, lambda content: write_file(file, content), success, error
+            lambda success, error: self._controller.export_lists_async(
+                lambda content: write_file(file, content), success, error
             ),
             lambda _result: self._toast_overlay.add_toast(
-                Adw.Toast.new(_("List exported. The file is not encrypted."))
+                Adw.Toast.new(_("Lists exported. The file is not encrypted."))
             ),
-            _("Exporting list…"),
+            _("Exporting lists…"),
         )
 
     def _choose_import_file(self) -> None:
-        choose_import_file(self, self._import_list, self._show_error)
+        choose_import_file(self, self._import_lists, self._show_error)
 
-    def _import_list(self, file: Gio.File) -> None:
+    def _import_lists(self, file: Gio.File) -> None:
         def imported(_lists) -> None:
             self._after_create_list()
-            self._toast_overlay.add_toast(Adw.Toast.new(_("List imported")))
+            self._toast_overlay.add_toast(Adw.Toast.new(_("Lists imported")))
 
         self._request(
             lambda success, error: self._controller.import_lists_async(
                 lambda: read_file(file), success, error
             ),
             imported,
-            _("Importing list…"),
+            _("Importing lists…"),
         )
 
     def _after_create_list(self) -> None:
@@ -468,6 +467,9 @@ class MainWindow(Adw.ApplicationWindow):
         self._split_view.set_show_content(True)
 
     def _refresh_lists(self) -> None:
+        self._export_action.set_enabled(
+            any(item.source == "local" for item in self._controller.get_lists())
+        )
         self._try_restore_selection()
         self._sidebar.set_lists(
             self._controller.get_lists(),
