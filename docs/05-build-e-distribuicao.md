@@ -103,7 +103,7 @@ Não haverá builds distribuídos como releases a cada commit. A documentação 
 
 ### Snap e RPM
 
-O Flatpak continua sendo o formato principal. Os demais ficam em `.github/packaging`, e o workflow `packages.yml` gera cada pacote, instala e abre o aplicativo:
+O Flatpak continua sendo o formato principal. Os demais ficam em `.github/packaging`, e o workflow `packages.yml` gera cada pacote, instala e abre o aplicativo. O build automático está comentado no workflow, porque por enquanto a publicação é só no GitHub; ele só roda quando iniciado à mão.
 
 | Pacote | Base | Preparação e build local |
 | --- | --- | --- |

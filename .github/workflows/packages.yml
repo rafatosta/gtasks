@@ -13,11 +13,13 @@ on:
         required: false
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths: [".github/packaging/**", ".github/workflows/packages.yml", "meson.build", "data/meson.build"]
-  pull_request:
-    paths: [".github/packaging/**", ".github/workflows/packages.yml", "meson.build", "data/meson.build"]
+  # Automatic builds are off while GTasks is only published on GitHub as a Flatpak.
+  # Uncomment to build the Snap and the RPM on every packaging change.
+  # push:
+  #   branches: [main]
+  #   paths: [".github/packaging/**", ".github/workflows/packages.yml", "meson.build", "data/meson.build"]
+  # pull_request:
+  #   paths: [".github/packaging/**", ".github/workflows/packages.yml", "meson.build", "data/meson.build"]
 
 permissions:
   contents: read
