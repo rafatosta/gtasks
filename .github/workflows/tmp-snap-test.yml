@@ -16,6 +16,7 @@ jobs:
           sudo loginctl enable-linger "$USER"
           export XDG_RUNTIME_DIR="/run/user/$(id -u)"
           export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          export LANG=pt_BR.UTF-8
           .github/packaging/snap/smoke-test.sh $(find dist -name '*.snap') snap.png
       - if: always()
         run: sudo journalctl -k --no-pager | grep -i 'apparmor="DENIED"' | tail -40
