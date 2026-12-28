@@ -10,6 +10,7 @@ from gtasks.recurrence import edit_recurrence, next_occurrence_due
 from gtasks.models.task import Task
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.registry import RemoteSource, RepositoryRegistry
+from gtasks.transfer import decode_lists, encode_lists
 
 
 class TaskService:
@@ -79,6 +80,19 @@ class TaskService:
             if task_list.source != "local":
                 lists = [item for item in lists if item.id != task_list.id]
                 self.cache_remote_lists(task_list.source, lists)
+
+    def export_list(self, task_list: TaskList) -> bytes:
+        if task_list.source != "local":
+            raise ValueError(_("Only lists saved on this device can be exported."))
+        repository = self._repositories.resolve("local")
+        name = next((item.name for item in repository.list_lists() if item.id == task_list.id), None)
+        if name is None:
+            raise KeyError(task_list.id)
+        return encode_lists([(name, repository.list_tasks(task_list.id))])
+
+    def import_lists(self, content: bytes) -> list[TaskList]:
+        """Add the lists of an exported file to this device without changing existing ones."""
+        return self._repositories.resolve("local").import_lists(decode_lists(content))
 
     def cached_tasks(self, task_list: TaskList) -> list[Task] | None:
         return self._repositories.cached_tasks(task_list)

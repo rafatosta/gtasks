@@ -114,6 +114,22 @@ class SQLiteTaskRepository(TaskRepository):
                 )
             return finished
 
+    def import_lists(self, lists: list[tuple[str, list[Task]]]) -> list[TaskList]:
+        """Add every list and its tasks in one transaction, or nothing at all."""
+        created = []
+        with self._database() as db:
+            for name, tasks in lists:
+                item = TaskList(id=str(uuid4()), name=name)
+                db.execute("INSERT INTO task_lists (id, name) VALUES (?, ?)", (item.id, name))
+                # Completed repeats must not create occurrences, so rows are written as they are.
+                db.executemany(
+                    "INSERT INTO tasks (id, list_id, title, completed, details) VALUES (?, ?, ?, ?, ?)",
+                    [(task.id, item.id, task.title, int(task.completed), encode_details(task))
+                     for task in tasks],
+                )
+                created.append(item)
+        return created
+
     def _find_task(self, list_id, task_id) -> Task:
         with self._database() as db:
             return self._read_task(db, list_id, task_id)

@@ -5,6 +5,7 @@ gtasks/repositories/registry.py
 gtasks/services/task_service.py
 gtasks/views/about_dialog.py
 gtasks/views/list_sidebar.py
+gtasks/views/list_transfer.py
 gtasks/views/main_window.py
 gtasks/views/preferences_dialog.py
 gtasks/views/shortcuts_dialog.py
@@ -18,3 +19,4 @@ gtasks/recurrence.py
 gtasks/auth/browser.py
 
 gtasks/repositories/outbox.py
+gtasks/transfer.py

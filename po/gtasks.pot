@@ -844,3 +844,63 @@ msgstr ""
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr ""
+
+#: gtasks/views/list_sidebar.py
+msgid "Export List…"
+msgstr ""
+
+#: gtasks/views/main_window.py
+msgid "Import List…"
+msgstr ""
+
+#: gtasks/views/list_transfer.py
+msgid "Export List"
+msgstr ""
+
+#: gtasks/views/list_transfer.py
+msgid "Import List"
+msgstr ""
+
+#: gtasks/views/list_transfer.py
+msgid "GTasks Lists"
+msgstr ""
+
+#: gtasks/views/list_transfer.py
+msgid "The file dialog could not be opened."
+msgstr ""
+
+#: gtasks/views/list_transfer.py
+msgid "The file could not be read."
+msgstr ""
+
+#: gtasks/views/list_transfer.py
+msgid "The file could not be saved."
+msgstr ""
+
+#: gtasks/views/main_window.py
+msgid "Exporting list…"
+msgstr ""
+
+#: gtasks/views/main_window.py
+msgid "Importing list…"
+msgstr ""
+
+#: gtasks/views/main_window.py
+msgid "List exported. The file is not encrypted."
+msgstr ""
+
+#: gtasks/views/main_window.py
+msgid "List imported"
+msgstr ""
+
+#: gtasks/transfer.py
+msgid "This file was created by a newer version of GTasks."
+msgstr ""
+
+#: gtasks/transfer.py
+msgid "This file is not a valid GTasks list."
+msgstr ""
+
+#: gtasks/services/task_service.py
+msgid "Only lists saved on this device can be exported."
+msgstr ""

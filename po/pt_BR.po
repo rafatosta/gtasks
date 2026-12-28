@@ -823,3 +823,63 @@ msgstr "Copie o título e as notas de uma tarefa para a área de transferência 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "As listas locais funcionam totalmente offline e ficam no seu computador. Listas e tarefas do Google sincronizadas anteriormente podem ser vistas offline, e novas subtarefas ficam guardadas no dispositivo até a conexão voltar; outras alterações em itens do Google exigem conexão com a internet. As listas locais não são enviadas automaticamente ao Google."
+
+#: gtasks/views/list_sidebar.py
+msgid "Export List…"
+msgstr "Exportar lista…"
+
+#: gtasks/views/main_window.py
+msgid "Import List…"
+msgstr "Importar lista…"
+
+#: gtasks/views/list_transfer.py
+msgid "Export List"
+msgstr "Exportar lista"
+
+#: gtasks/views/list_transfer.py
+msgid "Import List"
+msgstr "Importar lista"
+
+#: gtasks/views/list_transfer.py
+msgid "GTasks Lists"
+msgstr "Listas do GTasks"
+
+#: gtasks/views/list_transfer.py
+msgid "The file dialog could not be opened."
+msgstr "Não foi possível abrir a janela de arquivos."
+
+#: gtasks/views/list_transfer.py
+msgid "The file could not be read."
+msgstr "Não foi possível ler o arquivo."
+
+#: gtasks/views/list_transfer.py
+msgid "The file could not be saved."
+msgstr "Não foi possível salvar o arquivo."
+
+#: gtasks/views/main_window.py
+msgid "Exporting list…"
+msgstr "Exportando lista…"
+
+#: gtasks/views/main_window.py
+msgid "Importing list…"
+msgstr "Importando lista…"
+
+#: gtasks/views/main_window.py
+msgid "List exported. The file is not encrypted."
+msgstr "Lista exportada. O arquivo não é criptografado."
+
+#: gtasks/views/main_window.py
+msgid "List imported"
+msgstr "Lista importada"
+
+#: gtasks/transfer.py
+msgid "This file was created by a newer version of GTasks."
+msgstr "Este arquivo foi criado por uma versão mais nova do GTasks."
+
+#: gtasks/transfer.py
+msgid "This file is not a valid GTasks list."
+msgstr "Este arquivo não é uma lista válida do GTasks."
+
+#: gtasks/services/task_service.py
+msgid "Only lists saved on this device can be exported."
+msgstr "Somente listas salvas neste dispositivo podem ser exportadas."

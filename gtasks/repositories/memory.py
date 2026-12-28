@@ -64,6 +64,14 @@ class InMemoryTaskRepository(TaskRepository):
                 return updated
         raise KeyError(task_id)
 
+    def import_lists(self, lists: list[tuple[str, list[Task]]]) -> list[TaskList]:
+        created = []
+        for name, tasks in lists:
+            item = self.create_list(name)
+            self._tasks[item.id] = [replace(task, list_id=item.id) for task in tasks]
+            created.append(item)
+        return created
+
     def _subtree(self, list_id, task_id) -> set[str]:
         tasks = self._tasks[list_id]
         if not any(task.id == task_id for task in tasks):

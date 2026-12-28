@@ -848,3 +848,63 @@ msgstr "从任务菜单将任务的标题和备注复制到剪贴板。"
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "本地列表完全离线工作，并保存在您的电脑上。之前同步的 Google 列表和任务可以离线查看，新的子任务会保存在设备上，直到连接恢复；对 Google 项目的其他更改需要互联网连接。本地列表不会自动上传到 Google。"
+
+#: gtasks/views/list_sidebar.py
+msgid "Export List…"
+msgstr "导出列表…"
+
+#: gtasks/views/main_window.py
+msgid "Import List…"
+msgstr "导入列表…"
+
+#: gtasks/views/list_transfer.py
+msgid "Export List"
+msgstr "导出列表"
+
+#: gtasks/views/list_transfer.py
+msgid "Import List"
+msgstr "导入列表"
+
+#: gtasks/views/list_transfer.py
+msgid "GTasks Lists"
+msgstr "GTasks 列表"
+
+#: gtasks/views/list_transfer.py
+msgid "The file dialog could not be opened."
+msgstr "无法打开文件对话框。"
+
+#: gtasks/views/list_transfer.py
+msgid "The file could not be read."
+msgstr "无法读取文件。"
+
+#: gtasks/views/list_transfer.py
+msgid "The file could not be saved."
+msgstr "无法保存文件。"
+
+#: gtasks/views/main_window.py
+msgid "Exporting list…"
+msgstr "正在导出列表…"
+
+#: gtasks/views/main_window.py
+msgid "Importing list…"
+msgstr "正在导入列表…"
+
+#: gtasks/views/main_window.py
+msgid "List exported. The file is not encrypted."
+msgstr "列表已导出。该文件未加密。"
+
+#: gtasks/views/main_window.py
+msgid "List imported"
+msgstr "列表已导入"
+
+#: gtasks/transfer.py
+msgid "This file was created by a newer version of GTasks."
+msgstr "此文件由更新版本的 GTasks 创建。"
+
+#: gtasks/transfer.py
+msgid "This file is not a valid GTasks list."
+msgstr "此文件不是有效的 GTasks 列表。"
+
+#: gtasks/services/task_service.py
+msgid "Only lists saved on this device can be exported."
+msgstr "只能导出保存在此设备上的列表。"

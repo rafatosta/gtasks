@@ -256,6 +256,19 @@ class TaskController:
             deleted, on_error, source=task_list.source,
         )
 
+    def export_list_async(self, task_list: TaskList, write: Callable[[bytes], None],
+                          on_success, on_error) -> None:
+        self._run(lambda: write(self._service.export_list(task_list)),
+                  on_success, on_error, source="local")
+
+    def import_lists_async(self, read: Callable[[], bytes], on_success, on_error) -> None:
+        def imported(lists: list[TaskList]) -> None:
+            self.select_list(lists[0].id, lists[0].source)
+            on_success(lists)
+
+        self._run(lambda: self._service.import_lists(read()),
+                  imported, on_error, source="local")
+
     def cached_tasks(self, task_list: TaskList) -> list[Task] | None:
         return self._service.cached_tasks(task_list)
 

@@ -22,6 +22,13 @@ The screenshots use fictional tasks and a demonstration account. [See the editor
 Deleting a list also deletes its tasks. GTasks asks you to confirm before
 continuing. The last list in a Google account cannot be deleted.
 
+### Back up a local list
+
+- **Export:** choose **Export List…** in the **⋮** menu of a list under **On This Device** and pick where to save the file. It keeps titles, notes, dates, subtasks, completion, and repeat rules.
+- **Import:** choose **Import List…** in the main menu. GTasks always adds a new list and never changes or replaces existing ones, so importing the same file twice creates two lists.
+
+The file is plain JSON and is not encrypted. Google lists cannot be exported.
+
 ### Manage your tasks
 
 - **Add:** type in the field above the list, then press Enter or click **+**.
