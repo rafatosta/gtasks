@@ -1,0 +1,24 @@
+name: tmp
+on:
+  push:
+    branches: [packaging]
+permissions: {contents: read, actions: read}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: gtasks-snap-amd64, path: dist, run-id: 52368311008, github-token: "${{ github.token }}"}
+      - run: |
+          find dist
+          sudo apt-get update -q; sudo apt-get install -y -q xvfb xauth x11-utils imagemagick dbus-user-session >/dev/null
+          sudo loginctl enable-linger "$USER"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          .github/packaging/snap/smoke-test.sh $(find dist -name '*.snap') snap.png
+      - if: always()
+        run: sudo journalctl -k --no-pager | grep -i 'apparmor="DENIED"' | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tmp-shot, path: snap.png}

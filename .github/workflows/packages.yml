@@ -52,8 +52,12 @@ jobs:
       - name: Install the snap and open it under confinement
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xauth x11-utils imagemagick
-          dbus-run-session -- .github/packaging/snap/smoke-test.sh dist/*.snap snap-${{ matrix.arch }}.png
+          sudo apt-get install -y xvfb xauth x11-utils imagemagick dbus-user-session
+          # snapd only runs applications in a systemd user session.
+          sudo loginctl enable-linger "$USER"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          .github/packaging/snap/smoke-test.sh dist/*.snap snap-${{ matrix.arch }}.png
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
