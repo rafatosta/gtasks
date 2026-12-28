@@ -1,0 +1,89 @@
+name: gtasks
+base: core26
+adopt-info: gtasks
+title: GTasks
+summary: Organize local and Google tasks
+description: |
+  Plan your day, organize projects, and keep track of what you have finished.
+  GTasks brings local lists and Google Tasks together in an adaptive
+  application for GNOME. Local lists work offline, without an account.
+
+  To use the Google accounts already configured in GNOME Online Accounts, run:
+
+      sudo snap connect gtasks:accounts-service
+license: GPL-3.0-or-later
+website: https://github.com/rafatosta/gtasks
+source-code: https://github.com/rafatosta/gtasks
+issues: https://github.com/rafatosta/gtasks/issues
+icon: data/icons/hicolor/scalable/apps/io.github.rafatosta.gtasks.svg
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+  arm64:
+
+layout:
+  # libenchant only looks for its spelling backends in this absolute path.
+  /usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/enchant-2:
+    bind: $SNAP/gnome-platform/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/enchant-2
+
+slots:
+  # GApplication owns this name to keep a single instance.
+  gtasks-dbus:
+    interface: dbus
+    bus: session
+    name: io.github.rafatosta.gtasks
+
+apps:
+  gtasks:
+    extensions: [gnome]
+    command: usr/bin/gtasks
+    desktop: usr/share/applications/io.github.rafatosta.gtasks.desktop
+    common-id: io.github.rafatosta.gtasks
+    slots:
+      - gtasks-dbus
+    plugs:
+      - network
+      # Loopback address that receives the Google sign-in answer.
+      - network-bind
+      # GNOME Online Accounts. The user connects it by hand.
+      - accounts-service
+
+parts:
+  gtasks:
+    plugin: meson
+    source: .
+    # The prefix is the path of the installed snap, since the launcher stores it.
+    meson-parameters:
+      - --prefix=/snap/gtasks/current/usr
+      - --buildtype=release
+    organize:
+      snap/gtasks/current/usr: usr
+    build-packages:
+      - gettext
+      - libspelling-1-dev
+    override-build: |
+      craftctl default
+      version="$("$CRAFT_PART_SRC/.github/packaging/common/version.sh")"
+      craftctl set version="$version"
+      data="$CRAFT_PART_INSTALL/snap/gtasks/current/usr/share"
+      glib-compile-schemas --strict "$data/glib-2.0/schemas"
+      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.rafatosta.gtasks.svg|' \
+        "$data/applications/io.github.rafatosta.gtasks.desktop"
+
+  # The GNOME platform snap has neither libspelling nor dictionaries besides en_US.
+  spelling:
+    plugin: nil
+    stage-packages:
+      - libspelling-1-2
+      - gir1.2-spelling-1
+      - hunspell-ar
+      - hunspell-es
+      - hunspell-fr-classical
+      - hunspell-hi
+      - hunspell-pt-br
+    stage:
+      - usr/lib/*/libspelling-1.so*
+      - usr/lib/*/girepository-1.0/Spelling-1.typelib
+      - usr/share/hunspell

@@ -7,3 +7,6 @@ __pycache__/
 *.mo
 
 /gtasks/auth/google-oauth.json
+/dist/
+/.snapcraft-project/
+*.snap
