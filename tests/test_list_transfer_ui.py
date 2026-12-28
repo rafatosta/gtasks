@@ -100,17 +100,22 @@ class ListTransferUITest(unittest.TestCase):
 
     def test_export_and_import_through_the_window(self):
         file = self.Gio.File.new_for_path(str(self.folder / "gtasks.json"))
+        toasts = []
+        self.window._toast_overlay.add_toast = lambda toast: toasts.append(toast.get_title())
         with patch("gtasks.views.main_window.choose_export_file",
                    lambda _window, on_chosen, _error: on_chosen(file)):
             self.window.lookup_action("export-lists").activate(None)
-        self.wait(lambda: Path(file.get_path()).exists())
+        self.wait(lambda: len(toasts) == 1)
         with patch("gtasks.views.main_window.choose_import_file",
                    lambda _window, on_chosen, _error: on_chosen(file)):
             self.window.lookup_action("import-lists").activate(None)
-        self.wait(lambda: self.controller.selected_list is not None)
-        restored = self.controller.selected_list
-        self.assertEqual((restored.name, restored.source), ("Casa", "local"))
-        self.assertNotEqual(restored.id, self.local.id)
+            self.wait(lambda: len(toasts) == 2)
+            self.assertIsNone(self.controller.selected_list)
+            self.service.delete_list(self.local)
+            self.window.lookup_action("import-lists").activate(None)
+            self.wait(lambda: len(toasts) == 3)
+        self.assertEqual(toasts[1:], ["Everything in this file is already here.", "Lists imported"])
+        self.assertEqual(self.controller.selected_list, self.local)
         self.assertEqual([task.title for task in self.controller.get_tasks()], ["Mercado"])
 
     def test_export_needs_a_list_on_this_device(self):

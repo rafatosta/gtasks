@@ -9,6 +9,7 @@ from gtasks.recurrence import complete_occurrence, edit_recurrence
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.base import TaskRepository
 from gtasks.repositories.task_details import ensure_details_column, encode_details, decode_details
+from gtasks.transfer import missing_items
 
 
 class SQLiteTaskRepository(TaskRepository):
@@ -47,9 +48,11 @@ class SQLiteTaskRepository(TaskRepository):
 
     def list_lists(self) -> list[TaskList]:
         with self._database() as db:
-            rows = db.execute(
-                "SELECT id, name FROM task_lists ORDER BY rowid"
-            ).fetchall()
+            return self._read_lists(db)
+
+    @staticmethod
+    def _read_lists(db) -> list[TaskList]:
+        rows = db.execute("SELECT id, name FROM task_lists ORDER BY rowid").fetchall()
         return [TaskList(id=row[0], name=row[1]) for row in rows]
 
     def create_list(self, name: str) -> TaskList:
@@ -79,10 +82,14 @@ class SQLiteTaskRepository(TaskRepository):
 
     def list_tasks(self, list_id: str) -> list[Task]:
         with self._database() as db:
-            rows = db.execute(
-                "SELECT id, title, completed, details FROM tasks WHERE list_id = ? ORDER BY rowid",
-                (list_id,),
-            ).fetchall()
+            return self._read_tasks(db, list_id)
+
+    @staticmethod
+    def _read_tasks(db, list_id: str) -> list[Task]:
+        rows = db.execute(
+            "SELECT id, title, completed, details FROM tasks WHERE list_id = ? ORDER BY rowid",
+            (list_id,),
+        ).fetchall()
         return [
             Task(id=row[0], list_id=list_id, title=row[1], completed=bool(row[2]),
                  **decode_details(row[3]))
@@ -114,21 +121,22 @@ class SQLiteTaskRepository(TaskRepository):
                 )
             return finished
 
-    def import_lists(self, lists: list[tuple[str, list[Task]]]) -> list[TaskList]:
-        """Add every list and its tasks in one transaction, or nothing at all."""
-        created = []
+    def import_lists(self, lists: list[tuple[TaskList, list[Task]]]) -> list[TaskList]:
+        """Add what is missing in one transaction and return the lists that changed."""
         with self._database() as db:
-            for name, tasks in lists:
-                item = TaskList(id=str(uuid4()), name=name)
-                db.execute("INSERT INTO task_lists (id, name) VALUES (?, ?)", (item.id, name))
-                # Completed repeats must not create occurrences, so rows are written as they are.
-                db.executemany(
-                    "INSERT INTO tasks (id, list_id, title, completed, details) VALUES (?, ?, ?, ?, ?)",
-                    [(task.id, item.id, task.title, int(task.completed), encode_details(task))
-                     for task in tasks],
-                )
-                created.append(item)
-        return created
+            db.execute("BEGIN IMMEDIATE")
+            existing = [(item, self._read_tasks(db, item.id)) for item in self._read_lists(db)]
+            new_lists, new_tasks = missing_items(existing, lists)
+            db.executemany("INSERT INTO task_lists (id, name) VALUES (?, ?)",
+                           [(item.id, item.name) for item in new_lists])
+            # Completed repeats must not create occurrences, so rows are written as they are.
+            db.executemany(
+                "INSERT INTO tasks (id, list_id, title, completed, details) VALUES (?, ?, ?, ?, ?)",
+                [(task.id, task.list_id, task.title, int(task.completed), encode_details(task))
+                 for task in new_tasks],
+            )
+            changed = {item.id for item in new_lists} | {task.list_id for task in new_tasks}
+            return [item for item in self._read_lists(db) if item.id in changed]
 
     def _find_task(self, list_id, task_id) -> Task:
         with self._database() as db:

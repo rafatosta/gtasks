@@ -894,6 +894,10 @@ msgid "Lists exported. The file is not encrypted."
 msgstr "列表已导出。该文件未加密。"
 
 #: gtasks/views/main_window.py
+msgid "Everything in this file is already here."
+msgstr "此文件中的所有内容已存在。"
+
+#: gtasks/views/main_window.py
 msgid "Lists imported"
 msgstr "列表已导入"
 

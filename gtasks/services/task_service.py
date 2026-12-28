@@ -84,11 +84,11 @@ class TaskService:
     def export_lists(self) -> bytes:
         """Every list saved on this device, in one file. Google lists are left out."""
         repository = self._repositories.resolve("local")
-        return encode_lists([(item.name, repository.list_tasks(item.id))
+        return encode_lists([(item, repository.list_tasks(item.id))
                              for item in repository.list_lists()])
 
     def import_lists(self, content: bytes) -> list[TaskList]:
-        """Add the lists of an exported file to this device without changing existing ones."""
+        """Add what this device does not have yet and return the lists that changed."""
         return self._repositories.resolve("local").import_lists(decode_lists(content))
 
     def cached_tasks(self, task_list: TaskList) -> list[Task] | None:

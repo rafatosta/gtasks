@@ -937,6 +937,10 @@ msgid "Lists exported. The file is not encrypted."
 msgstr "Listas exportadas. El archivo no está cifrado."
 
 #: gtasks/views/main_window.py
+msgid "Everything in this file is already here."
+msgstr "Todo lo que contiene este archivo ya está aquí."
+
+#: gtasks/views/main_window.py
 msgid "Lists imported"
 msgstr "Listas importadas"
 

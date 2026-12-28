@@ -413,9 +413,11 @@ class MainWindow(Adw.ApplicationWindow):
         choose_import_file(self, self._import_lists, self._show_error)
 
     def _import_lists(self, file: Gio.File) -> None:
-        def imported(_lists) -> None:
-            self._after_create_list()
-            self._toast_overlay.add_toast(Adw.Toast.new(_("Lists imported")))
+        def imported(lists) -> None:
+            if lists:
+                self._after_create_list()
+            message = _("Lists imported") if lists else _("Everything in this file is already here.")
+            self._toast_overlay.add_toast(Adw.Toast.new(message))
 
         self._request(
             lambda success, error: self._controller.import_lists_async(

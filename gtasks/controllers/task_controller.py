@@ -262,7 +262,8 @@ class TaskController:
 
     def import_lists_async(self, read: Callable[[], bytes], on_success, on_error) -> None:
         def imported(lists: list[TaskList]) -> None:
-            self.select_list(lists[0].id, lists[0].source)
+            if lists:
+                self.select_list(lists[0].id, lists[0].source)
             on_success(lists)
 
         self._run(lambda: self._service.import_lists(read()),

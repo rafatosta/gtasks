@@ -5,6 +5,7 @@ from gtasks.models.task import Task
 from gtasks.recurrence import complete_occurrence, edit_recurrence
 from gtasks.models.task_list import TaskList
 from gtasks.repositories.base import TaskRepository
+from gtasks.transfer import missing_items
 
 
 class InMemoryTaskRepository(TaskRepository):
@@ -64,13 +65,16 @@ class InMemoryTaskRepository(TaskRepository):
                 return updated
         raise KeyError(task_id)
 
-    def import_lists(self, lists: list[tuple[str, list[Task]]]) -> list[TaskList]:
-        created = []
-        for name, tasks in lists:
-            item = self.create_list(name)
-            self._tasks[item.id] = [replace(task, list_id=item.id) for task in tasks]
-            created.append(item)
-        return created
+    def import_lists(self, lists: list[tuple[TaskList, list[Task]]]) -> list[TaskList]:
+        existing = [(item, self._tasks[item.id]) for item in self._lists.values()]
+        new_lists, new_tasks = missing_items(existing, lists)
+        for item in new_lists:
+            self._lists[item.id] = item
+            self._tasks[item.id] = []
+        for task in new_tasks:
+            self._tasks[task.list_id].append(task)
+        changed = {item.id for item in new_lists} | {task.list_id for task in new_tasks}
+        return [item for item in self._lists.values() if item.id in changed]
 
     def _subtree(self, list_id, task_id) -> set[str]:
         tasks = self._tasks[list_id]

@@ -52,7 +52,7 @@ A mesma classe de apresentação serve às fontes locais e às contas Google:
 - `ListSidebar` cria uma instância para `local` e uma para **cada** conta Google; mantém a seleção exclusiva entre grupos e exibe o estado das contas.
 - `TaskPanel` (em `views/task_panel.py`) exibe e edita tarefas da lista selecionada, sem conhecer o Repository.
 - `MainWindow` compõe os componentes e encaminha eventos ao Controller.
-- `views/list_transfer.py` abre os seletores de arquivo para exportar e importar listas locais; o formato JSON e a validação ficam em `gtasks/transfer.py`, sem GTK. A importação valida o arquivo inteiro e grava tudo em uma única transação, sempre em listas novas. Listas Google não são exportadas.
+- `views/list_transfer.py` abre os seletores de arquivo para exportar e importar listas locais; o formato JSON e a validação ficam em `gtasks/transfer.py`, sem GTK. A importação valida o arquivo inteiro e grava em uma única transação só o que falta: listas são reconhecidas pelo `id` e depois pelo nome, e tarefas pelo `id` e depois pelo conteúdo. O que já existe nunca é alterado. Listas Google não são exportadas.
 
 A aparência pode indicar dispositivo/nuvem pelo identificador da fonte, mas criar, selecionar e concluir tarefas utiliza **o mesmo fluxo**. Uma mudança de provedor não exige outra classe de widget.
 

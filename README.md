@@ -27,7 +27,7 @@ continuing. The last list in a Google account cannot be deleted.
 Open the **⋮** menu next to **On This Device**:
 
 - **Export Lists…** saves every list on this device to a single file, with titles, notes, dates, subtasks, completion, and repeat rules.
-- **Import Lists…** adds all the lists in a file as new lists. It never changes or replaces existing ones, so importing the same file twice creates duplicates.
+- **Import Lists…** adds the lists and tasks in a file that are not on this device yet. Lists with the same name are joined. Nothing you already have is changed or removed, so you can import the same file again without creating duplicates. Tasks deleted after the export come back.
 
 The file is plain JSON and is not encrypted. Google lists are not included.
 
