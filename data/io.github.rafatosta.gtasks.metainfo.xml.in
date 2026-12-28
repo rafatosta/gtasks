@@ -12,7 +12,9 @@
       <li>Create and organize lists for work, studies, shopping, and personal projects.</li>
       <li>Add notes and dates to tasks, repeat them daily, weekly, monthly, or yearly, and break them into smaller steps with subtasks.</li>
       <li>Complete or reopen tasks, undo a completion, keep finished items in a collapsible section, and move tasks between lists in the same account or between local lists.</li>
+      <li>See the pending tasks of all your lists together, grouped by list or by date.</li>
       <li>Copy a task's title and notes to the clipboard from the task menu.</li>
+      <li>Export all local lists to a single file and import them on another computer or after reinstalling your system.</li>
       <li>Access multiple Google accounts configured in GNOME Online Accounts, with manual or automatic refresh.</li>
       <li>Check spelling in task titles, notes, and list names using dictionaries available on your system.</li>
       <li>Use a layout that adapts to narrow windows, with keyboard shortcuts for common actions.</li>
@@ -28,6 +30,7 @@
   <url type="bugtracker">https://github.com/rafatosta/gtasks/issues</url>
   <url type="vcs-browser">https://github.com/rafatosta/gtasks</url>
   <url type="help">https://github.com/rafatosta/gtasks#readme</url>
+  <url type="donation">https://github.com/sponsors/rafatosta</url>
   <url type="contribute">https://github.com/rafatosta/gtasks/blob/main/docs/08-desenvolvimento.md</url>
   <translation type="gettext">gtasks</translation>
   <content_rating type="oars-1.1"/>
@@ -42,21 +45,31 @@
   <screenshots>
     <screenshot type="default">
       <caption>Organize local tasks and Google Tasks lists</caption>
-      <image type="source" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/tasks-en_US.png</image>
-      <image type="source" xml:lang="pt-BR" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/tasks-pt_BR.png</image>
+      <image type="source" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/6925911ea0e6b6ec168ff9c0bcde21262fa4b496/data/screenshots/tasks-en_US.png</image>
+      <image type="source" xml:lang="pt-BR" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/6925911ea0e6b6ec168ff9c0bcde21262fa4b496/data/screenshots/tasks-pt_BR.png</image>
     </screenshot>
     <screenshot>
       <caption>Edit task notes and dates</caption>
-      <image type="source" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/editor-en_US.png</image>
-      <image type="source" xml:lang="pt-BR" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/editor-pt_BR.png</image>
+      <image type="source" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/6925911ea0e6b6ec168ff9c0bcde21262fa4b496/data/screenshots/editor-en_US.png</image>
+      <image type="source" xml:lang="pt-BR" width="1900" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/6925911ea0e6b6ec168ff9c0bcde21262fa4b496/data/screenshots/editor-pt_BR.png</image>
     </screenshot>
     <screenshot>
       <caption>Manage tasks in a narrow window</caption>
-      <image type="source" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/compact-en_US.png</image>
-      <image type="source" xml:lang="pt-BR" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/e7c5ab49619a71b377aa87a0e63919590e89850c/data/screenshots/compact-pt_BR.png</image>
+      <image type="source" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/6925911ea0e6b6ec168ff9c0bcde21262fa4b496/data/screenshots/compact-en_US.png</image>
+      <image type="source" xml:lang="pt-BR" width="940" height="1380">https://raw.githubusercontent.com/rafatosta/gtasks/6925911ea0e6b6ec168ff9c0bcde21262fa4b496/data/screenshots/compact-pt_BR.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.0" date="2026-12-28" type="stable">
+      <description>
+        <p>All your tasks in one place, and a way to back up local lists.</p>
+        <ul>
+          <li>See the pending tasks of every local and Google list together, grouped by list or by date.</li>
+          <li>Export all local lists to a single file and import them later or on another computer.</li>
+          <li>Remove the message about the interface shown each time the application opened.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.3" date="2026-12-21" type="stable">
       <description>
         <p>Performance and stability improvements.</p>

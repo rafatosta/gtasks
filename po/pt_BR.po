@@ -3,7 +3,7 @@
 # This file is distributed under the same license as GTasks.
 msgid ""
 msgstr ""
-"Project-Id-Version: GTasks 0.1.3\n"
+"Project-Id-Version: GTasks 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
 "POT-Creation-Date: 2026-10-19 16:15-0300\n"
 "PO-Revision-Date: 2026-10-19 00:00-0300\n"
@@ -927,3 +927,79 @@ msgstr "Algumas listas ainda não têm cópia local. Atualize para sincronizar."
 #: gtasks/views/list_sidebar.py
 msgid "Import or Export Lists"
 msgstr "Importar ou exportar listas"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "See the pending tasks of all your lists together, grouped by list or by date."
+msgstr "Veja juntas as tarefas pendentes de todas as suas listas, agrupadas por lista ou por data."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Export all local lists to a single file and import them on another computer or after reinstalling your system."
+msgstr "Exporte todas as listas locais para um único arquivo e importe-as em outro computador ou depois de reinstalar o sistema."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "All your tasks in one place, and a way to back up local lists."
+msgstr "Todas as suas tarefas em um só lugar e uma forma de fazer backup das listas locais."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "See the pending tasks of every local and Google list together, grouped by list or by date."
+msgstr "Veja juntas as tarefas pendentes de todas as listas locais e do Google, agrupadas por lista ou por data."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Export all local lists to a single file and import them later or on another computer."
+msgstr "Exporte todas as listas locais para um único arquivo e importe-as depois ou em outro computador."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Remove the message about the interface shown each time the application opened."
+msgstr "Remoção da mensagem sobre a interface exibida sempre que o aplicativo era aberto."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Performance and stability improvements."
+msgstr "Melhorias de desempenho e estabilidade."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Allow the application to close while background synchronization is running."
+msgstr "O aplicativo pode ser fechado durante a sincronização em segundo plano."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Load the spelling dictionary only when needed."
+msgstr "O dicionário ortográfico é carregado somente quando necessário."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Repeating tasks and other task improvements."
+msgstr "Tarefas recorrentes e outras melhorias nas tarefas."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Repeat tasks daily, weekly, monthly, or yearly in local and Google lists."
+msgstr "Repita tarefas diariamente, semanalmente, mensalmente ou anualmente em listas locais e do Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Add subtasks to Google lists while offline; they are sent when the connection returns."
+msgstr "Adicione subtarefas às listas do Google sem conexão; elas são enviadas quando a conexão voltar."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Copy a task's title and notes from the task menu."
+msgstr "Copie o título e as notas de uma tarefa pelo menu da tarefa."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Keep completed tasks in a collapsible section at the bottom of the list."
+msgstr "As tarefas concluídas ficam em uma seção recolhível no fim da lista."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Fix memory leaks."
+msgstr "Correção de vazamentos de memória."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Improved task management and Google account discovery."
+msgstr "Melhorias no gerenciamento de tarefas e na detecção de contas Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Undo completing a task from the confirmation toast."
+msgstr "Desfaça a conclusão de uma tarefa pela notificação de confirmação."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Find Google Tasks accounts even when calendar access is disabled in GNOME Online Accounts."
+msgstr "Encontre contas do Google Tasks mesmo com o acesso à agenda desativado nas Contas Online do GNOME."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Use GTasks in Spanish, French, Arabic, Hindi, and Simplified Chinese."
+msgstr "Use o GTasks em espanhol, francês, árabe, hindi e chinês simplificado."

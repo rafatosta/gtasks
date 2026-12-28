@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GTasks 0.1.3\n"
+"Project-Id-Version: GTasks 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
 "POT-Creation-Date: 2026-10-19 16:15-0300\n"
 "PO-Revision-Date: 2026-11-30 00:00-0300\n"
@@ -952,3 +952,79 @@ msgstr "部分列表尚无本地副本。请刷新以同步。"
 #: gtasks/views/list_sidebar.py
 msgid "Import or Export Lists"
 msgstr "导入或导出列表"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "See the pending tasks of all your lists together, grouped by list or by date."
+msgstr "集中查看所有列表中的待办任务，可按列表或日期分组。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Export all local lists to a single file and import them on another computer or after reinstalling your system."
+msgstr "将所有本地列表导出到一个文件，并在其他计算机上或重装系统后导入。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "All your tasks in one place, and a way to back up local lists."
+msgstr "在一处查看所有任务，并可备份本地列表。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "See the pending tasks of every local and Google list together, grouped by list or by date."
+msgstr "集中查看所有本地列表和 Google 列表中的待办任务，可按列表或日期分组。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Export all local lists to a single file and import them later or on another computer."
+msgstr "将所有本地列表导出到一个文件，以后或在其他计算机上导入。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Remove the message about the interface shown each time the application opened."
+msgstr "移除了每次打开应用时显示的界面提示消息。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Performance and stability improvements."
+msgstr "性能和稳定性改进。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Allow the application to close while background synchronization is running."
+msgstr "后台同步进行时也可以关闭应用。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Load the spelling dictionary only when needed."
+msgstr "仅在需要时加载拼写词典。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Repeating tasks and other task improvements."
+msgstr "重复任务及其他任务改进。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Repeat tasks daily, weekly, monthly, or yearly in local and Google lists."
+msgstr "在本地列表和 Google 列表中按天、周、月或年重复任务。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Add subtasks to Google lists while offline; they are sent when the connection returns."
+msgstr "离线时向 Google 列表添加子任务；连接恢复后会自动发送。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Copy a task's title and notes from the task menu."
+msgstr "从任务菜单复制任务的标题和备注。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Keep completed tasks in a collapsible section at the bottom of the list."
+msgstr "已完成的任务保留在列表底部的可折叠区域中。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Fix memory leaks."
+msgstr "修复内存泄漏。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Improved task management and Google account discovery."
+msgstr "改进了任务管理和 Google 账户检测。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Undo completing a task from the confirmation toast."
+msgstr "通过确认通知撤销完成任务的操作。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Find Google Tasks accounts even when calendar access is disabled in GNOME Online Accounts."
+msgstr "即使在 GNOME 在线账户中禁用了日历访问，也能找到 Google Tasks 账户。"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Use GTasks in Spanish, French, Arabic, Hindi, and Simplified Chinese."
+msgstr "支持以西班牙语、法语、阿拉伯语、印地语和简体中文使用 GTasks。"

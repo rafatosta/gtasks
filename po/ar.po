@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GTasks 0.1.3\n"
+"Project-Id-Version: GTasks 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/rafatosta/gtasks/issues\n"
 "POT-Creation-Date: 2026-10-19 16:15-0300\n"
 "PO-Revision-Date: 2026-11-30 00:00-0300\n"
@@ -983,3 +983,79 @@ msgstr "بعض القوائم ليس لها نسخة محلية بعد. حدّث
 #: gtasks/views/list_sidebar.py
 msgid "Import or Export Lists"
 msgstr "استيراد القوائم أو تصديرها"
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "See the pending tasks of all your lists together, grouped by list or by date."
+msgstr "اعرض المهام المعلّقة من كل قوائمك معًا، مجمّعة حسب القائمة أو حسب التاريخ."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Export all local lists to a single file and import them on another computer or after reinstalling your system."
+msgstr "صدّر كل القوائم المحلية إلى ملف واحد واستوردها على حاسوب آخر أو بعد إعادة تثبيت النظام."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "All your tasks in one place, and a way to back up local lists."
+msgstr "كل مهامك في مكان واحد، مع إمكانية النسخ الاحتياطي للقوائم المحلية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "See the pending tasks of every local and Google list together, grouped by list or by date."
+msgstr "اعرض المهام المعلّقة من كل القوائم المحلية وقوائم Google معًا، مجمّعة حسب القائمة أو حسب التاريخ."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Export all local lists to a single file and import them later or on another computer."
+msgstr "صدّر كل القوائم المحلية إلى ملف واحد واستوردها لاحقًا أو على حاسوب آخر."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Remove the message about the interface shown each time the application opened."
+msgstr "أُزيلت الرسالة المتعلقة بالواجهة التي كانت تظهر عند كل فتح للتطبيق."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Performance and stability improvements."
+msgstr "تحسينات في الأداء والاستقرار."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Allow the application to close while background synchronization is running."
+msgstr "يمكن إغلاق التطبيق أثناء المزامنة في الخلفية."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Load the spelling dictionary only when needed."
+msgstr "يُحمَّل قاموس التدقيق الإملائي عند الحاجة فقط."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Repeating tasks and other task improvements."
+msgstr "مهام متكررة وتحسينات أخرى على المهام."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Repeat tasks daily, weekly, monthly, or yearly in local and Google lists."
+msgstr "كرّر المهام يوميًا أو أسبوعيًا أو شهريًا أو سنويًا في القوائم المحلية وقوائم Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Add subtasks to Google lists while offline; they are sent when the connection returns."
+msgstr "أضف مهام فرعية إلى قوائم Google دون اتصال؛ وتُرسل عند عودة الاتصال."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Copy a task's title and notes from the task menu."
+msgstr "انسخ عنوان المهمة وملاحظاتها من قائمة المهمة."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Keep completed tasks in a collapsible section at the bottom of the list."
+msgstr "تبقى المهام المكتملة في قسم قابل للطي أسفل القائمة."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Fix memory leaks."
+msgstr "إصلاح تسربات الذاكرة."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Improved task management and Google account discovery."
+msgstr "تحسين إدارة المهام واكتشاف حسابات Google."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Undo completing a task from the confirmation toast."
+msgstr "تراجع عن إكمال مهمة من إشعار التأكيد."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Find Google Tasks accounts even when calendar access is disabled in GNOME Online Accounts."
+msgstr "اعثر على حسابات مهام Google حتى عند تعطيل الوصول إلى التقويم في حسابات GNOME عبر الإنترنت."
+
+#: data/io.github.rafatosta.gtasks.metainfo.xml.in
+msgid "Use GTasks in Spanish, French, Arabic, Hindi, and Simplified Chinese."
+msgstr "استخدم GTasks بالإسبانية والفرنسية والعربية والهندية والصينية المبسطة."

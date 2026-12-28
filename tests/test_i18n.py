@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from gtasks import i18n
@@ -100,6 +101,18 @@ class InternationalizationTest(unittest.TestCase):
                     self.assertIn('xml:lang="pt-BR"', content)
                     self.assertIn('xml:lang="es"', content)
                     self.assertIn('xml:lang="zh-Hans-CN"', content)
+
+    def test_every_appstream_text_is_translated(self):
+        # msgfmt leaves a text without a translation in English and does not warn.
+        xml = ET.parse(ROOT / "data/io.github.rafatosta.gtasks.metainfo.xml.in").getroot()
+        texts = {node.text for node in xml.iter() if node.tag in ("summary", "p", "li", "caption")}
+        for language in (ROOT / "po/LINGUAS").read_text().split():
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
+                catalog = Path(folder) / "gtasks.mo"
+                subprocess.run(["msgfmt", "-o", str(catalog), str(ROOT / f"po/{language}.po")], check=True)
+                with catalog.open("rb") as file:
+                    translated = gettext.GNUTranslations(file)
+                self.assertEqual([text for text in texts if translated.gettext(text) == text], [])
 
 
 class StandaloneBundleTest(unittest.TestCase):
