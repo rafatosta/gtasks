@@ -25,8 +25,8 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 
 Requires:       python3-gobject
-# GTK needs this typelib, which its package does not pull in.
-Requires:       typelib(cairo)
+# Provides cairo-1.0.typelib, which GTK needs and does not pull in.
+Requires:       gobject-introspection
 Requires:       gtk4
 Requires:       libadwaita >= 1.8
 Requires:       gtksourceview5 >= 5.10

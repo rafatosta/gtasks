@@ -99,7 +99,21 @@ O CI deverá usar `flatpak-builder-lint` para os checks correspondentes ao manif
 5. Publicação do código-fonte e do histórico do release.
 6. Eventual distribuição pelo Flathub após aceitação de sua equipe.
 
-Não haverá builds distribuídos como releases a cada commit, nem manutenção inicial de DEB, RPM ou AppImage. A documentação e o processo de publicação podem evoluir com a maturidade do projeto.
+Não haverá builds distribuídos como releases a cada commit. A documentação e o processo de publicação podem evoluir com a maturidade do projeto.
+
+### Snap, DEB e RPM
+
+O Flatpak continua sendo o formato principal. Os demais ficam em `.github/packaging`, e o workflow `packages.yml` gera cada pacote, instala e abre o aplicativo:
+
+| Pacote | Base | Preparação e build local |
+| --- | --- | --- |
+| Snap (amd64, arm64) | `core26` com a extensão `gnome` | `.github/packaging/snap/build.sh` e `snapcraft pack` em `.snapcraft-project` |
+| DEB (`all`) | Ubuntu 26.04 ou Debian com libadwaita 1.8 | `.github/packaging/deb/build.sh` |
+| RPM (`noarch`) | Fedora 44 | `.github/packaging/rpm/build.sh` |
+
+Para anexar os pacotes a uma release existente, execute o workflow **Packages** informando a tag em `release_tag`. A tag precisa conter `.github/packaging`. Nenhum pacote é enviado a lojas.
+
+No Snap, o login pelo navegador funciona sem configuração, desde que o build inclua o cliente OAuth. O acesso às contas do GNOME Online Accounts exige `sudo snap connect gtasks:accounts-service`, pois essa interface não é conectada automaticamente.
 
 ## 7. Distribuição no Flathub
 
