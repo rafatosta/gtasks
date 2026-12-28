@@ -79,12 +79,19 @@ class AllTasksWindowUITest(unittest.TestCase):
         return [[row.task.title for row in section.rows]
                 for section in window._task_panel._sections or []]
 
+    def wait_for_titles(self, window, expected, timeout_ms: int = 5000):
+        # Slow machines take a while to deliver the result to the main loop.
+        for _ in range(timeout_ms // 50):
+            if self.titles(window) == expected:
+                break
+            self.drain(50)
+        self.assertEqual(self.titles(window), expected)
+
     def test_sidebar_and_menu_switch_between_the_three_views(self):
         window = self.open_window()
         sidebar = window._sidebar
         sidebar._all_row.activate()
-        self.drain(200)
-        self.assertEqual(self.titles(window), [["Clean"], ["Report"]])
+        self.wait_for_titles(window, [["Clean"], ["Report"]])
         self.assertEqual(window._view_action.get_state().get_string(), "by-list")
 
         window.activate_action("win.task-view", self.GLib.Variant("s", "by-date"))
@@ -104,13 +111,12 @@ class AllTasksWindowUITest(unittest.TestCase):
         self.assertEqual(window._controller.selected_list, self.work)
         self.assertIsNotNone(group._list_box.get_selected_row())
 
-    def test_completing_and_undoing_use_the_list_of_the_task(self):
+    def test_completing_uses_the_list_of_the_task(self):
         window = self.open_window()
         window._controller.select_list(self.home.id)
         window._select_all_tasks()
         window._task_panel._on_toggle_task(self.report.id, True, self.work)
-        self.drain(200)
-        self.assertEqual(self.titles(window), [["Clean"]])
+        self.wait_for_titles(window, [["Clean"]])
         self.assertTrue(self.service.get_tasks(self.work)[0].completed)
 
     def test_view_is_restored_only_with_the_last_list_preference(self):
