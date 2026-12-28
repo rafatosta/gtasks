@@ -65,7 +65,8 @@ parts:
       - libspelling-1-dev
     override-build: |
       craftctl default
-      craftctl set version="$(.github/packaging/common/version.sh)"
+      version="$("$CRAFT_PART_SRC/.github/packaging/common/version.sh")"
+      craftctl set version="$version"
       data="$CRAFT_PART_INSTALL/snap/gtasks/current/usr/share"
       glib-compile-schemas --strict "$data/glib-2.0/schemas"
       sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/io.github.rafatosta.gtasks.svg|' \
