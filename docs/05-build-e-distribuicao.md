@@ -101,17 +101,18 @@ O CI deverá usar `flatpak-builder-lint` para os checks correspondentes ao manif
 
 Não haverá builds distribuídos como releases a cada commit. A documentação e o processo de publicação podem evoluir com a maturidade do projeto.
 
-### Snap, DEB e RPM
+### Snap e RPM
 
 O Flatpak continua sendo o formato principal. Os demais ficam em `.github/packaging`, e o workflow `packages.yml` gera cada pacote, instala e abre o aplicativo:
 
 | Pacote | Base | Preparação e build local |
 | --- | --- | --- |
 | Snap (amd64, arm64) | `core26` com a extensão `gnome` | `.github/packaging/snap/build.sh` e `snapcraft pack` em `.snapcraft-project` |
-| DEB (`all`) | Ubuntu 26.04 ou Debian com libadwaita 1.8 | `.github/packaging/deb/build.sh` |
-| RPM (`noarch`) | Fedora 44 | `.github/packaging/rpm/build.sh` |
+| RPM (`noarch`) e SRPM | Fedora 43 ou mais recente | `.github/packaging/rpm/build.sh` |
 
-Para anexar os pacotes a uma release existente, execute o workflow **Packages** informando a tag em `release_tag`. A tag precisa conter `.github/packaging`. Nenhum pacote é enviado a lojas.
+Para anexar os pacotes a uma release existente, execute o workflow **Packages** informando a tag em `release_tag`. A tag precisa conter `.github/packaging`.
+
+O RPM é distribuído pelo Copr. A opção `publish_copr` do mesmo workflow envia o SRPM ao projeto `rafatosta/gtasks`, que precisa existir, e usa os segredos `COPR_LOGIN`, `COPR_USERNAME` e `COPR_TOKEN`. O Snap ainda não é enviado à Snap Store. Não há pacote DEB.
 
 No Snap, o login pelo navegador não exige conectar interfaces, desde que o build inclua o cliente OAuth: o token fica guardado pelo portal de segredos do sistema. O acesso às contas do GNOME Online Accounts exige `sudo snap connect gtasks:accounts-service`, pois essa interface não é conectada automaticamente.
 

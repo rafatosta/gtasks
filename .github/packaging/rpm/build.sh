@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build dist/gtasks-<version>-1.<dist>.noarch.rpm. Needs the packages listed in build-rpm.yml.
+# Build the noarch RPM and the source RPM, which Copr rebuilds, into dist.
+# Needs the packages listed in the rpm job of packages.yml.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,5 +23,5 @@ tar -C "${ROOT_DIR}" \
 sed "s/^Version:.*/Version:        ${VERSION}/" "${SCRIPT_DIR}/gtasks.spec" \
   > "${WORK_DIR}/SPECS/gtasks.spec"
 
-rpmbuild --define "_topdir ${WORK_DIR}" -bb "${WORK_DIR}/SPECS/gtasks.spec"
-find "${WORK_DIR}/RPMS" -name '*.rpm' -exec cp -v {} "${DIST_DIR}/" \;
+rpmbuild --define "_topdir ${WORK_DIR}" -ba "${WORK_DIR}/SPECS/gtasks.spec"
+find "${WORK_DIR}/RPMS" "${WORK_DIR}/SRPMS" -name '*.rpm' -exec cp -v {} "${DIST_DIR}/" \;
