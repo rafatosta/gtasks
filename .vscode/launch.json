@@ -1,7 +1,7 @@
 {
     // F5 runs the configuration selected in Run and Debug. All of them
     // run scripts/dev-run.sh in the integrated terminal.
-    "version": "0.1.4",
+    "version": "0.2.0",
     "configurations": [
         {
             "name": "GTasks: executar a cópia local (sem Flatpak)",
