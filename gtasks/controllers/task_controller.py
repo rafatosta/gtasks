@@ -88,13 +88,8 @@ class TaskController:
         self._background = _BackgroundExecutor(3, "gtasks-sync")
         self._local_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gtasks-local")
         self._dispatch_lock = threading.Lock()
-        self._pending = 0
         self._closed = False
         self._syncing: set[str] = set()
-
-    @property
-    def has_pending_operations(self) -> bool:
-        return self._pending != 0
 
     def close(self) -> None:
         if self._closed:
@@ -119,7 +114,6 @@ class TaskController:
             return
 
         def finish(future: Future[T]) -> None:
-            self._pending -= 1
             if self._closed:
                 return
             try:
@@ -133,7 +127,6 @@ class TaskController:
             executor = self._local_executor
         else:
             executor = self._background if background else self._executor
-        self._pending += 1
         future = executor.submit(action)
 
         def completed(done):

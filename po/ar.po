@@ -726,67 +726,7 @@ msgstr ""
 "استخدم واجهة قابلة للتكيف مع التدقيق الإملائي واختصارات لوحة المفاتيح "
 "والترجمات البرتغالية البرازيلية."
 
-msgid "Graphical Interface"
-msgstr "واجهة رسومية"
-
-msgid "Automatic"
-msgstr "تلقائية"
-
-msgid "Restart application?"
-msgstr "هل تريد إعادة تشغيل التطبيق؟"
-
-msgid "Restart"
-msgstr "إعادة التشغيل"
-
-msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
-msgstr "اختر الواجهة الرسومية للتطبيق. تتبع الواجهة بيئة سطح المكتب في الوضع التلقائي."
-
-msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
-msgstr "ستتغير الواجهة بعد إعادة تشغيل GTasks. ستبقى مهامك وإعداداتك محفوظة."
-
-msgid "Finish editing and wait for pending operations before restarting."
-msgstr "أكمل التحرير وانتظر انتهاء العمليات قبل إعادة التشغيل."
-
-msgid "The preference could not be saved."
-msgstr "تعذّر حفظ التفضيل."
-
-msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
-msgstr "واجهة KDE غير متاحة. فُتح GTasks بواجهة GNOME."
-
-msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
-msgstr "تعذّر تشغيل واجهة KDE. فُتح GTasks بواجهة GNOME."
-
-msgid "GNOME (GTK/Libadwaita)"
-msgstr "GNOME (GTK/Libadwaita)"
-
-msgid "KDE Plasma (Qt/Kirigami)"
-msgstr "KDE Plasma (Qt/Kirigami)"
-
-msgid "Refresh"
-msgstr "تحديث"
-
-msgid "Language"
-msgstr "اللغة"
-
-msgid "Copy"
-msgstr "نسخ"
-
-msgid "Paste"
-msgstr "لصق"
-
-msgid "Cut"
-msgstr "قص"
-
-msgid "Select All"
-msgstr "تحديد الكل"
-
-msgid "Ignore Word"
-msgstr "تجاهل الكلمة"
-
-msgid "Add to Dictionary"
-msgstr "أضف إلى القاموس"
-
-#: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
+#: gtasks/views/task_panel.py
 msgid "Copy Task"
 msgstr "نسخ المهمة"
 
@@ -939,27 +879,3 @@ msgstr "انسخ عنوان المهمة وملاحظاتها إلى الحاف�
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "تعمل القوائم المحلية دون اتصال بالكامل وتبقى على حاسوبك. يمكن عرض قوائم Google ومهامها التي تمت مزامنتها سابقًا دون اتصال، وتُحفظ المهام الفرعية الجديدة على الجهاز حتى يعود الاتصال؛ أما التغييرات الأخرى على عناصر Google فتتطلب اتصالًا بالإنترنت. لا تُرفع القوائم المحلية إلى Google تلقائيًا."
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Add Subtask…"
-msgstr "إضافة مهمة فرعية…"
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Choose a Parent Task…"
-msgstr "اختيار مهمة رئيسية…"
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Edit Details and Date…"
-msgstr "تحرير التفاصيل والتاريخ…"
-
-#: gtasks_qt/qml/ListsDrawer.qml
-msgid "Edit List…"
-msgstr "تحرير القائمة…"
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Move to Another List…"
-msgstr "الانتقال إلى قائمة أخرى…"
-
-#: gtasks_qt/qml/AboutPage.qml
-msgid "A task manager with local lists and Google Tasks."
-msgstr "مدير مهام مع القوائم المحلية ومهام جوجل."

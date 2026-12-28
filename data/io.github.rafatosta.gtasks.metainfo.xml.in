@@ -74,7 +74,7 @@
           <li>Add subtasks to Google lists while offline; they are sent when the connection returns.</li>
           <li>Copy a task's title and notes from the task menu.</li>
           <li>Keep completed tasks in a collapsible section at the bottom of the list.</li>
-          <li>Fix memory leaks in the GNOME interface.</li>
+          <li>Fix memory leaks.</li>
         </ul>
       </description>
     </release>

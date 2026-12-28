@@ -114,20 +114,6 @@ class MainWindow(Adw.ApplicationWindow):
         self._refresh_google()
         self._configure_auto_sync()
 
-    def has_draft(self, preferences: Adw.PreferencesDialog) -> bool:
-        # Shortcuts can open preferences above an editor or list-name dialog.
-        dialogs = self.get_dialogs()
-        for index in range(dialogs.get_n_items()):
-            dialog = dialogs.get_item(index)
-            if dialog != preferences and not isinstance(dialog, Adw.AlertDialog):
-                return True
-            if isinstance(dialog, Adw.AlertDialog) and dialog.get_extra_child() is not None:
-                return True
-        return self._task_panel.has_draft()
-
-    def notify_fallback(self, message: str) -> None:
-        self._toast_overlay.add_toast(Adw.Toast.new(message))
-
     def _close_current(self, _action, _parameter) -> None:
         dialog = self.get_visible_dialog()
         if dialog is not None:

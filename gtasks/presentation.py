@@ -1,4 +1,4 @@
-"""Semantic task presentation shared by the GTK and Qt frontends."""
+"""Task presentation rules that do not depend on GTK."""
 from datetime import date
 
 from gtasks.i18n import _

@@ -1,10 +1,10 @@
 import sys
 
-from gtasks.launcher import launch
+from gtasks.application import GTasksApplication
 
 
 def main() -> int:
-    return launch(sys.argv)
+    return GTasksApplication().run(sys.argv)
 
 
 if __name__ == "__main__":

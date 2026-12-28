@@ -1,6 +1,6 @@
 {
-    // F5 runs the configuration selected in Run and Debug; each one asks only what
-    // it needs. They run scripts/dev-run.sh in the integrated terminal.
+    // F5 runs the configuration selected in Run and Debug. All of them
+    // run scripts/dev-run.sh in the integrated terminal.
     "version": "0.2.0",
     "configurations": [
         {
@@ -8,52 +8,28 @@
             "type": "node-terminal",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "command": "./scripts/dev-run.sh native ${input:interface}"
+            "command": "./scripts/dev-run.sh native"
         },
         {
             "name": "GTasks: pré-visualizar o Flatpak sem instalar",
             "type": "node-terminal",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "command": "./scripts/dev-run.sh preview ${input:interface}"
+            "command": "./scripts/dev-run.sh preview"
         },
         {
             "name": "GTasks: executar o Flatpak instalado",
             "type": "node-terminal",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "command": "./scripts/dev-run.sh run ${input:interface}"
+            "command": "./scripts/dev-run.sh run"
         },
         {
             "name": "GTasks: instalar o Flatpak",
             "type": "node-terminal",
             "request": "launch",
             "cwd": "${workspaceFolder}",
-            "command": "./scripts/dev-run.sh install ${input:package}"
-        }
-    ],
-    "inputs": [
-        {
-            "id": "interface",
-            "type": "pickString",
-            "description": "Qual interface?",
-            "options": [
-                { "label": "Automática (pela sessão)", "value": "auto" },
-                { "label": "GNOME (GTK)", "value": "gtk" },
-                { "label": "Plasma (Kirigami)", "value": "qt" }
-            ],
-            "default": "qt"
-        },
-        {
-            "id": "package",
-            "type": "pickString",
-            "description": "O que instalar?",
-            "options": [
-                { "label": "Aplicativo e interface KDE", "value": "all" },
-                { "label": "Só o aplicativo", "value": "app" },
-                { "label": "Só a interface KDE", "value": "kde" }
-            ],
-            "default": "all"
+            "command": "./scripts/dev-run.sh install"
         }
     ]
 }

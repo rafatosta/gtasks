@@ -689,73 +689,7 @@ msgid ""
 "Brazilian Portuguese translations."
 msgstr ""
 
-msgid "Graphical Interface"
-msgstr ""
-
-msgid "Automatic"
-msgstr ""
-
-msgid "Restart application?"
-msgstr ""
-
-msgid "Restart"
-msgstr ""
-
-msgid ""
-"Choose the graphical interface used by the application. In automatic mode, "
-"the interface follows the desktop environment."
-msgstr ""
-
-msgid ""
-"The graphical interface will change after restarting GTasks. Your tasks and "
-"settings will be preserved."
-msgstr ""
-
-msgid "Finish editing and wait for pending operations before restarting."
-msgstr ""
-
-msgid "The preference could not be saved."
-msgstr ""
-
-msgid ""
-"The KDE interface is unavailable. GTasks opened with the GNOME interface."
-msgstr ""
-
-msgid ""
-"The KDE interface could not start. GTasks opened with the GNOME interface."
-msgstr ""
-
-msgid "GNOME (GTK/Libadwaita)"
-msgstr ""
-
-msgid "KDE Plasma (Qt/Kirigami)"
-msgstr ""
-
-msgid "Refresh"
-msgstr ""
-
-msgid "Language"
-msgstr ""
-
-msgid "Copy"
-msgstr ""
-
-msgid "Paste"
-msgstr ""
-
-msgid "Cut"
-msgstr ""
-
-msgid "Select All"
-msgstr ""
-
-msgid "Ignore Word"
-msgstr ""
-
-msgid "Add to Dictionary"
-msgstr ""
-
-#: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
+#: gtasks/views/task_panel.py
 msgid "Copy Task"
 msgstr ""
 
@@ -909,28 +843,4 @@ msgstr ""
 
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
-msgstr ""
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Add Subtask…"
-msgstr ""
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Choose a Parent Task…"
-msgstr ""
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Edit Details and Date…"
-msgstr ""
-
-#: gtasks_qt/qml/ListsDrawer.qml
-msgid "Edit List…"
-msgstr ""
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Move to Another List…"
-msgstr ""
-
-#: gtasks_qt/qml/AboutPage.qml
-msgid "A task manager with local lists and Google Tasks."
 msgstr ""

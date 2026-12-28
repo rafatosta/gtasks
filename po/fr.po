@@ -746,67 +746,7 @@ msgstr ""
 "Utilisez une interface adaptative avec vérification orthographique, "
 "raccourcis clavier et traductions en portugais brésilien."
 
-msgid "Graphical Interface"
-msgstr "Interface graphique"
-
-msgid "Automatic"
-msgstr "Automatique"
-
-msgid "Restart application?"
-msgstr "Redémarrer l’application ?"
-
-msgid "Restart"
-msgstr "Redémarrer"
-
-msgid "Choose the graphical interface used by the application. In automatic mode, the interface follows the desktop environment."
-msgstr "Choisissez l’interface graphique de l’application. En mode automatique, elle suit l’environnement de bureau."
-
-msgid "The graphical interface will change after restarting GTasks. Your tasks and settings will be preserved."
-msgstr "L’interface changera après le redémarrage de GTasks. Vos tâches et réglages seront conservés."
-
-msgid "Finish editing and wait for pending operations before restarting."
-msgstr "Terminez la saisie et attendez la fin des opérations avant de redémarrer."
-
-msgid "The preference could not be saved."
-msgstr "Impossible d’enregistrer la préférence."
-
-msgid "The KDE interface is unavailable. GTasks opened with the GNOME interface."
-msgstr "L’interface KDE est indisponible. GTasks a ouvert l’interface GNOME."
-
-msgid "The KDE interface could not start. GTasks opened with the GNOME interface."
-msgstr "Impossible de démarrer l’interface KDE. GTasks a ouvert l’interface GNOME."
-
-msgid "GNOME (GTK/Libadwaita)"
-msgstr "GNOME (GTK/Libadwaita)"
-
-msgid "KDE Plasma (Qt/Kirigami)"
-msgstr "KDE Plasma (Qt/Kirigami)"
-
-msgid "Refresh"
-msgstr "Actualiser"
-
-msgid "Language"
-msgstr "Langue"
-
-msgid "Copy"
-msgstr "Copier"
-
-msgid "Paste"
-msgstr "Coller"
-
-msgid "Cut"
-msgstr "Couper"
-
-msgid "Select All"
-msgstr "Tout sélectionner"
-
-msgid "Ignore Word"
-msgstr "Ignorer le mot"
-
-msgid "Add to Dictionary"
-msgstr "Ajouter au dictionnaire"
-
-#: gtasks/views/task_panel.py gtasks_qt/qml/Main.qml
+#: gtasks/views/task_panel.py
 msgid "Copy Task"
 msgstr "Copier la tâche"
 
@@ -959,27 +899,3 @@ msgstr "Copiez le titre et les notes d’une tâche dans le presse-papiers depui
 #: data/io.github.rafatosta.gtasks.metainfo.xml.in
 msgid "Local lists work fully offline and stay on your computer. Previously synchronized Google lists and tasks can be viewed offline, and new subtasks are kept on the device until the connection returns; other changes to Google items require an internet connection. Local lists are not automatically uploaded to Google."
 msgstr "Les listes locales fonctionnent entièrement hors ligne et restent sur votre ordinateur. Les listes et tâches Google déjà synchronisées peuvent être consultées hors ligne, et les nouvelles sous-tâches sont conservées sur l’appareil jusqu’au retour de la connexion ; les autres modifications d’éléments Google nécessitent une connexion à Internet. Les listes locales ne sont pas envoyées automatiquement vers Google."
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Add Subtask…"
-msgstr "Ajouter une sous-tâche…"
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Choose a Parent Task…"
-msgstr "Choisir une tâche parente…"
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Edit Details and Date…"
-msgstr "Modifier les détails et la date…"
-
-#: gtasks_qt/qml/ListsDrawer.qml
-msgid "Edit List…"
-msgstr "Modifier la liste…"
-
-#: gtasks_qt/qml/TaskDelegate.qml
-msgid "Move to Another List…"
-msgstr "Passer à une autre liste…"
-
-#: gtasks_qt/qml/AboutPage.qml
-msgid "A task manager with local lists and Google Tasks."
-msgstr "Un gestionnaire de tâches avec des listes locales et Google Tasks."

@@ -105,9 +105,6 @@ class TaskPanel(Gtk.Box):
         self._entry.set_sensitive(enabled)
         self._add_button.set_sensitive(enabled)
 
-    def has_draft(self) -> bool:
-        return bool(self._entry.get_text())
-
     def clear_entry(self) -> None:
         self._entry.set_text("")
 

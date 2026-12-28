@@ -1,6 +1,6 @@
 # Login com Google pelo navegador
 
-O GTasks usa o navegador padrão para autorização e o chaveiro da sessão para guardar o token de renovação. O aplicativo fala diretamente com o Google Tasks nas duas interfaces. A autenticação do GNOME continua disponível pelas Contas Online do sistema.
+O GTasks usa o navegador padrão para autorização e o chaveiro da sessão para guardar o token de renovação. O aplicativo fala diretamente com o Google Tasks. A autenticação do GNOME continua disponível pelas Contas Online do sistema.
 
 ## Preparar o cliente OAuth
 
@@ -17,9 +17,9 @@ python3 tools/configure-google-oauth.py --input /caminho/cliente-desktop.json
 flatpak-builder --user --force-clean --install build-main io.github.rafatosta.gtasks.json
 ```
 
-O mesmo arquivo é usado pelo build via Meson e pelo manifesto de desenvolvimento do Builder. A configuração gerada é ignorada pelo Git. Use `python3 tools/configure-google-oauth.py --clear` antes de montar um pacote sem OAuth. O cliente Desktop acompanha o pacote e pode ser extraído dele. Forneça somente um cliente do tipo Desktop, preparado para distribuição, e mantenha os tokens de usuário no chaveiro.
+O mesmo arquivo é usado pelo build via Meson e pelo manifesto Flatpak. A configuração gerada é ignorada pelo Git. Use `python3 tools/configure-google-oauth.py --clear` antes de montar um pacote sem OAuth. O cliente Desktop acompanha o pacote e pode ser extraído dele. Forneça somente um cliente do tipo Desktop, preparado para distribuição, e mantenha os tokens de usuário no chaveiro.
 
-## Validar no GNOME e KDE Plasma
+## Validar no GNOME e em outros desktops
 
 - Abra **Preferências → Contas Google → Entrar com Google**. Confirme que o navegador volta por um endereço IPv4 de loopback, que as listas aparecem e que são possíveis leitura, criação e edição de tarefas.
 - Feche e abra novamente. Verifique a renovação sem novo consentimento, a partir do chaveiro do sistema. No Plasma, o back-end do KWallet ou outro provedor precisa expor a interface Secret Service. O Flatpak solicita acesso a `org.freedesktop.secrets`.

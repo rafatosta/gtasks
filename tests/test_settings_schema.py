@@ -17,6 +17,7 @@ class SettingsSchemaTest(unittest.TestCase):
             key.attrib["name"]: (key.attrib["type"], key.findtext("default"))
             for key in schema.findall("key")
         }
+        self.assertNotIn("interface", keys)  # GTK is the only interface.
         self.assertEqual(keys["sync-on-startup"], ("b", "true"))
         self.assertEqual(keys["sync-interval"], ("i", "15"))
         self.assertEqual(keys["show-completed"], ("b", "true"))

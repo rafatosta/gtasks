@@ -10,8 +10,6 @@ Este diretório registra as decisões técnicas, os limites funcionais, os contr
 
 As decisões descritas como **normativas** devem orientar a primeira versão. Itens explicitamente assinalados como **dependentes de validação** não são funcionalidades prontas nem garantias de compatibilidade. Alterações posteriores exigem atualização da documentação correspondente no mesmo conjunto de mudanças.
 
-A implementação multi-GUI tem um [relatório e roteiro para Fedora](multi-gui-fedora.md) e [notas de reutilização no DriveSync](multi-gui-drivesync.md). Esses documentos atualizam as decisões iniciais sobre a interface e o empacotamento.
-
 ## Documentos
 
 Para executar ou testar o código atual, comece pelo [guia de desenvolvimento](08-desenvolvimento.md). A apresentação do aplicativo fica no [README para usuários](../README.md).
@@ -27,7 +25,6 @@ Para executar ou testar o código atual, comece pelo [guia de desenvolvimento](0
 | [07 — Interface adaptativa](07-interface-adaptativa.md) | Revisão de UX/UI, navegação responsiva, tamanhos e validação visual |
 | [08 — Desenvolvimento](08-desenvolvimento.md) | Dependências, execução, testes, capturas e notas de implementação |
 | [09 — Preparação para o Flathub](09-preparacao-flathub.md) | Evidências, pendências e etapas da submissão manual |
-| [10 — Interface KDE Plasma](10-interface-plasma.md) | Componentes Kirigami e Kirigami Addons, traduções e dependências da interface Qt |
 
 ## Decisões consolidadas
 

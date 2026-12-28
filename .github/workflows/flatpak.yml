@@ -2,7 +2,7 @@ name: Flatpak
 
 on:
   push:
-    branches: [main, feature/multi-gui, feature/google-browser-login]
+    branches: [main, feature/google-browser-login]
   pull_request:
 
 jobs:
@@ -23,17 +23,12 @@ jobs:
         run: |
           apt-get update
           apt-get install -y libglib2.0-bin gettext python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gtksource-5 gir1.2-spelling-1 \
-            python3-pyside6.qtquickcontrols2 python3-pyside6.qtwidgets python3-pyside6.qtquick qml6-module-org-kde-kirigami \
-            qml6-module-org-kde-kirigamiaddons-components qml6-module-org-kde-kirigamiaddons-delegates \
-            qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-kirigamiaddons-datetime \
-            qml6-module-org-kde-kirigamiaddons-treeview qml6-module-org-kde-coreaddons qml6-module-org-kde-kitemmodels \
-            qml6-module-qtquick-layouts qml6-module-qtquick-controls qml6-module-qtqml-workerscript \
-            qml6-module-qtquick-templates qml6-module-qtquick-window hunspell-pt-br xvfb xauth dbus-daemon
+            hunspell-pt-br xvfb xauth dbus-daemon
       - name: Run toolkit and storage tests
         run: |
           glib-compile-schemas --strict data
           xvfb-run -a dbus-run-session -- env GSETTINGS_SCHEMA_DIR="$PWD/data" GSETTINGS_BACKEND=memory \
-            GTASKS_TEST_GTK=1 GTASKS_TEST_QT=1 QT_QUICK_BACKEND=software GTK_A11Y=none \
+            GTASKS_TEST_GTK=1 GTK_A11Y=none \
             python3 -m unittest discover -s tests -v
 
   build:
@@ -54,13 +49,13 @@ jobs:
           else
             echo 'bundled=false' >> "$GITHUB_OUTPUT"
           fi
-      - name: Build main bundle with the GNOME SDK provided by the container
+      - name: Build bundle with the GNOME SDK provided by the container
         run: |
           dbus-uuidgen --ensure=/etc/machine-id
-          dbus-run-session -- flatpak-builder --disable-rofiles-fuse --repo=multi-repo --default-branch=master \
+          dbus-run-session -- flatpak-builder --disable-rofiles-fuse --repo=repo --default-branch=master \
             --force-clean build-dir io.github.rafatosta.gtasks.json
           flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
-            multi-repo gtasks.flatpak io.github.rafatosta.gtasks master
+            repo gtasks.flatpak io.github.rafatosta.gtasks master
       - name: Verify bundled Google OAuth availability
         env:
           EXPECTED_OAUTH: ${{ steps.google-oauth.outputs.bundled }}
@@ -100,39 +95,3 @@ jobs:
           translation = gettext.translation('gtasks', '/app/share/locale', languages=['pt_BR'])
           assert translation.gettext('Save') == 'Salvar'
           PY
-
-      - name: Build KDE extension against the installed application
-        run: |
-          dbus-uuidgen --ensure=/etc/machine-id
-          flatpak --user remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak --user install --noninteractive flathub org.kde.Sdk//6.10
-          flatpak --user remote-add --no-gpg-verify gtasks-ci multi-repo
-          flatpak --user install --noninteractive gtasks-ci io.github.rafatosta.gtasks//master
-          dbus-run-session -- flatpak-builder --disable-rofiles-fuse --user --force-clean --install --repo=multi-repo \
-            build-kde packaging/kde/io.github.rafatosta.gtasks.UI.Kde.json
-          flatpak build-update-repo multi-repo
-          flatpak info --user --show-size io.github.rafatosta.gtasks
-          flatpak info --user --show-size io.github.rafatosta.gtasks.UI.Kde//1
-          tar -cf gtasks-flatpak-repo.tar multi-repo
-      - name: Check installed frontend and QML
-        run: |
-          dbus-run-session -- flatpak run --env=QT_QPA_PLATFORM=offscreen --env=QT_QUICK_BACKEND=software \
-            --command=python3 io.github.rafatosta.gtasks - <<'PY'
-          import os, sys
-          sys.path.insert(0, '/app/share/gtasks')
-          from gtasks.launcher import discover_extension
-          extension, reason = discover_extension()
-          assert extension, reason
-          env = extension.environment()
-          code = """from gtasks_qt.application import run
-          from PySide6.QtCore import QTimer
-          from PySide6.QtGui import QGuiApplication
-          raise SystemExit(run(['gtasks'], lambda: QTimer.singleShot(0, QGuiApplication.quit)))"""
-          os.execve(sys.executable, [sys.executable, '-c', code], env)
-          PY
-      - name: Verify extension removal, restoration and update
-        run: dbus-run-session -- tools/check-flatpak-installation.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gtasks-flatpak-repo
-          path: gtasks-flatpak-repo.tar

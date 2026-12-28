@@ -194,9 +194,6 @@ class WidgetMemoryLeakUITest(unittest.TestCase):
         self.addCleanup(controller.close)
         dialog = create_preferences_dialog(
             self.settings,
-            has_draft=lambda _dlg: False,
-            has_pending=lambda: False,
-            restart=lambda: None,
             controller=controller,
             on_accounts_changed=lambda: None,
         )

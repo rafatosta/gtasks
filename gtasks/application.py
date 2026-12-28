@@ -6,7 +6,6 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib
 
 from gtasks.core import APP_ID, VERSION as APP_VERSION, create_controller, create_settings
-from gtasks.launcher import fallback_reason, request_restart
 from gtasks.views.main_window import MainWindow
 from gtasks.views.about_dialog import create_about_dialog
 from gtasks.views.preferences_dialog import create_preferences_dialog
@@ -23,7 +22,6 @@ class GTasksApplication(Adw.Application):
         )
         self._settings = create_settings()
         self._controller = None
-        self._fallback_shown = False
 
         preferences_action = Gio.SimpleAction.new("preferences", None)
         preferences_action.connect("activate", self._show_preferences)
@@ -58,11 +56,6 @@ class GTasksApplication(Adw.Application):
                 application=self, controller=self._controller, settings=self._settings
             )
         window.present()
-        if not self._fallback_shown:
-            reason = fallback_reason()
-            if reason:
-                window.notify_fallback(reason)
-            self._fallback_shown = True
 
     def _show_about(self, _action: Gio.SimpleAction, _parameter) -> None:
         window = self.props.active_window
@@ -74,14 +67,8 @@ class GTasksApplication(Adw.Application):
     def _show_preferences(self, _action: Gio.SimpleAction, _parameter) -> None:
         window = self.props.active_window
         if window is not None:
-            def restart():
-                request_restart()
-                self._quit(None, None)
-
             create_preferences_dialog(
-                self._settings, has_draft=window.has_draft,
-                has_pending=lambda: self._controller.has_pending_operations,
-                restart=restart, controller=self._controller,
+                self._settings, controller=self._controller,
                 on_accounts_changed=lambda: window._refresh_google(force=True),
             ).present(window)
 
